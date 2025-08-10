@@ -9,3 +9,13 @@ En una aplicación Web, cada petición o request del usuario viaja a través del
 Algo importante a mencionar es que estos Servlets se encuentran ubicados en un contenedor Web que puede ser un servidor Web como Tomcat o JBoss o un Servidor de Aplicaciones. 
 
 Por su lado, los filtros son usados para interceptar las peticiones y respuestas recibidas y enviadas al cliente (como un navegador Web por ejemplo) para verificar información antes de que el Servlet la procese. En estas validaciones puede revisar si el usuario esta autenticado o si esta autorizado a obtener el recurso o resultado solicitado. De ahí la importancia que estos existan antes de que lleguen las solicitudes a los Servlets.
+
+# Flujo general de Spring Security
+
+Este es el flujo interno que se usa en Spring Security:
+
+<img width="1420" height="600" alt="imagen" src="https://github.com/user-attachments/assets/94271644-35a7-47ee-b84f-8b30a257250b" />
+
+El primer paso consiste en que el usuario envía la petición hacia la aplicación y un filtro lo intercepta para validar ya sea en los Headers o en el Body de la petición HTTP si el usuario esta autenticado. Estos filtros pueden llegar a tener hasta 20 interceptores, dependiendo de la configuración que le asignemos. La primera vez que se envía la petición el filtro lo que hace es redireccionar la petición hacia la pagina de login junto con las credenciales y una variable boolean en **false** relacionada con si esta autenticada.
+
+ 
