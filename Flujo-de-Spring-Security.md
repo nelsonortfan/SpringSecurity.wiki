@@ -14,12 +14,12 @@ Por su lado, los filtros son usados para interceptar las peticiones y respuestas
 
 Este es el flujo interno que se usa en Spring Security:
 
-<img width="1420" height="600" alt="imagen" src="https://github.com/user-attachments/assets/94271644-35a7-47ee-b84f-8b30a257250b" />
+<img width="1420" height="500" alt="imagen" src="https://github.com/user-attachments/assets/94271644-35a7-47ee-b84f-8b30a257250b" />
 
 El primer paso consiste en que el usuario envía la petición hacia la aplicación y un filtro lo intercepta para validar ya sea en los Headers o en el Body de la petición HTTP si el usuario esta autenticado. Estos filtros pueden llegar a tener hasta 20 interceptores, dependiendo de la configuración que le asignemos. La primera vez que se envía la petición el filtro lo que hace es redireccionar la petición hacia la pagina de **login** de donde toma las credenciales y una variable boolean en **false** relacionada con si esta autenticada. De igual manera, en el elemento Authentication convierte la información de login en un Objeto de Java para validar la autenticación. 
 
 Luego el filtro envía este Objeto de Java al componente **Authentication Manager** quien le responderá al filtro si el usuario esta autenticado o no, pero no es este elemento quien hace esa validación. Para ello, este componente llama al **Authentication Providers** que en una aplicación Web puede tener mas de uno como veremos mas adelante. El Authentication Providers no lo hace solo, primero con la ayuda del componente **UserDetailsManager** carga la información del usuario y para comparar si el password enviado es igual al almacenado ya sea en texto plano, cifrado o con Hash usa el componente **Password Encoded**. Con estos 2 elementos, el Authentication Providers devuelve una variable booleana indicando si el usuario esta autenticado o no y este se lo regresa al Authentication Manager que le informa al filtro la respuesta.
 
-El filtro guardara la información detallada de la autenticación al igual un ID de Sesión para el cliente Web que hizo la petición dentro del elemento **Security Context**.
+El filtro guardara la información detallada de la autenticación al igual un ID de Sesión para el cliente Web que hizo la petición dentro del elemento **Security Context**. Por esta razon, todo el proceso mencionado anteriormente solo se hace la primera vez, las próximas peticiones del cliente lo que el filtro hará es validar dentro del Security Context que el ID de Sesión sea valido.
 
  
