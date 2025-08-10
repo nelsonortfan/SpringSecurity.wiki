@@ -38,7 +38,7 @@ Buscamos la opción del password:
 
 <img width="1918" height="500" alt="documentacion 8" src="https://github.com/user-attachments/assets/4954550d-0129-4bac-bf8f-0093c6b193c4" />
 
-Colocamos la propiedad en nuestra aplicacion y le damos el valor de password que queremos:
+Colocamos la propiedad en nuestra aplicacion y le damos el valor de password que queremos y también el usuario con el que queremos loguear:
 
 <img width="1918" height="500" alt="properties 9" src="https://github.com/user-attachments/assets/ab606580-48ec-4f4c-8326-db897c5c8a8d" />
 
