@@ -21,30 +21,30 @@ Después de ingresar las credenciales, tendremos:
 
 También podemos acceder a estos endpoints por medio de Postman. Abrimos y creamos una Collection para la prueba y en un request podemos por medio de Script, definir el protocolo, el server y el puerto:
 
-<img width="1918" height="500" alt="Postman 1" src="https://github.com/user-attachments/assets/e9e54f1e-469b-4d4e-9759-13830b413374" />
+<img width="1918" height="400" alt="Postman 1" src="https://github.com/user-attachments/assets/e9e54f1e-469b-4d4e-9759-13830b413374" />
 
 Dado que se necesita autenticación, para este caso iremos a la pestaña **Authorization** donde seleccionamos la opción de **Basic Auth** y colocamos las credenciales:
 
-<img width="1918" height="500" alt="Postman 2" src="https://github.com/user-attachments/assets/ca406c41-7f1b-486f-93e4-fa665f8b6a93" />
+<img width="1918" height="400" alt="Postman 2" src="https://github.com/user-attachments/assets/ca406c41-7f1b-486f-93e4-fa665f8b6a93" />
 
 Al enviar la petición, tendremos la respuesta:
 
-<img width="1918" height="500" alt="Postman 3" src="https://github.com/user-attachments/assets/eb23d92d-6499-41c0-ad9e-a82f1e92b16e" />
+<img width="1918" height="400" alt="Postman 3" src="https://github.com/user-attachments/assets/eb23d92d-6499-41c0-ad9e-a82f1e92b16e" />
 
 Otra forma de crear la petición, es tomando la url como una variable que aplique a toda la collection:
 
-<img width="1918" height="500" alt="Postman 4" src="https://github.com/user-attachments/assets/b5cdcaed-32e0-49da-af85-567367cfacea" />
+<img width="1918" height="400" alt="Postman 4" src="https://github.com/user-attachments/assets/b5cdcaed-32e0-49da-af85-567367cfacea" />
 
-<img width="1918" height="500" alt="Postman 5" src="https://github.com/user-attachments/assets/687f2838-0de6-4632-b160-389aaac412e7" />
+<img width="1918" height="400" alt="Postman 5" src="https://github.com/user-attachments/assets/687f2838-0de6-4632-b160-389aaac412e7" />
 
 Al enviar la petición de esta manera, veremos que tendremos acceso:
 
-<img width="1918" height="500" alt="Postman 6" src="https://github.com/user-attachments/assets/64b27db9-1263-470e-8d9a-7bd7eaefdf65" />
+<img width="1918" height="400" alt="Postman 6" src="https://github.com/user-attachments/assets/64b27db9-1263-470e-8d9a-7bd7eaefdf65" />
 
 También podemos ver que para los endpoints que son libres, no se requiere autenticación:
 
-<img width="1918" height="500" alt="Postman 7" src="https://github.com/user-attachments/assets/4c4976f1-f085-49ab-8006-274d47c974c2" />
+<img width="1918" height="400" alt="Postman 7" src="https://github.com/user-attachments/assets/4c4976f1-f085-49ab-8006-274d47c974c2" />
 
 Veremos la respuesta:
 
-<img width="1918" height="500" alt="Postman 8" src="https://github.com/user-attachments/assets/62fb4c39-2cea-4971-9ab3-c89da4e16e53" />
+<img width="1918" height="400" alt="Postman 8" src="https://github.com/user-attachments/assets/62fb4c39-2cea-4971-9ab3-c89da4e16e53" />
