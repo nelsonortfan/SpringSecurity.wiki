@@ -13,7 +13,7 @@ Ejemplos de estos endpoints creados son:
 
 Si arrancamos la App, Spring Boot por default nos pedirá credenciales para los endpoints que necesitan autenticación:
 
-<img width="1918" height="400" alt="base_3" src="https://github.com/user-attachments/assets/7931dd22-78ce-4223-a0b9-69ba180187c2" />
+<img width="1918" height="300" alt="base_3" src="https://github.com/user-attachments/assets/7931dd22-78ce-4223-a0b9-69ba180187c2" />
 
 Después de ingresar las credenciales, tendremos:
 
