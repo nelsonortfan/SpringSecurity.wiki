@@ -17,7 +17,7 @@ Si arrancamos la App, Spring Boot por default nos pedirá credenciales para los 
 
 Después de ingresar las credenciales, tendremos:
 
-<img width="1918" height="300" alt="base_4" src="https://github.com/user-attachments/assets/a3aab150-3935-49c0-9da5-5885745b3687" />
+<img width="1918" height="250" alt="base_4" src="https://github.com/user-attachments/assets/a3aab150-3935-49c0-9da5-5885745b3687" />
 
 También podemos acceder a estos endpoints por medio de Postman. Abrimos y creamos una Collection para la prueba y en un request podemos por medio de Script, definir el protocolo, el server y el puerto:
 
