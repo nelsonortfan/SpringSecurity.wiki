@@ -12,7 +12,7 @@ Lo pegamos en el código con la opción {bcrypt} y podemos dejar la otra sin cif
 
 También agregamos un nuevo método para que valide si el password que estamos usando para nuestros usuarios son seguros o no. Creamos así el método que devuelve el Bean **compromisedPasswordChecker** y retorna una clase de esta interfaz llamada **HaveIBeenPwnedRestApiPasswordChecker** la cual es brindada por Spring Security:
 
-<img width="1918" height="443" alt="validadorPassword 2" src="https://github.com/user-attachments/assets/eebe27b5-1456-4385-8ba9-42272c869baf" />
+<img width="1918" height="350" alt="validadorPassword 2" src="https://github.com/user-attachments/assets/eebe27b5-1456-4385-8ba9-42272c869baf" />
 
 Si ingresamos con las credenciales de user o admin, veremos que las credenciales no son validas porque son inseguras:
 
