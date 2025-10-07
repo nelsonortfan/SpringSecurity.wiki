@@ -20,4 +20,12 @@ Si ingresamos con las credenciales de user o admin, veremos que las credenciales
 
 <img width="1918" height="300" alt="validador password admin 4" src="https://github.com/user-attachments/assets/a62422cc-3a43-4ce4-b8ab-380f4e2bb1d0" />
 
+Cambiamos el password para que sea mas seguro y lo codificamos con el algoritmo de BCrypt:
+
+<img width="1918" height="500" alt="cambio password valio bcrypt 5" src="https://github.com/user-attachments/assets/1e60e8f3-820f-40ab-94f2-0aba04cd125c" />
+
+Actualizamos el password en el codigo:
+
+<img width="1680" height="500" alt="actualizacion Password Bcrypt 6" src="https://github.com/user-attachments/assets/b3269713-61a2-42aa-99bb-2592ce870aed" />
+
 
