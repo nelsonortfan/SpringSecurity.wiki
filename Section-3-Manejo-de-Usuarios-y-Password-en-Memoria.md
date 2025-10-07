@@ -16,8 +16,8 @@ También agregamos un nuevo método para que valide si el password que estamos u
 
 Si ingresamos con las credenciales de user o admin, veremos que las credenciales no son validas porque son inseguras:
 
-<img width="1918" height="400" alt="validador password user 3" src="https://github.com/user-attachments/assets/a17a5836-99b0-412a-87f5-4d44fa0efca5" />
+<img width="1918" height="300" alt="validador password user 3" src="https://github.com/user-attachments/assets/a17a5836-99b0-412a-87f5-4d44fa0efca5" />
 
-<img width="1918" height="400" alt="validador password admin 4" src="https://github.com/user-attachments/assets/a62422cc-3a43-4ce4-b8ab-380f4e2bb1d0" />
+<img width="1918" height="300" alt="validador password admin 4" src="https://github.com/user-attachments/assets/a62422cc-3a43-4ce4-b8ab-380f4e2bb1d0" />
 
 
