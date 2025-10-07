@@ -1,0 +1,23 @@
+Para manejar usuarios y password, usaremos la interfaz **UserDetailsService** y la clase **InMemoryUserDetailsManager** que implementa esta interfaz para manejar la data en memoria por medio de Spring Security. 
+
+En el código crearemos un método **userDetailsService** en la cual con la ayuda de la interfaz **UserDetails** y la clase **User** podemos definir el nombre del usuario, el password y las authorities o permisos específicos. En el password se agrega la opción **{noop}** para indicar que no va con Encoder y se pueda reconocer el password que se coloca en el código. 
+
+Para evitar colocar passwords en texto plano y sin cifrar, crearemos en la clase de configuración de seguridad el método passwordEncoder el cual usa el PasswordEncoderFactories que devuelve una clase que pro default usa el método de cifrado Bcrypt el cual es un Hash en una sola dirección y que por el momento es el mas seguro. Al colocarlo, debemos colocar el password que usaremos cifrado con BCrypt:
+
+<img width="1918" height="500" alt="Brcypt 0" src="https://github.com/user-attachments/assets/50bea2f2-b071-4f08-90b6-ef7aa01498e5" />
+
+Lo pegamos en el código con la opción {bcrypt} y podemos dejar la otra sin cifrado usando el {noop}:
+
+<img width="1918" height="500" alt="passwordEnconder 1" src="https://github.com/user-attachments/assets/07bb0f87-83c2-4bcf-9c89-be6fe1c15098" />
+
+También agregamos un nuevo método para que valide si el password que estamos usando para nuestros usuarios son seguros o no. Creamos así el método que devuelve el Bean **compromisedPasswordChecker** y retorna una clase de esta interfaz llamada **HaveIBeenPwnedRestApiPasswordChecker** la cual es brindada por Spring Security:
+
+<img width="1918" height="443" alt="validadorPassword 2" src="https://github.com/user-attachments/assets/eebe27b5-1456-4385-8ba9-42272c869baf" />
+
+Si ingresamos con las credenciales de user o admin, veremos que las credenciales no son validas porque son inseguras:
+
+<img width="1918" height="400" alt="validador password user 3" src="https://github.com/user-attachments/assets/a17a5836-99b0-412a-87f5-4d44fa0efca5" />
+
+<img width="1918" height="400" alt="validador password admin 4" src="https://github.com/user-attachments/assets/a62422cc-3a43-4ce4-b8ab-380f4e2bb1d0" />
+
+
