@@ -28,4 +28,8 @@ Actualizamos el password en el codigo:
 
 <img width="1680" height="500" alt="actualizacion Password Bcrypt 6" src="https://github.com/user-attachments/assets/b3269713-61a2-42aa-99bb-2592ce870aed" />
 
+En este contexto, se usa la interfaz** UserDetailsService** la cual tiene el método **loadUserByUsername** para autenticar al usuario. Por su parte esta la interfaz **UserDetailsManager** que implementa esta interfaz pero que también se encarga de crear, actualizar y eliminar usuarios al igual que cambiar el password y saber que el usuario existe. La separación de interfaces se hace porque hay organizaciones que no quieren administrar los usuarios sino solo la autenticación. Spring Security tiene clases que implementan estas interfaces para que podamos gestionar la autenticación ya sea a través de Memoria, base de datos, LDAP o incluso podemos implementar nuestras propias clases basados en el sistema de almacenamiento de información. 
+
+Todo el conjunto se define en la interfaz **UserDetails** para tener todos los detalles del usuario y para ello Spring tiene varias implementaciones de las cuales la mas usada es **User**. Algo importante es que esta clase solo tiene métodos Get pero no Set, por lo cual para instanciarla y asignar sus valores iniciales solo usaremos los constructores que ofrece la clase.
+
 
