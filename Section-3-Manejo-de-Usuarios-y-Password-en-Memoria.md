@@ -2,7 +2,7 @@ Para manejar usuarios y password, usaremos la interfaz **UserDetailsService** y 
 
 En el código crearemos un método **userDetailsService** en la cual con la ayuda de la interfaz **UserDetails** y la clase **User** podemos definir el nombre del usuario, el password y las authorities o permisos específicos. En el password se agrega la opción **{noop}** para indicar que no va con Encoder y se pueda reconocer el password que se coloca en el código. 
 
-Para evitar colocar passwords en texto plano y sin cifrar, crearemos en la clase de configuración de seguridad el método passwordEncoder el cual usa el PasswordEncoderFactories que devuelve una clase que pro default usa el método de cifrado Bcrypt el cual es un Hash en una sola dirección y que por el momento es el mas seguro. Al colocarlo, debemos colocar el password que usaremos cifrado con BCrypt:
+Para evitar colocar passwords en texto plano y sin cifrar, crearemos en la clase de configuración de seguridad el método passwordEncoder el cual usa el **PasswordEncoderFactories** que devuelve una clase que pro default usa el método de cifrado Bcrypt el cual es un Hash en una sola dirección y que por el momento es el mas seguro. Al colocarlo, debemos colocar el password que usaremos cifrado con BCrypt:
 
 <img width="1918" height="500" alt="Brcypt 0" src="https://github.com/user-attachments/assets/50bea2f2-b071-4f08-90b6-ef7aa01498e5" />
 
@@ -28,8 +28,8 @@ Actualizamos el password en el codigo:
 
 <img width="1680" height="500" alt="actualizacion Password Bcrypt 6" src="https://github.com/user-attachments/assets/b3269713-61a2-42aa-99bb-2592ce870aed" />
 
-En este contexto, se usa la interfaz** UserDetailsService** la cual tiene el método **loadUserByUsername** para autenticar al usuario. Por su parte esta la interfaz **UserDetailsManager** que implementa esta interfaz pero que también se encarga de crear, actualizar y eliminar usuarios al igual que cambiar el password y saber que el usuario existe. La separación de interfaces se hace porque hay organizaciones que no quieren administrar los usuarios sino solo la autenticación. Spring Security tiene clases que implementan estas interfaces para que podamos gestionar la autenticación ya sea a través de Memoria, base de datos, LDAP o incluso podemos implementar nuestras propias clases basados en el sistema de almacenamiento de información. 
+En este contexto, se usa la interfaz **UserDetailsService** la cual tiene el método **loadUserByUsername** para autenticar al usuario. Por su parte esta la interfaz **UserDetailsManager** que implementa esta interfaz pero que también se encarga de crear, actualizar y eliminar usuarios al igual que cambiar el password y saber que el usuario existe. La separación de interfaces se hace porque hay organizaciones que no quieren administrar los usuarios sino solo la autenticación. Spring Security tiene clases que implementan estas interfaces para que podamos gestionar la autenticación ya sea a través de Memoria, base de datos, LDAP o incluso podemos implementar nuestras propias clases basados en el sistema de almacenamiento de información. 
 
 Todo el conjunto se define en la interfaz **UserDetails** para tener todos los detalles del usuario y para ello Spring tiene varias implementaciones de las cuales la mas usada es **User**. Algo importante es que esta clase solo tiene métodos Get pero no Set, por lo cual para instanciarla y asignar sus valores iniciales solo usaremos los constructores que ofrece la clase.
 
-
+Finalmente, tendremos la interfaz **Authentication** que extiende la interfaz **Principal** del JDK. Esta interfaz se usa solo para determinar si la autenticación es exitosa o no. Si es exitosa luego usa la **interfaz UserServiceDetails** para tener la información requerida. Se usa también para que en todo el flujo de Spring Security se use esta interfaz y no todos los detalles del usuario. 
