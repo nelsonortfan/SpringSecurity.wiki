@@ -30,5 +30,19 @@ Copiamos esos queries sobre la base de datos cambiando el campo varchar_ignoreca
 
 <img width="1915" height="500" alt="imagen" src="https://github.com/user-attachments/assets/ecd33fa6-8e0d-4c58-b368-01e5cd92c283" />
 
+Agregamos las siguientes lineas para agregar los usuarios con los password cifrados en la base de datos:
+
+
+INSERT IGNORE INTO `users` VALUES ('user', '{noop}EazyBytes@12345', '1');
+INSERT IGNORE INTO `authorities` VALUES ('user', 'read');
+
+INSERT IGNORE INTO `users` VALUES ('admin', '{bcrypt}$2a$12$TGmoOtaaV3NE1XrZj7xPlec1shIkBc/1UxzUSJVrYmwjHdZLjy.qa', '1');
+INSERT IGNORE INTO `authorities` VALUES ('admin', 'admin');
+
+<img width="1621" height="477" alt="imagen" src="https://github.com/user-attachments/assets/efe955ef-ead7-4002-aa92-c42fe8f35469" />
+
+En la página de Spring Boot buscamos la dependencia de JDCB API y la copiamos en nuestro archivo pom.xml, actualizamos Maven si es el caso:
+
+<img width="1180" height="401" alt="imagen" src="https://github.com/user-attachments/assets/d8ea8580-0083-4bdf-b0b3-476cd47be7b0" />
 
 
