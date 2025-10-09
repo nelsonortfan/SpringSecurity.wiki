@@ -59,3 +59,23 @@ En el código de la clase de seguridad, quitamos el método para manejar por mem
 Ejecutamos la aplicación y podemos loguearnos con las credenciales almacenadas en la base de datos:
 
 <img width="1621" height="348" alt="imagen" src="https://github.com/user-attachments/assets/1164cbae-2c4f-4390-acd7-897001ceabc8" />
+
+## Tablas personalizadas
+
+En algunas aplicaciones se requiere que las tablas que almacenan la información vengan con más campos dependiendo de las necesidades. Para nuestro caso crearemos una tabla llamada customer donde guardaremos los campos necesarios para almacenar correos, passwords, roles, etc. Este sera el script para crear la tabla en la BD:
+
+CREATE TABLE `customer` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `email` varchar(45) NOT NULL,
+  `pwd` varchar(200) NOT NULL,
+  `role` varchar(45) NOT NULL,
+  PRIMARY KEY (`id`)
+);
+
+INSERT  INTO `customer` (`email`, `pwd`, `role`) VALUES ('happy@example.com', '{noop}EazyBytes@12345', 'read');
+INSERT  INTO `customer` (`email`, `pwd`, `role`) VALUES ('admin@example.com', '{bcrypt}$2a$12$88.f6upbBvy0okEa7OfHFuorV29qeK.sVbB9VQ6J6dWM1bW6Qef8m', 'admin');
+
+<img width="1623" height="493" alt="imagen" src="https://github.com/user-attachments/assets/03594c32-aafc-42dc-afea-30465424fac5" />
+
+
+
