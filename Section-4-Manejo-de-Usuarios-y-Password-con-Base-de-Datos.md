@@ -16,5 +16,5 @@ Veremos la base de datos creada:
 
 Al analizar el codigo de Spring Security veremos que existe la clase JdbcUserDetailsManager extiende la clase JdbcDaoImpl la cual si miramos tiene el método loadUserByUsername:
 
-<img width="1430" height="827" alt="imagen" src="https://github.com/user-attachments/assets/98d0f9e9-4c7c-493d-8dd7-ac45f1115a69" />
+<img width="1430" height="600" alt="imagen" src="https://github.com/user-attachments/assets/98d0f9e9-4c7c-493d-8dd7-ac45f1115a69" />
 
