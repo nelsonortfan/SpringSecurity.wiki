@@ -20,8 +20,15 @@ Al analizar el codigo de Spring Security veremos que existe la clase JdbcUserDet
 
 Veremos que tiene el query y la localizacion del archivo ddl:
 
-<img width="1630" height="768" alt="imagen" src="https://github.com/user-attachments/assets/b99abf9c-e894-4d4f-8c37-aa1989a3c2b9" />
+<img width="1630" height="600" alt="imagen" src="https://github.com/user-attachments/assets/b99abf9c-e894-4d4f-8c37-aa1989a3c2b9" />
 
+Y vemos los queries predefinidos en el archivo ddl:
+
+<img width="1781" height="217" alt="imagen" src="https://github.com/user-attachments/assets/15eff1a0-c192-47bc-b6d7-e485b0328020" />
+
+Copiamos esos queries sobre la base de datos cambiando el campo varchar_ignorecase por varchar:
+
+<img width="1915" height="500" alt="imagen" src="https://github.com/user-attachments/assets/ecd33fa6-8e0d-4c58-b368-01e5cd92c283" />
 
 
 
