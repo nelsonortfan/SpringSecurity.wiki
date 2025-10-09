@@ -56,3 +56,6 @@ En el código de la clase de seguridad, quitamos el método para manejar por mem
 
 <img width="1412" height="488" alt="imagen" src="https://github.com/user-attachments/assets/2a8ea3e7-87be-4eda-a380-ac57033e2e14" />
 
+Ejecutamos la aplicación y podemos loguearnos con las credenciales almacenadas en la base de datos:
+
+<img width="1621" height="348" alt="imagen" src="https://github.com/user-attachments/assets/1164cbae-2c4f-4390-acd7-897001ceabc8" />
