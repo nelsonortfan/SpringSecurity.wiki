@@ -45,4 +45,7 @@ En la página de Spring Boot buscamos la dependencia de JDCB API y la copiamos e
 
 <img width="1180" height="401" alt="imagen" src="https://github.com/user-attachments/assets/d8ea8580-0083-4bdf-b0b3-476cd47be7b0" />
 
+Agregamos las propiedades de conexión a la base de datos:
+
+<img width="1861" height="417" alt="imagen" src="https://github.com/user-attachments/assets/ae37f555-7ccd-4faf-95fc-744a7f58e4ff" />
 
