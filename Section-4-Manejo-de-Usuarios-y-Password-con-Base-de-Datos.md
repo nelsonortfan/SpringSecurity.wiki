@@ -40,11 +40,11 @@ INSERT IGNORE INTO `authorities` VALUES ('admin', 'admin');
 
 <img width="1621" height="477" alt="imagen" src="https://github.com/user-attachments/assets/efe955ef-ead7-4002-aa92-c42fe8f35469" />
 
-En la página de Spring Boot buscamos la dependencia de JDCB API y la copiamos en nuestro archivo pom.xml, actualizamos Maven si es el caso:
+En la página de Spring Boot buscamos la dependencia de **JDCB API** y la copiamos en nuestro archivo pom.xml, actualizamos Maven si es el caso:
 
 <img width="1180" height="401" alt="imagen" src="https://github.com/user-attachments/assets/d8ea8580-0083-4bdf-b0b3-476cd47be7b0" />
 
-Hacemos lo mismo con la dependencia de MySQL Driver:
+Hacemos lo mismo con la dependencia de **MySQL Driver**:
 
 <img width="1158" height="522" alt="imagen" src="https://github.com/user-attachments/assets/2379c23b-7678-40e0-a9a1-6dff7510839a" />
 
