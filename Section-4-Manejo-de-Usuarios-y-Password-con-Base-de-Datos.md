@@ -16,5 +16,12 @@ Veremos la base de datos creada:
 
 Al analizar el codigo de Spring Security veremos que existe la clase JdbcUserDetailsManager extiende la clase JdbcDaoImpl la cual si miramos tiene el método loadUserByUsername:
 
-<img width="1430" height="600" alt="imagen" src="https://github.com/user-attachments/assets/98d0f9e9-4c7c-493d-8dd7-ac45f1115a69" />
+<img width="1430" height="600" alt="imagen" src="https://github.com/user-attachments/assets/1fda4216-57af-493c-81a4-9320ee60a2be" />
+
+Veremos que tiene el query y la localizacion del archivo ddl:
+
+<img width="1630" height="768" alt="imagen" src="https://github.com/user-attachments/assets/b99abf9c-e894-4d4f-8c37-aa1989a3c2b9" />
+
+
+
 
