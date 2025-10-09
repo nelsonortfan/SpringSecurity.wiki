@@ -47,5 +47,9 @@ En la página de Spring Boot buscamos la dependencia de JDCB API y la copiamos e
 
 Agregamos las propiedades de conexión a la base de datos:
 
-<img width="1861" height="417" alt="imagen" src="https://github.com/user-attachments/assets/ae37f555-7ccd-4faf-95fc-744a7f58e4ff" />
+<img width="1861" height="400" alt="imagen" src="https://github.com/user-attachments/assets/ae37f555-7ccd-4faf-95fc-744a7f58e4ff" />
+
+En el código de la clase de seguridad, quitamos el método para manejar por memoria y agregamos el siguiente método para la base de datos:
+
+<img width="1412" height="488" alt="imagen" src="https://github.com/user-attachments/assets/2a8ea3e7-87be-4eda-a380-ac57033e2e14" />
 
