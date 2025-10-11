@@ -77,26 +77,31 @@ INSERT  INTO `customer` (`email`, `pwd`, `role`) VALUES ('admin@example.com', '{
 
 <img width="1623" height="493" alt="imagen" src="https://github.com/user-attachments/assets/03594c32-aafc-42dc-afea-30465424fac5" />
 
-*******
+Agregamos la dependencia de Lombok, creamos el paquete model y creamos la clase entity que haga el mapeo con la tabla customer que definimos en la base de datos:
 
-resumen video 31
+<img width="1486" height="500" alt="lombok 7" src="https://github.com/user-attachments/assets/026d75a1-e41c-4bef-824c-652d87528e0e" />
 
-Agregamos la dependencia de Lombok, creamos el paquete model y creamos la clase entity que haga el mapeo con la tabla customer que definimos en la base de datos (minuto 7)
+Creamos también un paquete repository y agregamos la interfaz que hereda de CrudRepository que nos ayudara con el CRUD de nuestra Entity. También definimos el método abstracto findByEmail que nos ayudara a buscar en la tabla un objeto filtrando por email.
 
-creamos también un paquete repository y agregamos la interfaz que hereda de CrudRepository que nos ayudara con el CRUD de nuestra Entity. También definimos el método abstracto findByEmail que nos ayudara a buscar en la tabla un objeto filtrando por email (minuto 11:31)
+En general en una App de Spring Boot, la clase principal hace el escaneo automático de donde encontrar las entidades y repositorios. En nuestro caso ya que la estructura del proyecto es estándar no se requiere, pero si estuviera en otra estructura de carpetas, podemos usar las anotaciones que se muestran (minuto 12:54), pero en este caso son opcionales.
 
-En general en una App de Spring Boot, la clase principal hace el escaneo automatico de donde encontrar las entidades y repositorios. En nuestro caso ya que la estructura del proyecto es estándar no se requiere, pero si estuviera en otra estructura de carpetas, podemos usar las anotaciones que se muestran (minuto 12:54), pero en este caso son opcionales.
+En algunos tutoriales o códigos, se suele ver la anotación **@EnableWebSecurity** en la clase principal o de configuración para habilitar Spring Security, pero **Spring Boot** ahora la puede habilitar identificando las dependencias en el archivo **pom.xml** por lo que ya no es necesario agregarla obligatoriamente. Si la aplicación que se esta usando es de Spring Framework pero no posee dentro de sus dependencias Spring Boot en esos casos si se hace necesario agregar la anotación. 
 
-En algunos tutoriales o códigos, se suele ver la anotación @EnableWebSecurity en la clase principal o de configuracion para habilitar Spring Security, pero Spring Boot ahora la puede habilitar identificando las dependencias en el archivo pom.xml por lo que ya no es necesario agregarla obligatoriamente. Si la aplicación que se esta usando es de Spring Framework pero no posee dentro de sus dependencias Spring Boot en esos casos si se hace necesario agregar la anotación. 
+En la mayoría de proyectos para evitar tanto código con el CRUD de la creación de usuarios, se suele usar la interfaz **UserDetailsSerice** en vez de la **UserDetailsManager**, además que lo único que se debe sobrescribir es solo el método **loadUserByUserName**. En el paquete de config creamos una nueva clase llamada **EazyBankUserDetailsService** que implemente UserDetailsService y le decimos que implemente el método a sobreescribir pero sin generar Copy JavaDoc pero si Generate missed JavaDoc. Debemos agregar a la clase la anotación **@Service**:
 
-********
-video 32
+<img width="930" height="500" alt="EazyBankUserDetailsService 8" src="https://github.com/user-attachments/assets/0d5449e3-fd07-40a9-8f8d-b2afe4c0ee7a" />
 
-En la mayoría de proyectos para evitar tanto código con el CRUD de la creación de usuarios, se suele usar la interfaz UserDetailsSerice en vez de la UserDetailsManager, además que lo único que se debe sobreescribir es solo el método loadUserByUserName. En el paquete de config creamos una nueva clase llamada EazyBankUserDetailsService que implemente UserDetailsService y le decimos que implemente el método a sobreescribir pero sin generar Copy JavaDoc pero si Generate missed JavaDoc. Debemos agregar a la clase la anotación @Service. 
+En la clase agregamos un atributo privado y final de tipo Customer Repository y lo inyectamos a través del constructor de la clase usando la anotación de lombok **@RequiredArgsConstructor**. Modificamos el método a sobrescribir para que consulte el usuario con el **email** usando el repository que creamos anteriormente y por el momento vamos a definir unos authorities solo para devolver el objeto que necesitamos retornar:
 
-En la clase agregamos un atributo privado y final de tipo Customer Repository y lo inyectamos a través del constructor de la clase usando la anotación de lombok @RequiredArgsConstructor. Modificamos el método a sobreescribir para que consulte el user con el username usando el repository que creamos anteriormente y por el momento vamos a definir unos authorities solo para devolver el objeto que necesitamos retornar (video minuto 10:25).
+<img width="1728" height="500" alt="clase service propia 9" src="https://github.com/user-attachments/assets/0e93c8fc-7f9d-4354-ae89-7e6cf1e42b3c" />
 
-Vamos a la clase config de seguridad y retiramos el método userDetailsService que nos ayudaba a traer la información de los usuarios de la base de datos. Iniciamos la App y por debajo la clase DaoAuthenticationProvider usara la clase que hemos creado para hacer la authentication (diapositiva material minuto 13:51) y funcionara igual. Ahora ya podemos ver los endpoints que necesitábamos.
+Vamos a la clase config de seguridad y retiramos el método userDetailsService que nos ayudaba a traer la información de los usuarios de la base de datos:
+
+<img width="1642" height="448" alt="retirar clase bd 10" src="https://github.com/user-attachments/assets/c684a76d-35f0-4a06-aff2-b4cd3dd5afc4" />
+
+Iniciamos la App y por debajo la clase DaoAuthenticationProvider usara la clase que hemos creado para hacer la authentication (diapositiva material minuto 13:51) y funcionara igual. Ahora ya podemos ver los endpoints que necesitábamos.
+
+
 
 
 
