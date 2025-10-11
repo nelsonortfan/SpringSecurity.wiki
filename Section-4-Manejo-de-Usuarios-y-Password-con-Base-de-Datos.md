@@ -77,5 +77,20 @@ INSERT  INTO `customer` (`email`, `pwd`, `role`) VALUES ('admin@example.com', '{
 
 <img width="1623" height="493" alt="imagen" src="https://github.com/user-attachments/assets/03594c32-aafc-42dc-afea-30465424fac5" />
 
+*******
+
+resumen video 31
+
+Agregamos la dependencia de Lombok, creamos el paquete model y creamos la clase entity que haga el mapeo con la tabla customer que definimos en la base de datos (minuto 7)
+
+creamos también un paquete repository y agregamos la interfaz que hereda de CrudRepository que nos ayudara con el CRUD de nuestra Entity. También definimos el método abstracto findByEmail que nos ayudara a buscar en la tabla un objeto filtrando por email (minuto 11:31)
+
+En general en una App de Spring Boot, la clase principal hace el escaneo automatico de donde encontrar las entidades y repositorios. En nuestro caso ya que la estructura del proyecto es estándar no se requiere, pero si estuviera en otra estructura de carpetas, podemos usar las anotaciones que se muestran (minuto 12:54), pero en este caso son opcionales.
+
+En algunos tutoriales o códigos, se suele ver la anotación @EnableWebSecurity en la clase principal o de configuracion para habilitar Spring Security, pero Spring Boot ahora la puede habilitar identificando las dependencias en el archivo pom.xml por lo que ya no es necesario agregarla obligatoriamente. Si la aplicación que se esta usando es de Spring Framework pero no posee dentro de sus dependencias Spring Boot en esos casos si se hace necesario agregar la anotación. 
+
+********
+
+
 
 
