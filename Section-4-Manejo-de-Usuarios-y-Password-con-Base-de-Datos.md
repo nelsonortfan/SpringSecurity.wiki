@@ -90,6 +90,14 @@ En general en una App de Spring Boot, la clase principal hace el escaneo automat
 En algunos tutoriales o códigos, se suele ver la anotación @EnableWebSecurity en la clase principal o de configuracion para habilitar Spring Security, pero Spring Boot ahora la puede habilitar identificando las dependencias en el archivo pom.xml por lo que ya no es necesario agregarla obligatoriamente. Si la aplicación que se esta usando es de Spring Framework pero no posee dentro de sus dependencias Spring Boot en esos casos si se hace necesario agregar la anotación. 
 
 ********
+video 32
+
+En la mayoría de proyectos para evitar tanto código con el CRUD de la creación de usuarios, se suele usar la interfaz UserDetailsSerice en vez de la UserDetailsManager, además que lo único que se debe sobreescribir es solo el método loadUserByUserName. En el paquete de config creamos una nueva clase llamada EazyBankUserDetailsService que implemente UserDetailsService y le decimos que implemente el método a sobreescribir pero sin generar Copy JavaDoc pero si Generate missed JavaDoc. Debemos agregar a la clase la anotación @Service. 
+
+En la clase agregamos un atributo privado y final de tipo Customer Repository y lo inyectamos a través del constructor de la clase usando la anotación de lombok @RequiredArgsConstructor. Modificamos el método a sobreescribir para que consulte el user con el username usando el repository que creamos anteriormente y por el momento vamos a definir unos authorities solo para devolver el objeto que necesitamos retornar (video minuto 10:25).
+
+Vamos a la clase config de seguridad y retiramos el método userDetailsService que nos ayudaba a traer la información de los usuarios de la base de datos. Iniciamos la App y por debajo la clase DaoAuthenticationProvider usara la clase que hemos creado para hacer la authentication (diapositiva material minuto 13:51) y funcionara igual. Ahora ya podemos ver los endpoints que necesitábamos.
+
 
 
 
