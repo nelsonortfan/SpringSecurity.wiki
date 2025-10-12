@@ -83,13 +83,13 @@ Agregamos la dependencia de Lombok, creamos el paquete model y creamos la clase 
 
 Creamos también un paquete repository y agregamos la interfaz que hereda de CrudRepository que nos ayudara con el CRUD de nuestra Entity. También definimos el método abstracto findByEmail que nos ayudara a buscar en la tabla un objeto filtrando por email.
 
-En general en una App de Spring Boot, la clase principal hace el escaneo automático de donde encontrar las entidades y repositorios. En nuestro caso ya que la estructura del proyecto es estándar no se requiere, pero si estuviera en otra estructura de carpetas, podemos usar las anotaciones que se muestran (minuto 12:54), pero en este caso son opcionales.
+En general en una App de Spring Boot, la clase principal hace el escaneo automático de donde encontrar las entidades y repositorios. En nuestro caso ya que la estructura del proyecto es estándar no se requiere, pero si estuviera en otra estructura de carpetas, podemos usar las anotaciones **@EnableJpaRepositories("com.eazybytes.repository")** y **@EntityScan("com.eazybytes.model)** pero en este caso son opcionales.
 
 En algunos tutoriales o códigos, se suele ver la anotación **@EnableWebSecurity** en la clase principal o de configuración para habilitar Spring Security, pero **Spring Boot** ahora la puede habilitar identificando las dependencias en el archivo **pom.xml** por lo que ya no es necesario agregarla obligatoriamente. Si la aplicación que se esta usando es de Spring Framework pero no posee dentro de sus dependencias Spring Boot en esos casos si se hace necesario agregar la anotación. 
 
 En la mayoría de proyectos para evitar tanto código con el CRUD de la creación de usuarios, se suele usar la interfaz **UserDetailsSerice** en vez de la **UserDetailsManager**, además que lo único que se debe sobrescribir es solo el método **loadUserByUserName**. En el paquete de config creamos una nueva clase llamada **EazyBankUserDetailsService** que implemente UserDetailsService y le decimos que implemente el método a sobreescribir pero sin generar Copy JavaDoc pero si Generate missed JavaDoc. Debemos agregar a la clase la anotación **@Service**:
 
-<img width="930" height="500" alt="EazyBankUserDetailsService 8" src="https://github.com/user-attachments/assets/0d5449e3-fd07-40a9-8f8d-b2afe4c0ee7a" />
+<img width="930" height="600" alt="EazyBankUserDetailsService 8" src="https://github.com/user-attachments/assets/0d5449e3-fd07-40a9-8f8d-b2afe4c0ee7a" />
 
 En la clase agregamos un atributo privado y final de tipo Customer Repository y lo inyectamos a través del constructor de la clase usando la anotación de lombok **@RequiredArgsConstructor**. Modificamos el método a sobrescribir para que consulte el usuario con el **email** usando el repository que creamos anteriormente y por el momento vamos a definir unos authorities solo para devolver el objeto que necesitamos retornar:
 
@@ -99,7 +99,11 @@ Vamos a la clase config de seguridad y retiramos el método userDetailsService q
 
 <img width="1642" height="448" alt="retirar clase bd 10" src="https://github.com/user-attachments/assets/c684a76d-35f0-4a06-aff2-b4cd3dd5afc4" />
 
-Iniciamos la App y por debajo la clase DaoAuthenticationProvider usara la clase que hemos creado para hacer la authentication (diapositiva material minuto 13:51) y funcionara igual. Ahora ya podemos ver los endpoints que necesitábamos.
+Iniciamos la App y por debajo la clase DaoAuthenticationProvider usara la clase que hemos creado para hacer la authentication y funcionara igual:
+
+<img width="1468" height="500" alt="imagen" src="https://github.com/user-attachments/assets/2714c857-d0c0-4957-95a3-8a5b51ff04e7" />
+
+Ahora ya podemos ver los endpoints que necesitábamos.
 
 
 
