@@ -105,6 +105,19 @@ Iniciamos la App y por debajo la clase DaoAuthenticationProvider usara la clase 
 
 Ahora ya podemos ver los endpoints que necesitábamos.
 
+**********
+
+video 33
+
+No usaremos la creación por default de Spring Security de UserDetailsManager ya que tiene limitaciones y en ocasiones las organizaciones necesitan algo mas particular.  Creamos entonces un nuevo controller llamado UserController con la anotación @RestController y con un método llamado registerUser que recibe como cuerpo un objeto Customer (aunque en la vida real usamos mas DAOs que Entidades pero por ahora se deja como ejemplo).  Como campo de la clase creamos uno privado y final de CustomerRepository. Creamos otro similar de tipo PasswordEncoder. En la clase Controller agregamos la anotación @RequiredArgsConstructor para poder inyectar estos campos. 
+
+El contenido de este método lo que hace es tomar el password que viene, lo convierte en un Hash y lo actualiza en el objeto recibido para que no se guarde plano. Luego lo guarda en la base de datos y si el id generado es mayor a 0 entonces podemos decir que se guardo exitosamente el usuario (video minu 9.11). Le añadimos al método la anotación @PostMapping("/register").
+
+Iniciamos la aplicación y abrimos Postman para crear una petición como la que se ve en el minuto 9:54 y debe ir sin No Auth en tipo de autorizacion. Si lo enviamos de primerazo tendremos un error de tipo 403. Eso se debe a que debemos ir a la clase de configuración de seguridad y en el requestMatchers agregar el nuevo endpoint para que sea permitido por todo el mundo. Si lo volvemos a enviar, tendremos de nuevo error 403 y es porque a diferencia de los métodos que traen data con GET, estamos enviando data a través de un POST y va a existir una protección CSRF. Para solucionarlo rápidamente, deshabilitaremos CSRF pero la idea es que en futuro veamos como se maneja el tema de CSRF. 
+
+Vamos a la clase de configuración de seguridad y en el método de defaultSecurityFilterChain a la petición http le agregamos la opción CSRF con una expresión lambda para deshabilitarlo. 
+Arrancamos la App y esta vez debe ser exitosa (no olvidar el /register) mostrándonos que fue exitosa la creación. 
+
 
 
 
