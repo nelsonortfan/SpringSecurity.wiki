@@ -115,9 +115,9 @@ El contenido de este método lo que hace es tomar el password que viene, lo conv
 
 Iniciamos la aplicación y abrimos Postman para crear una petición y debe ir sin No Auth en tipo de autorización:
 
-<img width="1863" height="563" alt="postman 2" src="https://github.com/user-attachments/assets/ad4ae316-9f18-407a-be47-72005ad85432" />
+<img width="1863" height="450" alt="postman 2" src="https://github.com/user-attachments/assets/ad4ae316-9f18-407a-be47-72005ad85432" />
 
-<img width="1863" height="578" alt="postman 3" src="https://github.com/user-attachments/assets/57f1da0b-cbac-412a-9b1a-a27054481ead" />
+<img width="1863" height="450" alt="postman 3" src="https://github.com/user-attachments/assets/57f1da0b-cbac-412a-9b1a-a27054481ead" />
 
 Si lo enviamos de primerazo tendremos un error de tipo 403:
 
