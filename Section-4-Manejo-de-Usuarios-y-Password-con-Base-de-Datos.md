@@ -105,9 +105,7 @@ Iniciamos la App y por debajo la clase DaoAuthenticationProvider usara la clase 
 
 Ahora ya podemos ver los endpoints que necesitábamos.
 
-**********
-
-video 33
+# Registro de usuarios en la Base de Datos
 
 No usaremos la creación por default de Spring Security de UserDetailsManager ya que tiene limitaciones y en ocasiones las organizaciones necesitan algo mas particular.  Creamos entonces un nuevo controller llamado UserController con la anotación @RestController y con un método llamado registerUser que recibe como cuerpo un objeto Customer (aunque en la vida real usamos mas DAOs que Entidades pero por ahora se deja como ejemplo).  Como campo de la clase creamos uno privado y final de CustomerRepository. Creamos otro similar de tipo PasswordEncoder. En la clase Controller agregamos la anotación @RequiredArgsConstructor para poder inyectar estos campos. 
 
@@ -115,11 +113,11 @@ El contenido de este método lo que hace es tomar el password que viene, lo conv
 
 <img width="1918" height="500" alt="UserController 1" src="https://github.com/user-attachments/assets/faa021b1-0f09-44d0-a8d2-af5e52804aff" />
 
-Iniciamos la aplicación y abrimos Postman para crear una petición y debe ir sin No Auth en tipo de autorizacion:
-
-<img width="1863" height="578" alt="postman 3" src="https://github.com/user-attachments/assets/57f1da0b-cbac-412a-9b1a-a27054481ead" />
+Iniciamos la aplicación y abrimos Postman para crear una petición y debe ir sin No Auth en tipo de autorización:
 
 <img width="1863" height="563" alt="postman 2" src="https://github.com/user-attachments/assets/ad4ae316-9f18-407a-be47-72005ad85432" />
+
+<img width="1863" height="578" alt="postman 3" src="https://github.com/user-attachments/assets/57f1da0b-cbac-412a-9b1a-a27054481ead" />
 
 Si lo enviamos de primerazo tendremos un error de tipo 403:
 
@@ -127,19 +125,19 @@ Si lo enviamos de primerazo tendremos un error de tipo 403:
 
 Eso se debe a que debemos ir a la clase de configuración de seguridad y en el requestMatchers agregar el nuevo endpoint para que sea permitido por todo el mundo:
 
-<img width="1840" height="500" alt="matchendpoint 5" src="https://github.com/user-attachments/assets/09aa3fc2-5268-4c0e-abc3-90cd0abf7b99" />
+<img width="1840" height="450" alt="matchendpoint 5" src="https://github.com/user-attachments/assets/09aa3fc2-5268-4c0e-abc3-90cd0abf7b99" />
 
 Si lo volvemos a enviar, tendremos de nuevo error 403 y es porque a diferencia de los métodos que traen data con GET, estamos enviando data a través de un POST y va a existir una protección CSRF. Para solucionarlo rápidamente, deshabilitaremos CSRF pero la idea es que en futuro veamos como se maneja el tema de CSRF. Vamos a la clase de configuración de seguridad y en el método de defaultSecurityFilterChain a la petición http le agregamos la opción CSRF con una expresión lambda para deshabilitarlo:
 
-<img width="1852" height="497" alt="csrf disable 6" src="https://github.com/user-attachments/assets/a96783e9-a67d-4af5-ac8d-327bb099ba9e" />
+<img width="1852" height="450" alt="csrf disable 6" src="https://github.com/user-attachments/assets/a96783e9-a67d-4af5-ac8d-327bb099ba9e" />
  
 Arrancamos la App y esta vez debe ser exitosa (no olvidar el /register) mostrándonos que fue exitosa la creación. 
 
-<img width="1862" height="500" alt="postman Ok 7" src="https://github.com/user-attachments/assets/0cafc423-0c38-48d1-969e-0862d9dea30c" />
+<img width="1862" height="450" alt="postman Ok 7" src="https://github.com/user-attachments/assets/0cafc423-0c38-48d1-969e-0862d9dea30c" />
 
 Validamos tambien la base de datos:
 
-<img width="1918" height="500" alt="bd validar usuario 8" src="https://github.com/user-attachments/assets/33824981-4341-4bc0-b0b3-baeed218dc79" />
+<img width="1918" height="450" alt="bd validar usuario 8" src="https://github.com/user-attachments/assets/33824981-4341-4bc0-b0b3-baeed218dc79" />
 
 Vemos que en la base de datos es guardado el password con el Hash de BCrypt por lo que el uso de {noop} es parte de la contraseña al momento que la vayamos a usar. Usamos el nuevo usuario y el password para acceder a un endpoint restringido y vemos que funciona:
 
