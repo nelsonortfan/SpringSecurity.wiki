@@ -12,9 +12,18 @@ En general el método supports es el que nos conectara con la clase que manejara
 
 ## Proyecto
 
-Copiamos el proyecto anterior y lo renombramos a section6. Dentro del paquete config, creamos la clase EazyBankUsernamePwdAuthenticationProvider:
+Copiamos el proyecto anterior y lo renombramos a section6. Dentro del paquete config, creamos la clase EazyBankUsernamePwdAuthenticationProvider con la anotacion @Component que nos permitirá crear nuestro propio Bean para usarlo como Authentication Provider:
 
 <img width="1916" height="631" alt="imagen" src="https://github.com/user-attachments/assets/512f2405-b2ac-46df-9e40-df56800fe3d6" />
+
+En la lógica del método supports usaremos la misma que tiene la clase AbstractUserDetailsAuthenticationProvider ya que usaremos usuario y password. En otros casos puede cambiar la lógica para necesidades como OAuth2.
+
+Para el método **authenticate**, podríamos usar por recomendación de Spring Security la clase que hemos implementado EazyBankUserDetailsService, pero por simplicidad no lo haremos y en su lugar lo haremos con **UserDetailsService**. Para ello lo inyectaremos en el constructor y por ende usaremos la anotación **@RequiredArgsConstructor** sobre la clase:
+
+<img width="1910" height="921" alt="imagen" src="https://github.com/user-attachments/assets/94a946e4-5d7a-4aff-b8fe-2c42523f0d5a" />
+
+
+
 
 
 
