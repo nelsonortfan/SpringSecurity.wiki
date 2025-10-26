@@ -5,4 +5,5 @@
 1. [Section 2](https://github.com/nelsonortfan/SpringSecurity/wiki/Section-2-Control-de-Endpoints)
 1. [Section 3](https://github.com/nelsonortfan/SpringSecurity/wiki/Section-3-Manejo-de-Usuarios-y-Password-en-Memoria)
 1. [Section 4](https://github.com/nelsonortfan/SpringSecurity/wiki/Section-4-Manejo-de-Usuarios-y-Password-con-Base-de-Datos)
+1. [Section 6](https://github.com/nelsonortfan/SpringSecurity/wiki/Section-6-Authentication-Provider)
 
