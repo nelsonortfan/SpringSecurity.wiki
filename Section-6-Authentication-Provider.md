@@ -9,3 +9,12 @@ Pueden existir restricciones de autenticación que sea para personas > 18 o para
 En Spring Security se tiene la interfaz AuthenticationProvider con 2 metodos: authenticate y supports. El primero es para la lógica de la autenticación, el cual recibe un objeto del tipo Authentication que contiene usuario, password, etc. En nuestro caso la clase por default que usamos para ello es DaoAuthenticationProvider quien extiende a su vez la clase AbstractUserDetailsAuthenticationProvider. El segundo método, supports, nos define que tipo ded Authentication vamos a usar o soportar. El que estamos usando en el DAO es del tipo UsernamePasswordAuthenticationToken. Para ver los diferentes tipos, podemos ir a la interfaz Authentication se Spring Security y veremos los diferentes tipos de clases que implementan los distintos tipos como la clase UsernamePasswordAuthenticationToken con base en el tipo serán llamadas estas clases por el Provider Manager.
 
 En general el método supports es el que nos conectara con la clase que manejara el tipo de Authentication a usar. 
+
+## Proyecto
+
+Copiamos el proyecto anterior y lo renombramos a section6. Dentro del paquete config, creamos la clase EazyBankUsernamePwdAuthenticationProvider:
+
+<img width="1916" height="631" alt="imagen" src="https://github.com/user-attachments/assets/512f2405-b2ac-46df-9e40-df56800fe3d6" />
+
+
+
