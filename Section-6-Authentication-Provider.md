@@ -1,6 +1,8 @@
 Hasta este momento hemos usado la clase DaoAuthProvider para autenticar a los usuarios. Sin embargo, existirán escenarios donde la autenticación no se hace solo con usuario y password, puede ser con la OAUTH2, JAAS entre otros, por lo que necesitamos crear nuestro propio Authentication Provider. 
 Dado que podemos tener varios Authentication Providers, será el Provider Manager quien decida cual usar basado en los Spring Security Filters. El Provider Manager es una implementación del Authentication Manager.
 
+<img width="1581" height="890" alt="imagen" src="https://github.com/user-attachments/assets/a8d82d9d-2552-4a00-9ceb-a3bce1fc860c" />
+
 Hasta el momento hemos visto que DaoAuthProvider se basa en clases o interfaces como UserDetailsService o en nuestras propias implementaciones como EazybankUserDetailsService para cargar los detalles del usuario. Es el DaoAuthProvider quien compara la información para autenticar o no.
 Pueden existir restricciones de autenticación que sea para personas > 18 o para personas de ciertos países y en estos casos el DaoAuthProvider no serviría por default. Tenemos que implementar el nuestro para estos requerimientos.
 
