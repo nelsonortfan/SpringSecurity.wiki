@@ -24,6 +24,10 @@ Para el método **authenticate**, podríamos usar por recomendación de Spring S
 
 Subir la base de datos y ejecutar la aplicación, hacer la autenticación para ver uno de los endpoints y debe funcionar.
 
+## Configuraciones de seguridad en los ambientes basadas en Spring Profile
+
+En la vida real, los proyectos se manejan por ambientes, como PRD para usuarios finales y los ambientes QAT, IST, DEV (lower environments) para los QAs, Developers, Business Analists. En los ambientes bajos se requieren condiciones de autenticación menos exigentes que en PRD por lo que aprovecharemos los Profiles que brinda Spring Boot para manejar este tema. 
+
 
 
 
