@@ -44,6 +44,20 @@ De manera similar agregamos la misma anotación de profile para la clase inicial
 
 <img width="1912" height="450" alt="imagen" src="https://github.com/user-attachments/assets/7dc68875-dc0e-403f-8f54-18138828da1e" />
 
+Activamos el profile por medio de una variable de ambiente:
+
+<img width="1605" height="600" alt="imagen" src="https://github.com/user-attachments/assets/f4a36780-f1b0-4ec3-80e4-171563d4bdc6" />
+
+Iniciamos la aplicacion y al arrancar con el perfil default, vemos que si colocamos el usuario pero un password que no sea el de la BD, nos deja pasar a ver el endpoint:
+
+<img width="1420" height="502" alt="imagen" src="https://github.com/user-attachments/assets/b3b31aab-8f68-4691-8c1b-d30f9d3a48f4" />
+
+
+<img width="1602" height="311" alt="imagen" src="https://github.com/user-attachments/assets/72627198-2c81-415f-9799-840792f077e7" />
+
+De esta manera vemos que para ambientes bajos no pone restricciones con el password que sea igual al de la BD.
+
+Reiniciamos la App pero esta vez colocamos el profile de PRD:
 
 
 
