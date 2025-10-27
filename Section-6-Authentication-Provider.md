@@ -36,5 +36,17 @@ Y en el archivo que teniamos inicialmente hacemos las siguientes modificaciones 
 
 <img width="1907" height="500" alt="imagen" src="https://github.com/user-attachments/assets/5c39014e-46fc-4865-8025-7ca71b08ea1a" />
 
+En el paquete config, copiamos la clase que hemos creado y la renombramos agregando la palabra Prd. Adicional le agregamos la anotación para manejar del profile de PRD:
+
+<img width="1913" height="500" alt="imagen" src="https://github.com/user-attachments/assets/e280959f-50e3-4c4f-b950-5d73fed7068d" />
+
+De manera similar agregamos la misma anotación de profile para la clase inicial que teníamos pero le colocamos la condición para que sea para ambientes diferentes de PRD y le cambiamos la forma de autenticación para que pueda ingresar con cualquier password:
+
+<img width="1912" height="500" alt="imagen" src="https://github.com/user-attachments/assets/7dc68875-dc0e-403f-8f54-18138828da1e" />
+
+
+
+
+
 
 
