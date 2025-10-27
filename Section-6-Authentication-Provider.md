@@ -28,6 +28,13 @@ Subir la base de datos y ejecutar la aplicación, hacer la autenticación para v
 
 En la vida real, los proyectos se manejan por ambientes, como PRD para usuarios finales y los ambientes QAT, IST, DEV (lower environments) para los QAs, Developers, Business Analists. En los ambientes bajos se requieren condiciones de autenticación menos exigentes que en PRD por lo que aprovecharemos los Profiles que brinda Spring Boot para manejar este tema. 
 
+Para ello, creamos el siguiente archivo de properties con el nombre de prod para que maneje ese profile:
+
+<img width="1907" height="500" alt="imagen" src="https://github.com/user-attachments/assets/a9946aaf-f156-4695-83f9-dec0c0474d1f" />
+
+Y en el archivo que teniamos inicialmente hacemos las siguientes modificaciones en el manejo del perfil:
+
+<img width="1907" height="500" alt="imagen" src="https://github.com/user-attachments/assets/5c39014e-46fc-4865-8025-7ca71b08ea1a" />
 
 
 
