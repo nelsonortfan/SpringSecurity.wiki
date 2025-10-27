@@ -50,14 +50,32 @@ Activamos el profile por medio de una variable de ambiente:
 
 Iniciamos la aplicacion y al arrancar con el perfil default, vemos que si colocamos el usuario pero un password que no sea el de la BD, nos deja pasar a ver el endpoint:
 
-<img width="1420" height="502" alt="imagen" src="https://github.com/user-attachments/assets/b3b31aab-8f68-4691-8c1b-d30f9d3a48f4" />
+<img width="1420" height="400" alt="imagen" src="https://github.com/user-attachments/assets/b3b31aab-8f68-4691-8c1b-d30f9d3a48f4" />
 
 
-<img width="1602" height="311" alt="imagen" src="https://github.com/user-attachments/assets/72627198-2c81-415f-9799-840792f077e7" />
+<img width="1602" height="250" alt="imagen" src="https://github.com/user-attachments/assets/72627198-2c81-415f-9799-840792f077e7" />
 
 De esta manera vemos que para ambientes bajos no pone restricciones con el password que sea igual al de la BD.
 
 Reiniciamos la App pero esta vez colocamos el profile de PRD:
+
+<img width="1597" height="865" alt="imagen" src="https://github.com/user-attachments/assets/df697891-59e5-4d03-b19f-da52cd746d3d" />
+
+Y modificamos el archivo application.properties:
+
+<img width="1918" height="502" alt="imagen" src="https://github.com/user-attachments/assets/892c0dbe-c2d0-4a8d-a2ab-b3a461de9624" />
+
+Iniciamos la aplicacion para ver el profile:
+
+<img width="1850" height="501" alt="imagen" src="https://github.com/user-attachments/assets/95eab5ec-0230-4277-ab6f-fd60a0f2682b" />
+
+Si intentamos esta vez mirar el endpoint e ingresamos un password erroneo nos mostrara error:
+
+<img width="1572" height="552" alt="imagen" src="https://github.com/user-attachments/assets/aff0e562-55fb-4e39-9aac-df9158661d85" />
+
+Debemos ingresar el password correcto:
+
+<img width="1595" height="327" alt="imagen" src="https://github.com/user-attachments/assets/38c6e020-62db-4bda-807c-109cdb85ac08" />
 
 
 
