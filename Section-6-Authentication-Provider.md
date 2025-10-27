@@ -59,23 +59,23 @@ De esta manera vemos que para ambientes bajos no pone restricciones con el passw
 
 Reiniciamos la App pero esta vez colocamos el profile de PRD:
 
-<img width="1597" height="865" alt="imagen" src="https://github.com/user-attachments/assets/df697891-59e5-4d03-b19f-da52cd746d3d" />
+<img width="1597" height="500" alt="imagen" src="https://github.com/user-attachments/assets/df697891-59e5-4d03-b19f-da52cd746d3d" />
 
 Y modificamos el archivo application.properties:
 
-<img width="1918" height="502" alt="imagen" src="https://github.com/user-attachments/assets/892c0dbe-c2d0-4a8d-a2ab-b3a461de9624" />
+<img width="1918" height="400" alt="imagen" src="https://github.com/user-attachments/assets/892c0dbe-c2d0-4a8d-a2ab-b3a461de9624" />
 
 Iniciamos la aplicacion para ver el profile:
 
-<img width="1850" height="501" alt="imagen" src="https://github.com/user-attachments/assets/95eab5ec-0230-4277-ab6f-fd60a0f2682b" />
+<img width="1850" height="400" alt="imagen" src="https://github.com/user-attachments/assets/95eab5ec-0230-4277-ab6f-fd60a0f2682b" />
 
 Si intentamos esta vez mirar el endpoint e ingresamos un password erroneo nos mostrara error:
 
-<img width="1572" height="552" alt="imagen" src="https://github.com/user-attachments/assets/aff0e562-55fb-4e39-9aac-df9158661d85" />
+<img width="1572" height="450" alt="imagen" src="https://github.com/user-attachments/assets/aff0e562-55fb-4e39-9aac-df9158661d85" />
 
 Debemos ingresar el password correcto:
 
-<img width="1595" height="327" alt="imagen" src="https://github.com/user-attachments/assets/38c6e020-62db-4bda-807c-109cdb85ac08" />
+<img width="1595" height="250" alt="imagen" src="https://github.com/user-attachments/assets/38c6e020-62db-4bda-807c-109cdb85ac08" />
 
 
 
