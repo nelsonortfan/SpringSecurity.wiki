@@ -24,3 +24,11 @@ Para conectar esta clase con Spring Security, vamos a la clase ProjectSecurityPr
 
 Enviamos una petición desde Postman con Basic Auth y colocando un usuario y un password erróneo, como resultado debemos ver un error 401. Y si miramos en los Headers, veremos la key-value que hemos definido. Si queremos cambiar el body del response, podemos hacer modificaciones en el método commence de nuestra clase implementada colocando los valores que deseamos mostrar en el formato necesario para ser mostrados en el body (minu 12:25). 
 Volvemos a enviar la petición en Postman con un password erróneo y veremos la respuesta personalizada.
+
+Resumen Video 53
+
+También podemos hacer nuestras propias personalizaciones para controlar las autorizaciones y eso se hace implementando en una clase la interfaz AccessDeniedHandler. Para ello, creamos una nueva clase en el paquete exceptionhandling con el nombre de **CustomAccessDeniedHandler** que implementara la interfaz y el método handle. Copiamos en su interior el mismo contenido que teníamos en la clase **CustomBasicAuthenticationEntryPoint** y empezamos a modificarla con lo necesario para que devuelva que el error es de authorization y el HttpStatus es FORBIDDEN para un status error code 403. Vamos a la clase ProjectSecurityConfig y en el método defaultSecurityFilterChain agregamos a la variable http la excepción global para que arroje este error 403 con la clase que implementamos. Nuevamente se usara una expresion Lambda (minuto 4.01). 
+
+Iniciamos la App, abrimos Postman y con el usuario y password correcto, apuntamos a un endpoint que no exista para obtener el error code 403 y en el Header ver la key-value que hemos configurado para esta clase. Si lo hacemos también por el navegador, apuntando a un endpoint que no exista luego de ingresar las credenciales veremos el contenido del mensaje diciendo que no estamos autorizados. 
+
+Finalmente, el cambio que hicimos en la clase ProjectSecurityConfig lo hacemos en la clase ProjectSecurityProdConfig para que queden igual. 
