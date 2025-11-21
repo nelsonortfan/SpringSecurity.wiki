@@ -23,3 +23,13 @@ Se vera la siguiente App ejecutada:
 Para la App del Backend, necesitamos limpiar la BD y ejecutamos los Scripts SQL del siguiente link: [SQL](https://github.com/nelsonortfan/SpringSecurity/blob/main/springsecsection8/src/main/resources/sql/scripts.sql)
 
 <img width="1918" height="600" alt="BD 5" src="https://github.com/user-attachments/assets/b8b2c051-5329-4c3e-8a17-72cf464d913c" />
+
+# ISSUE CORS
+
+Iniciamos la App del [Backend](https://github.com/nelsonortfan/SpringSecurity/tree/Section.8.0/springsecsection8) y tratamos de acceder desde Postman al endpoint de /notices:
+
+<img width="1918" height="600" alt="Postman 7" src="https://github.com/user-attachments/assets/9679a3cf-b494-411d-959a-566d115f28e8" />
+
+Sin embargo, si hacemos lo mismo desde la UI no tendremos respuesta. Si vemos la consola de desarrollo del navegador, vemos que se presenta el error de CORS que es la proteccion que brinda el navegador:
+
+<img width="1918" height="600" alt="Error CORS 6" src="https://github.com/user-attachments/assets/75625a11-2306-43fc-a102-ed872a9ed94c" />
