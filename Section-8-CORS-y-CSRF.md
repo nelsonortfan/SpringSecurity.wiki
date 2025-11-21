@@ -16,4 +16,4 @@ Iniciamos la App con el comando `ng serve`:
 
 Se vera la siguiente App ejecutada:
 
-<img width="1918" height="800" alt="Inicio App 4" src="https://github.com/user-attachments/assets/15090ae7-8162-42b1-ad2a-95a2b62edda1" />
+<img width="1918" height="700" alt="Inicio App 4" src="https://github.com/user-attachments/assets/15090ae7-8162-42b1-ad2a-95a2b62edda1" />
