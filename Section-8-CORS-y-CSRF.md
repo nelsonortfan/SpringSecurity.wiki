@@ -13,3 +13,7 @@ Luego, ejecutamos el comando `npm install -g @angular/cli` para que pueda inicia
 Iniciamos la App con el comando `ng serve`:
 
 <img width="1412" height="803" alt="inicio server 3" src="https://github.com/user-attachments/assets/91c63745-7a7d-4808-aea3-10ee7133baa2" />
+
+Se vera la siguiente App ejecutada:
+
+<img width="1918" height="800" alt="Inicio App 4" src="https://github.com/user-attachments/assets/15090ae7-8162-42b1-ad2a-95a2b62edda1" />
