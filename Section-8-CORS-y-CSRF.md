@@ -24,7 +24,7 @@ Para la App del Backend, necesitamos limpiar la BD y ejecutamos los Scripts SQL 
 
 <img width="1918" height="600" alt="BD 5" src="https://github.com/user-attachments/assets/b8b2c051-5329-4c3e-8a17-72cf464d913c" />
 
-# ISSUE CORS
+# Issue CORS
 
 Iniciamos la App del [Backend](https://github.com/nelsonortfan/SpringSecurity/tree/Section.8.0/springsecsection8) y tratamos de acceder desde Postman al endpoint de /notices:
 
@@ -33,3 +33,22 @@ Iniciamos la App del [Backend](https://github.com/nelsonortfan/SpringSecurity/tr
 Sin embargo, si hacemos lo mismo desde la UI no tendremos respuesta. Si vemos la consola de desarrollo del navegador, vemos que se presenta el error de CORS que es la proteccion que brinda el navegador:
 
 <img width="1918" height="600" alt="Error CORS 6" src="https://github.com/user-attachments/assets/75625a11-2306-43fc-a102-ed872a9ed94c" />
+
+# Solución Issue CORS
+
+Modificamos la clase de configuración de seguridad para que acepte solo la url de Angular. Lo hacemos primero en la clase de profile default:
+
+<img width="1917" height="600" alt="clase default seguridad 8" src="https://github.com/user-attachments/assets/9366a90f-d5dd-41b1-9169-260e441d4ba8" />
+
+Copiamos el mismo cambio del código para el profile PRD:
+
+<img width="1918" height="600" alt="clase prod seguridad 9" src="https://github.com/user-attachments/assets/5f8c818c-eefd-4d73-9e73-14eb43bd6b5e" />
+
+Subimos de nuevo la App, y esta vez desde la UI vemos que se ve la información y ya no hay error CORS:
+
+<img width="1918" height="600" alt="Cors solucionado 10" src="https://github.com/user-attachments/assets/b69dd64c-806c-4ad5-be08-e731b426752f" />
+
+
+
+
+
