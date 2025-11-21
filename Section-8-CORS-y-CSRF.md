@@ -17,3 +17,9 @@ Iniciamos la App con el comando `ng serve`:
 Se vera la siguiente App ejecutada:
 
 <img width="1918" height="600" alt="Inicio App 4" src="https://github.com/user-attachments/assets/15090ae7-8162-42b1-ad2a-95a2b62edda1" />
+
+# Setup Base de Datos
+
+Para la App del Backend, necesitamos limpiar la BD y ejecutamos los Scripts SQL del siguiente link: [SQL](https://github.com/nelsonortfan/SpringSecurity/blob/main/springsecsection8/src/main/resources/sql/scripts.sql)
+
+<img width="1918" height="600" alt="BD 5" src="https://github.com/user-attachments/assets/b8b2c051-5329-4c3e-8a17-72cf464d913c" />
