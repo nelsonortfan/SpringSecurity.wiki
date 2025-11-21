@@ -48,6 +48,17 @@ Subimos de nuevo la App, y esta vez desde la UI vemos que se ve la información 
 
 <img width="1918" height="600" alt="Cors solucionado 10" src="https://github.com/user-attachments/assets/b69dd64c-806c-4ad5-be08-e731b426752f" />
 
+Si vemos en Network y en el name notices podemos ver los datos del Header:
+
+<img width="1918" height="600" alt="consola web cors network 11" src="https://github.com/user-attachments/assets/ea65367a-21ea-4f32-8a50-b39cc74ffc3c" />
+
+<img width="1918" height="400" alt="consola web cors network  response header 13" src="https://github.com/user-attachments/assets/da82c20b-23ec-4ab7-bccb-b7fe859aacf1" />
+
+de igual forma podemos ver la respuesta del Body del backend:
+
+<img width="1918" height="600" alt="consola web cors network  response body 12" src="https://github.com/user-attachments/assets/ee0add45-e5c6-4d92-b619-d920c0cd7c0d" />
+
+
 
 
 
