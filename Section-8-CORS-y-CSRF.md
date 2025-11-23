@@ -146,7 +146,7 @@ Para solucionarlo, en el Header de la petición agregamos la llave X-XSRF-TOKEN 
  
 Ahora vamos a hacer modificaciones sobre el Front End. En el archivo login.component.ts importamos la librería para la cookie. Modificamos ese archivo para que pueda leer la cookie XSRF y la agregue a la sesión:
 
-<img width="907" height="700" alt="Angular_csrf_23" src="https://github.com/user-attachments/assets/7d9cffb6-ee7a-43c8-8c96-9f6685ec0a2e" />
+<img width="907" height="600" alt="Angular_csrf_23" src="https://github.com/user-attachments/assets/7d9cffb6-ee7a-43c8-8c96-9f6685ec0a2e" />
 
 Abrimos ahora el archivo app.request.interceptor.ts y modificamos para agregar la cookie X-XSRF-TOKEN en el header:
 
@@ -154,27 +154,27 @@ Abrimos ahora el archivo app.request.interceptor.ts y modificamos para agregar l
 
 Abrimos el archivo logout.component.ts y comentamos la linea del XSRF-Token:
 
-<img width="1132" height="550" alt="Angular_csrf_25b" src="https://github.com/user-attachments/assets/4a3e42e6-b609-4dc0-9d41-72706aad931e" />
+<img width="1132" height="500" alt="Angular_csrf_25b" src="https://github.com/user-attachments/assets/4a3e42e6-b609-4dc0-9d41-72706aad931e" />
 
 Abrimos el archivo dashboard.service.ts y en el método saveMessage le agregamos la opción de que sea con credentials ya que el backend estará esperando esta data:
 
-<img width="1723" height="650" alt="Angular_csrf_25" src="https://github.com/user-attachments/assets/1c87103b-a2d3-4f31-85e8-411cec13884e" />
+<img width="1723" height="600" alt="Angular_csrf_25" src="https://github.com/user-attachments/assets/1c87103b-a2d3-4f31-85e8-411cec13884e" />
 
 Subimos la App de UI y miramos en la consola de desarrollador que en Application no hayan Cookies para http://localhost:4200 (limpiar las cookies si aplica). En el formulario de "Contact Us" agregamos información de prueba y al momento de enviarla, si vemos la ventana de Console aparece un error 403:
 
-<img width="1918" height="700" alt="Angular_csrf_26" src="https://github.com/user-attachments/assets/3a3dd927-6c43-4c50-ab24-c46d69ec174b" />
+<img width="1918" height="600" alt="Angular_csrf_26" src="https://github.com/user-attachments/assets/3a3dd927-6c43-4c50-ab24-c46d69ec174b" />
 
 Para solucionarlo, en la UI vamos al formulario de Login y nos autenticamos con el usuario de happy@example.com usado anteriormente en Postman:
 
-<img width="1918" height="700" alt="Angular_csrf_27" src="https://github.com/user-attachments/assets/acdcce40-0efe-4251-bee3-93679c7d114b" />
+<img width="1918" height="600" alt="Angular_csrf_27" src="https://github.com/user-attachments/assets/acdcce40-0efe-4251-bee3-93679c7d114b" />
 
 Una vez hecho eso, veremos que en la App de UI se generan las 2 cookies:
 
-<img width="1918" height="700" alt="Angular_csrf_28" src="https://github.com/user-attachments/assets/7b0cb93f-46c3-44a9-999d-72885a1e931a" />
+<img width="1918" height="600" alt="Angular_csrf_28" src="https://github.com/user-attachments/assets/7b0cb93f-46c3-44a9-999d-72885a1e931a" />
 
 Nos deslogueamos de la App y vamos nuevamente al form de Contact US teniendo en cuenta que mantenemos las cookies y esta vez al enviar la data de prueba no veremos ningún error 403 en la consola:
 
-<img width="1917" height="700" alt="Angular_csrf_30" src="https://github.com/user-attachments/assets/80632cf3-0a35-4ad1-8e66-bde732b1a49c" />
+<img width="1917" height="600" alt="Angular_csrf_30" src="https://github.com/user-attachments/assets/80632cf3-0a35-4ad1-8e66-bde732b1a49c" />
 
 Si vamos a la pestaña Network y en Name buscamos "contact" veremos que en los Headers aparece el valor X-Xsrf-token. Esto que acabamos de hacer puede funcionar para paginas privadas que requieren la autenticación inicial para asegurarse contra CSRF. Veremos luego como se manejan las paginas publicas.
 
