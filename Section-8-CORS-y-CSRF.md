@@ -100,15 +100,50 @@ Y para que la App sepa que debe usar ese filter, lo agregamos en la clase de con
 
 <img width="1573" height="600" alt="CSRF_solucion_11" src="https://github.com/user-attachments/assets/133c7aee-1491-4f65-ab0c-745ef8446a75" />
 
-video 82
+En la misma clase de configuración, creamos una variable para que nos ayude con el manejo de las peticiones http con CSRF:
 
-En la misma clase de configuración, creamos una variable para que nos ayude con el manejo de las peticiones http con CSRF (min 3:05). Modificamos el método anterior con esta nueva variable (min 4:09).En este momento no se esta generando ninguna cookie de JSessionID, entonces tenemos que modificar el código para que lo genere pero que no lo guarde en el contexto por temas de seguridad. Asi se genera el JsessionID y no tenemos que loguearnos en cada request, la modificación esta en (min 5:50). Subimos la App.
+<img width="1473" height="600" alt="CSRF_solucion_12" src="https://github.com/user-attachments/assets/01ccb8ec-1100-4461-99a9-83fe768ca435" />
 
-Desde Postman vamos a hacer una petición POST con el endpoint /user y usando Basic Auth con user happy@example.com y password EazyBytes@54321 Durante la primera vez que se hace la autenticación, el token CSRF va a ser generado. Al enviar la petición tendremos la respuesta de usuario creado pero sin el password ya que en Customer el password (pwd) lo tenemos con la propiedad de solo escritura. Para la UI la fecha no es entregada y por eso se usa en ese campo de la clase la anotación @JsonIgnore.
+Modificamos el método anterior con esta nueva variable:
 
-En la respuesta de la petición de postman, vamos a Cookies y debemos ver 2, JSESSIONID y XSRF-TOKEN. 
+<img width="1462" height="550" alt="CSRF_solucion_13" src="https://github.com/user-attachments/assets/d772c6f0-00a9-4e43-9283-abf80d797451" />
 
-Vamos a enviar otra petición POST al endpoint /contact (min 9:16) pero sin datos de Basic Auth. En su lugar, en las Cookies colocamos las cookies que se han creado de la petición anterior. Si enviamos la petición tendremos un error 403 ya que en la cabecera de la petición no se esta enviando el token con la llave X-XSRF-TOKEN. Para solucionarlo, en el Header de la petición agregamos la llave X-XSRF-TOKEN con el valor de la Cookie obtenida. Al enviarla veremos que la petición es exitosa. 
+En este momento no se esta generando ninguna cookie de JSessionID, entonces tenemos que modificar el código para que lo genere pero que no lo guarde en el contexto por temas de seguridad. Asi se genera el JsessionID y no tenemos que loguearnos en cada request:
+
+<img width="1562" height="600" alt="CSRF_solucion_14" src="https://github.com/user-attachments/assets/8eaa2d82-101b-48d7-87f7-6fc948fc44b9" />
+
+Subimos la App.
+
+Desde Postman vamos a hacer una petición POST con el endpoint /user y usando Basic Auth con user happy@example.com y password EazyBytes@54321:
+
+<img width="1325" height="400" alt="CSRF_solucion_15" src="https://github.com/user-attachments/assets/30ff9554-8ce3-4478-8c76-774ef2f2704f" />
+
+Durante la primera vez que se hace la autenticación, el token CSRF va a ser generado. Al enviar la petición tendremos la respuesta de usuario creado pero sin el password ya que en Customer el password (pwd) lo tenemos con la propiedad de solo escritura. Para la UI la fecha no es entregada y por eso se usa en ese campo de la clase la anotación @JsonIgnore:
+
+<img width="1320" height="550" alt="CSRF_solucion_16" src="https://github.com/user-attachments/assets/95879eb7-a64b-401c-ab73-266ab4a942ef" />
+
+En la respuesta de la petición de postman, vamos a Cookies y debemos ver 2, JSESSIONID y XSRF-TOKEN:
+
+<img width="1328" height="550" alt="CSRF_solucion_17" src="https://github.com/user-attachments/assets/40ca677b-7512-4c31-95f3-f78bcf5591fe" />
+
+Vamos a enviar otra petición POST al endpoint /contact pero sin datos de Basic Auth:
+
+<img width="1325" height="488" alt="CSRF_solucion_18" src="https://github.com/user-attachments/assets/c888c416-6368-48e1-8d71-95cc06aacdf3" />
+
+En su lugar, en las Cookies colocamos las cookies que se han creado de la petición anterior:
+
+<img width="1057" height="600" alt="CSRF_solucion_19" src="https://github.com/user-attachments/assets/ddb93e28-9de7-4647-8fe9-1d50f8d68bde" />
+
+Si enviamos la petición tendremos un error 403 ya que en la cabecera de la petición no se esta enviando el token con la llave X-XSRF-TOKEN:
+
+<img width="1327" height="550" alt="CSRF_solucion_20" src="https://github.com/user-attachments/assets/d8c9edbf-2910-47fb-8b72-0b7f798fca13" />
+
+Para solucionarlo, en el Header de la petición agregamos la llave X-XSRF-TOKEN con el valor de la Cookie obtenida. Al enviarla veremos que la petición es exitosa:
+
+<img width="1317" height="550" alt="CSRF_solucion_21" src="https://github.com/user-attachments/assets/6f54a551-013d-4364-aa5f-4c3b1f01bd85" />
+
+<img width="1316" height="550" alt="CSRF_solucion_22" src="https://github.com/user-attachments/assets/fa181c61-bb07-4b79-a012-e9bc005e5d98" />
+ 
 
 Video 83
 
