@@ -58,7 +58,39 @@ de igual forma podemos ver la respuesta del Body del backend:
 
 <img width="1918" height="600" alt="consola web cors network  response body 12" src="https://github.com/user-attachments/assets/ee0add45-e5c6-4d92-b619-d920c0cd7c0d" />
 
+# CSRF
 
+
+
+video 81
+
+en la clase de configuración de seguridad del profile default modificamos para que genere el token CSRF con opción de Cookie de manera Lazy (minuto 7:57)
+
+Ya que la inicialización es Lazy, debemos crear un código para que se lea la cookie. Se crea un nuevo paquete llamado filter y una clase dentro llamada CsrfCookieFilter que extiende a OncePerRequestFilter (minuto 8.19). Implementamos el método para que el token sea generado con la ayuda del filter (min 10:35) y para que la App sepa que debe usar ese filter, lo agregamos en la clase de configuración de seguridad del profile default para que cargue ese filter después de que se haya autenticado usando el filter de BasicAuthenticationFilter (min 12:04).
+
+video 82
+
+En la misma clase de configuración, creamos una variable para que nos ayude con el manejo de las peticiones http con CSRF (min 3:05). Modificamos el método anterior con esta nueva variable (min 4:09).En este momento no se esta generando ninguna cookie de JSessionID, entonces tenemos que modificar el código para que lo genere pero que no lo guarde en el contexto por temas de seguridad. Asi se genera el JsessionID y no tenemos que loguearnos en cada request, la modificación esta en (min 5:50). Subimos la App.
+
+Desde Postman vamos a hacer una petición POST con el endpoint /user y usando Basic Auth con user happy@example.com y password EazyBytes@54321 Durante la primera vez que se hace la autenticación, el token CSRF va a ser generado. Al enviar la petición tendremos la respuesta de usuario creado pero sin el password ya que en Customer el password (pwd) lo tenemos con la propiedad de solo escritura. Para la UI la fecha no es entregada y por eso se usa en ese campo de la clase la anotación @JsonIgnore.
+
+En la respuesta de la petición de postman, vamos a Cookies y debemos ver 2, JSESSIONID y XSRF-TOKEN. 
+
+Vamos a enviar otra petición POST al endpoint /contact (min 9:16) pero sin datos de Basic Auth. En su lugar, en las Cookies colocamos las cookies que se han creado de la petición anterior. Si enviamos la petición tendremos un error 403 ya que en la cabecera de la petición no se esta enviando el token con la llave X-XSRF-TOKEN. Para solucionarlo, en el Header de la petición agregamos la llave X-XSRF-TOKEN con el valor de la Cookie obtenida. Al enviarla veremos que la petición es exitosa. 
+
+Video 83
+
+Ahora vamos a hacer modificaciones sobre el Front End. En el archivo login.component.ts importamos la librería para la cookie (min 0:51). Modificamos ese archivo para que pueda leer la cookie XSRF y la agregue a la sesión (min 2:14).
+
+Abrimos ahora el archivo app.request.interceptor.ts y modificamos para agregar la cookie X-XSRF-TOKEN en el header (min 3.36).  
+
+abrimos el archivo logout.component.ts y comentamos la linea del XSRF-Token (min 3:46). 
+
+Abrimos el archivo dashboard.service.ts y en el método saveMessage le agregamos la opción de que sea con credentials (min 4:39) ya que el backend estará esperando esta data.
+
+Subimos la App de UI y miramos en la consola de desarrollador que en Application no hayan Cookies para http://localhost:4200 (limpiar las cookies si aplica). En el formulario de "Contact Us" agregamos información de prueba y al momento de enviarla, si vemos la ventana de Console aparece un error 403. Para solucionarlo, en la UI vamos al formulario de Login y nos autenticamos con el usuario de happy@example.com usado anteriormente en Postman. Una vez hecho eso, veremos que en la App de UI se generan las 2 cookies. Nos deslogueamos de la App y vamos nuevamente al form de Contact US teniendo en cuenta que mantenemos las cookies y esta vez al enviar la data de prueba no veremos ningún error 403 en la consola.
+
+Si vamos a la pestaña Network y en Name buscamos "contact" veremos que en los Headers aparece el valor X-Xsrf-token. Esto que acabamos de hacer puede funcionar para paginas privadas que requieren la autenticación inicial para asegurarse contra CSRF. Veremos luego como se manejan las paginas publicas.
 
 
 
