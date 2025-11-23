@@ -66,7 +66,7 @@ En la clase de configuración para el perfil default, eliminar la opción de CSR
 
 Guardar los cambios, subir la App y ejecutar desde Postman la petición POST /register u se obtiene error 404: 
 
-<img width="1771" height="582" alt="CSRF 2" src="https://github.com/user-attachments/assets/6e2c11b7-fc2f-4900-83ce-36b6d62a364c" />
+<img width="1771" height="450" alt="CSRF 2" src="https://github.com/user-attachments/assets/6e2c11b7-fc2f-4900-83ce-36b6d62a364c" />
 
 <img width="1298" height="600" alt="CSRF 3" src="https://github.com/user-attachments/assets/e5163acf-ffc1-4fe5-a578-ebcbd734d306" />
 
@@ -84,11 +84,21 @@ Si desde la UI App intentamos enviar información desde un Form veremos el mismo
 
 <img width="1918" height="600" alt="CSRF 7" src="https://github.com/user-attachments/assets/a78ecd85-851c-4153-b79b-cd7d15f74733" />
 
-video 81
+Para solucionarlo, en la clase de configuración de seguridad del profile default modificamos para que genere el token CSRF con opción de Cookie de manera Lazy: 
 
-en la clase de configuración de seguridad del profile default modificamos para que genere el token CSRF con opción de Cookie de manera Lazy (minuto 7:57)
+<img width="1918" height="600" alt="CSRF 7" src="https://github.com/user-attachments/assets/90bb6937-8977-4de5-a55b-b048e19a07b2" />
 
-Ya que la inicialización es Lazy, debemos crear un código para que se lea la cookie. Se crea un nuevo paquete llamado filter y una clase dentro llamada CsrfCookieFilter que extiende a OncePerRequestFilter (minuto 8.19). Implementamos el método para que el token sea generado con la ayuda del filter (min 10:35) y para que la App sepa que debe usar ese filter, lo agregamos en la clase de configuración de seguridad del profile default para que cargue ese filter después de que se haya autenticado usando el filter de BasicAuthenticationFilter (min 12:04).
+Ya que la inicialización es Lazy, debemos crear un código para que se lea la cookie. Se crea un nuevo paquete llamado filter y una clase dentro llamada CsrfCookieFilter que extiende a OncePerRequestFilter:
+
+<img width="1741" height="550" alt="CSRF_solucion_9" src="https://github.com/user-attachments/assets/137078f8-6c9b-461d-bcde-9cca487de455" />
+
+Implementamos el método para que el token sea generado con la ayuda del filter:
+
+<img width="1127" height="600" alt="CSRF_solucion_10" src="https://github.com/user-attachments/assets/3caece09-a3b2-4fe5-abe9-c9dd37afe95e" />
+
+Y para que la App sepa que debe usar ese filter, lo agregamos en la clase de configuración de seguridad del profile default para que cargue ese filter después de que se haya autenticado usando el filter de BasicAuthenticationFilter:
+
+<img width="1573" height="600" alt="CSRF_solucion_11" src="https://github.com/user-attachments/assets/133c7aee-1491-4f65-ab0c-745ef8446a75" />
 
 video 82
 
