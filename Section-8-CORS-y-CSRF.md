@@ -60,7 +60,29 @@ de igual forma podemos ver la respuesta del Body del backend:
 
 # CSRF
 
+En la clase de configuración para el perfil default, eliminar la opción de CSRF:
 
+<img width="1918" height="600" alt="CSRF_1" src="https://github.com/user-attachments/assets/d0036338-c1a5-4b3a-872b-d03983c04392" />
+
+Guardar los cambios, subir la App y ejecutar desde Postman la petición POST /register u se obtiene error 404: 
+
+<img width="1771" height="582" alt="CSRF 2" src="https://github.com/user-attachments/assets/6e2c11b7-fc2f-4900-83ce-36b6d62a364c" />
+
+<img width="1298" height="600" alt="CSRF 3" src="https://github.com/user-attachments/assets/e5163acf-ffc1-4fe5-a578-ebcbd734d306" />
+
+Este error es por la sesión invalida así que también eliminamos esta linea en la configuración:
+
+<img width="1483" height="600" alt="CSRF 4" src="https://github.com/user-attachments/assets/014dfafb-028a-485a-bd46-9a3dffa142bf" />
+
+Volvemos a enviar la petición y obtendremos un error 403 con un error CSRF Token:
+
+<img width="1322" height="600" alt="CSRF 5" src="https://github.com/user-attachments/assets/381b5846-9d76-4495-b408-c64c242c9cb9" />
+
+Si desde la UI App intentamos enviar información desde un Form veremos el mismo error desde la consola de desarrollador. Este error es porque no se tiene un token CSRF valido para las peticiones POST que nos garantice seguridad. 
+
+<img width="1918" height="600" alt="CSRF 6" src="https://github.com/user-attachments/assets/c42aebee-b693-4ae3-bdeb-d5b365f1b83b" />
+
+<img width="1918" height="600" alt="CSRF 7" src="https://github.com/user-attachments/assets/a78ecd85-851c-4153-b79b-cd7d15f74733" />
 
 video 81
 
