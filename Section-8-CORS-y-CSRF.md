@@ -224,5 +224,5 @@ Aplicamos los mismos cambios de CSRF hechos hasta el momento en la clase de conf
 
 En general si nuestra aplicación no posee una UI si no solo comunicaciones Backend se puede deshabilitar CSRF. Caso contrario no se recomienda y menos para ambientes productivos ya que puede ser victima de ataques el usuario final.
 
-
+La Collection usada para los tests de esta seccion se encuentran [aqui](https://github.com/nelsonortfan/SpringSecurity/blob/main/Collections/Seccion%208%20y%20Antes/Spring_Security_curso.postman_collection.json)
 
