@@ -2,11 +2,11 @@ Los ataques relacionados con CORS y CSRF se relacionan mas con las aplicaciones 
 
 # Contexto CORS
 
-<img width="1501" height="751" alt="imagen" src="https://github.com/user-attachments/assets/04afa36e-1481-4e1a-82a7-2cbfbd056b04" />
+<img width="1501" height="600" alt="imagen" src="https://github.com/user-attachments/assets/04afa36e-1481-4e1a-82a7-2cbfbd056b04" />
 
 La solución:
 
-<img width="1482" height="750" alt="imagen" src="https://github.com/user-attachments/assets/a834648a-6bd0-465a-842e-20ead3220c74" />
+<img width="1482" height="600" alt="imagen" src="https://github.com/user-attachments/assets/a834648a-6bd0-465a-842e-20ead3220c74" />
 
 # Setup Angular
 
@@ -70,19 +70,19 @@ de igual forma podemos ver la respuesta del Body del backend:
 
 # Contexto CSRF
 
-<img width="1492" height="807" alt="imagen" src="https://github.com/user-attachments/assets/e0fbda06-c6f8-4d62-8fa9-67bb6a2c9468" />
+<img width="1492" height="600" alt="imagen" src="https://github.com/user-attachments/assets/e0fbda06-c6f8-4d62-8fa9-67bb6a2c9468" />
 
-<img width="1486" height="791" alt="imagen" src="https://github.com/user-attachments/assets/a2163927-d43a-4a9a-a90b-9fd366915f18" />
+<img width="1486" height="600" alt="imagen" src="https://github.com/user-attachments/assets/a2163927-d43a-4a9a-a90b-9fd366915f18" />
 
 Solución:
 
-<img width="1490" height="798" alt="imagen" src="https://github.com/user-attachments/assets/f5a6b1fe-7c6b-451e-a3e0-223ae6adb37a" />
+<img width="1490" height="600" alt="imagen" src="https://github.com/user-attachments/assets/f5a6b1fe-7c6b-451e-a3e0-223ae6adb37a" />
 
-<img width="1502" height="571" alt="imagen" src="https://github.com/user-attachments/assets/b18bb56e-6f0e-4719-b0a0-6e34b28a656a" />
+<img width="1502" height="450" alt="imagen" src="https://github.com/user-attachments/assets/b18bb56e-6f0e-4719-b0a0-6e34b28a656a" />
 
 Clases de Spring Security a tener en cuenta:
 
-<img width="1480" height="617" alt="imagen" src="https://github.com/user-attachments/assets/574c87ba-f147-4940-bc18-119caa70434b" />
+<img width="1480" height="450" alt="imagen" src="https://github.com/user-attachments/assets/574c87ba-f147-4940-bc18-119caa70434b" />
 
 # Inicio CSRF en nuestra App
 
