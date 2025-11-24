@@ -176,8 +176,27 @@ Nos deslogueamos de la App y vamos nuevamente al form de Contact US teniendo en 
 
 <img width="1917" height="600" alt="Angular_csrf_30" src="https://github.com/user-attachments/assets/80632cf3-0a35-4ad1-8e66-bde732b1a49c" />
 
-Si vamos a la pestaña Network y en Name buscamos "contact" veremos que en los Headers aparece el valor X-Xsrf-token. Esto que acabamos de hacer puede funcionar para paginas privadas que requieren la autenticación inicial para asegurarse contra CSRF. Veremos luego como se manejan las paginas publicas.
+Si vamos a la pestaña Network y en Name buscamos "contact" veremos que en los Headers aparece el valor X-Xsrf-token. Esto que acabamos de hacer puede funcionar para paginas privadas que requieren la autenticación inicial para asegurarse contra CSRF. 
 
+# CSRF Endpoints públicos
+
+Veremos ahora como se manejan las paginas publicas. Para ello utilizaremos 2 endpoints públicos que en la clase de configuración tienen la opción permitAll (/contact y /register). Dado que no se aplicara protección CSRF sobre estos endpoints, lo que haremos es agregarlos en la opción de ignore de csrf:
+
+<img width="1446" height="366" alt="CSRF_31" src="https://github.com/user-attachments/assets/c6e962ae-c413-48a1-9128-36c10fd7cb67" />
+
+En la petición de Postman, borramos Cookies que existan y también del Header la Cookie de XSRF:
+
+<img width="1387" height="506" alt="CSRF_32" src="https://github.com/user-attachments/assets/653eda5a-8303-4282-906b-c3714caa6b26" />
+
+Iniciamos la App y si enviamos a este endpoint directo, veremos que se tiene la respuesta de manera directa sin protección CSRF:
+
+<img width="1331" height="600" alt="CSRF_33" src="https://github.com/user-attachments/assets/5a0b4c2a-88c8-4e73-869d-6edaf80678c7" />
+
+Aplicamos los mismos cambios de CSRF hechos hasta el momento en la clase de configuración del profile PRD:
+
+<img width="1845" height="650" alt="CSRF_34" src="https://github.com/user-attachments/assets/16a98eb4-0174-4b73-9c5d-1421a279e085" />
+
+En general si nuestra aplicación no posee una UI si no solo comunicaciones Backend se puede deshabilitar CSRF. Caso contrario no se recomienda y menos para ambientes productivos ya que puede ser victima de ataques el usuario final.
 
 
 
