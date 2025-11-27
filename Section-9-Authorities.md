@@ -1,10 +1,23 @@
 Video 87
 
-En la BD copiamos el script para crear la tabla authorities (min 0.47). Esta tabla tendra una foreign key con customer tabla.
+En la BD copiamos el script para crear la tabla authorities (min 0.47). Esta tabla tendrá una foreign key con customer tabla.
 
-Ahora insertaremos data en esa tabla (min 2.18). Ingresamos varios roles para el usuario con id 1. Si un usuario no tiene roles tendra un error 403.
+Ahora insertaremos data en esa tabla (min 2.18). Ingresamos varios roles para el usuario con id 1. Si un usuario no tiene roles tendrá un error 403.
 
 Copiamos el proyecto section8 y lo renombramos a section9. En este proyecto en el script sql copiamos los queries usados para crear la tabla authorities y la data ingresada (min 3.44).
 
 Video 88
+
+En el paquete model creamos una nueva clase Authority. Los cambios necesarios se ven (min 3.20).
+
+En la clase Customer tenemos que hacer un cambio para la relación con la tabla Authority. Creamos un campo con un conjunto de authorities (min 5.15). Usamos el tipo EAGER ya que necesitamos que este cargado antes de que la aplicación arranque y no cuando se invoque como es el caso de EAZY.
+
+Ahora vamos a la clase EazyBankUserDetailsService y modificamos para usar nuestros authorities (min 7.30).
+
+Iniciamos la App y desde la UI nos logueamos con happy@example.com y password EazyBytes@54321 si hicieramos debug, veríamos que este usuario carga los 4 roles que hemos creado con anterioridad. Sin embargo, a nivel UI no se muestra nada diferente a la pantalla login y si vemos la consola de desarrollo, vemos que hay un error de JSON con los campos authorities.
+
+Para solucionarlo, vamos a la clase Customer y al campo authorities creado le agregamos la anotación @JsonIgnore (min 10.09). Probamos de nuevo la UI y debería funcionar.
+
+Desde postman también podemos probar enviando la petición GET a /user y con basic authentication.
+
 
