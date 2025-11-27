@@ -20,4 +20,14 @@ Para solucionarlo, vamos a la clase Customer y al campo authorities creado le ag
 
 Desde postman también podemos probar enviando la petición GET a /user y con basic authentication.
 
+Video 89
 
+Modificamos la clase de configuración para el profile default para que se puedan ver los endpoints no con el authenticated sino basado en el rol que tenga (min 3.16). La opción hasAnyAuthority permite asignar mas de un rol a un endpoint especifico. Copiamos los mismos cambios en el profile PRD (min 4.07). 
+
+De igual manera en el profile prd modicamos la linea de CORS para que sea con una url de HTTPS que se nos olvido la vez pasada (min 4.58). 
+
+Modificamos el archivo application.properties para que siempre arranque con el profile default (min 5.30). Para nuestros tests locales de la App usamos este profile.
+
+Guardamos y subimos la App. Si desde la UI ingresamos con el usuario de id=1 veremos que podemos acceder a cada uno de los módulos y ver su data. Si cerramos sesión e ingresamos con el usuario de id=2 (cualquier contraseña ya que es profile default y no las valida) veremos que podemos ver el dashboard inicial pero en cada uno de los módulos no se ve data. Incluso si abrimos la consola de desarrollador veremos que tenemos el error 403.
+
+ 
