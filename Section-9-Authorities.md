@@ -31,3 +31,5 @@ Modificamos el archivo application.properties para que siempre arranque con el p
 Guardamos y subimos la App. Si desde la UI ingresamos con el usuario de id=1 veremos que podemos acceder a cada uno de los módulos y ver su data. Si cerramos sesión e ingresamos con el usuario de id=2 (cualquier contraseña ya que es profile default y no las valida) veremos que podemos ver el dashboard inicial pero en cada uno de los módulos no se ve data. Incluso si abrimos la consola de desarrollador veremos que tenemos el error 403.
 
 Ahora abrimos Postman e intentamos hacer al endpoint /myAccount?id=1 con el usuario de id=2 en la base de datos en la autenticación y cualquier contraseña. Como resultado tendremos una respuesta con code error 403. Si lo hacemos con el usuario id=1 veremos la data exitosamente. Lo mismo podemos probar con los otros endpoints /mybalance?id=1 o /mycard=id=1. 
+
+Tambien en la clase de configuracion de seguridad podriamos usar el metodo access() el cual permite pasar expresion language de Spring Boot. Algunos ejemplos se muestra en la diapositiva (min 10.27). 
