@@ -32,4 +32,24 @@ Guardamos y subimos la App. Si desde la UI ingresamos con el usuario de id=1 ver
 
 Ahora abrimos Postman e intentamos hacer al endpoint /myAccount?id=1 con el usuario de id=2 en la base de datos en la autenticación y cualquier contraseña. Como resultado tendremos una respuesta con code error 403. Si lo hacemos con el usuario id=1 veremos la data exitosamente. Lo mismo podemos probar con los otros endpoints /mybalance?id=1 o /mycard=id=1. 
 
-Tambien en la clase de configuracion de seguridad podriamos usar el metodo access() el cual permite pasar expresion language de Spring Boot. Algunos ejemplos se muestra en la diapositiva (min 10.27). 
+También en la clase de configuración de seguridad podríamos usar el método access() el cual permite pasar expresion language de Spring Boot. Algunos ejemplos se muestra en la diapositiva (min 10.27). 
+
+Video 90
+
+En Spring Boot solemos usar los términos Authority y Role como si fueran uno solo pero existen diferencia entre ambos.
+
+Para el Authority tenemos las características:
+
+* Es un privilegio individual o una accion.
+* Restringe el acceso de manera granular.
+* Los nombres de Authorities son arbitrarios y pueden ser customizados basados en los requerimientos de negocio.
+
+Para los Roles tenemos las características:
+
+* Es un grupo de privilegios o acciones.
+* Restringe el acceso de manera mas general.
+* El nombre debe empezar por **ROLE_ prefijo**. Esto ayuda a diferenciar a un rol de un Authority.
+
+
+
+
