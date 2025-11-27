@@ -50,6 +50,10 @@ Para los Roles tenemos las características:
 * Restringe el acceso de manera mas general.
 * El nombre debe empezar por **ROLE_ prefijo**. Esto ayuda a diferenciar a un rol de un Authority.
 
+Si quisiéramos usar otro prefijo, tendríamos que crear un Bean del tipo GrantedAuthorityDefaults donde indicamos cual seria el prefijo (min 5.45). Se publica como un método static para que Spring lo publique antes de inicializar Spring Security de las clases de configuración. 
+
+
+
 
 
 
