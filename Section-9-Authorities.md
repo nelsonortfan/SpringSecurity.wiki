@@ -52,6 +52,26 @@ Para los Roles tenemos las características:
 
 Si quisiéramos usar otro prefijo, tendríamos que crear un Bean del tipo GrantedAuthorityDefaults donde indicamos cual seria el prefijo (min 5.45). Se publica como un método static para que Spring lo publique antes de inicializar Spring Security de las clases de configuración. 
 
+Video 91
+
+Borramos los registros de la tabla authorities y creamos unos nuevos roles para el usuario con id = 1. Tener en cuenta que los roles deben llevar el prefijo de ROLE_ para que funcione de acuerdo a lo que se reviso en Spring Security.
+
+En la vida real, cuando se crean nuevos usuarios, estos deben crearse con el role que posea menos privilegios. Si se requiere un role avanzado debe contar con las aprobaciones de las respectivas áreas de seguridad y demás. 
+
+Copiamos los queries ejecutados en el script sql que hemos venido trabajando para nuestro proyecto. 
+
+En la clase de configuracion de seguridad para el profile default, comentamos las lineas que usamos para los authorities y agregamos ahora las que manejaremos para los roles usando los metodos hasRole() y hasAnyRole() para los respectivos endpoints (min 4.40). Algo a tener en cuenta, es que el valor String que se pasa en los roles debe ser el de la base de datos sin el prefijo ROLE_ ya que este lo agrega Spring automaticamente, en caso contrario nos genera error. 
+
+Hacemos los mismos cambios para la clase de configuracion del profile PRD (min 4:56).
+
+Subimos la App y desde Postman hacemos un request al endpoint /myCards?id=1 con el usuario john@example.com y cualquier password al trabajar con el profile default y veremos que tenemos como respuesta un error code 403. Si lo enviamos con el usuario happy@example.com que es el que tiene roles veremos que como respuesta podemos ver la data esperada. 
+
+En general los roles se manejan con los metodos hasRole(), hasAnyRole() y tambien con el metodo access() como se manejo con los Authorities.
+
+Video 92
+
+
+
 
 
 
