@@ -36,9 +36,11 @@ Probamos de nuevo la UI y debería funcionar:
 
 <img width="1918" height="650" alt="imagen" src="https://github.com/user-attachments/assets/b22a6dde-9266-491c-abb9-b32b03a966d0" />
 
-Desde postman también podemos probar enviando la petición GET a /user y con basic authentication.
+Desde postman también podemos probar enviando la petición GET a /user y con basic authentication:
 
-Video 89
+<img width="1767" height="500" alt="imagen" src="https://github.com/user-attachments/assets/f310c38d-10a5-411e-a35d-8448618e5c58" />
+
+# Using Authorities for Endpoints 
 
 Modificamos la clase de configuración para el profile default para que se puedan ver los endpoints no con el authenticated sino basado en el rol que tenga (min 3.16). La opción hasAnyAuthority permite asignar mas de un rol a un endpoint especifico. Copiamos los mismos cambios en el profile PRD (min 4.07). 
 
