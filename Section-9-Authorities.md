@@ -76,7 +76,7 @@ Enviamos una petición desde Postman al endpoint /myCards?id=1 con el usuario jo
 
 Si se quisiera, también se podría colocar un método para mostrar las autorizaciones exitosas pero es poco común hacerlo ya que se llenarían los logs de la aplicación y generarían muchos ruido.
 
-Eso se podría ver en la documentación de Spring Boot en la pagina** spring.io** y seleccionando de **projects** la opción de **Spring Security**. En la opción de **Resources** click sobre **Getting Spring Security** y allí seleccionamos la opción **Servlets Applications** para luego elegir **Authorization** y finalmente **Authorization Events**. Allí podremos ver la opción que buscamos que es el código para Authorization Granted Events. 
+Eso se podría ver en la documentación de Spring Boot en la pagina** spring.io** y seleccionando de **projects** la opción de **Spring Security**. En la opción de **Resources** click sobre **Getting Spring Security** y allí seleccionamos la opción **Servlets Applications** para luego elegir **Authorization** y finalmente **Authorization Events**. Allí podremos ver la opción que buscamos que es el código para Authorization Granted Events. En este caso, solo aplicaría para el rol de ADMIN. 
 
 
 
