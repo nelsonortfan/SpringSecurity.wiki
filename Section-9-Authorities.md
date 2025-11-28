@@ -111,7 +111,7 @@ Para los Roles tenemos las características:
 
 Si quisiéramos usar otro prefijo, tendríamos que crear un Bean del tipo GrantedAuthorityDefaults donde indicamos cual seria el prefijo:
 
-<img width="1388" height="468" alt="imagen" src="https://github.com/user-attachments/assets/3adeaa70-eaf8-413a-8116-f16bb8cbf95d" />
+<img width="1388" height="450" alt="imagen" src="https://github.com/user-attachments/assets/3adeaa70-eaf8-413a-8116-f16bb8cbf95d" />
 
 Se publica como un método static para que Spring lo publique antes de inicializar Spring Security de las clases de configuración. 
 
