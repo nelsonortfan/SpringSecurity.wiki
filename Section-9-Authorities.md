@@ -1,3 +1,12 @@
+
+<img width="1415" height="550" alt="imagen" src="https://github.com/user-attachments/assets/ac5cd8ed-26ee-4729-b33d-4fccdebf1d00" />
+
+
+<img width="1482" height="550" alt="imagen" src="https://github.com/user-attachments/assets/66bea219-b26c-4ef6-9297-56db74bb483c" />
+
+
+<img width="1342" height="550" alt="imagen" src="https://github.com/user-attachments/assets/539d70ba-3bf1-4099-b117-d08931489c09" />
+
 # Setup
 
 Copiamos el proyecto section8 y lo renombramos a section9. En este proyecto en el script sql copiamos los queries usados para crear la tabla authorities y la data ingresada.
@@ -68,9 +77,21 @@ Si cerramos sesión e ingresamos con el usuario de id=2 (cualquier contraseña y
 
 <img width="1918" height="700" alt="imagen" src="https://github.com/user-attachments/assets/23cb0e98-9c4c-49ad-bb4a-34eb6dbec962" />
 
-Ahora abrimos Postman e intentamos hacer al endpoint /myAccount?id=1 con el usuario de id=2 en la base de datos en la autenticación y cualquier contraseña. Como resultado tendremos una respuesta con code error 403. Si lo hacemos con el usuario id=1 veremos la data exitosamente. Lo mismo podemos probar con los otros endpoints /mybalance?id=1 o /mycard=id=1. 
+Ahora abrimos Postman e intentamos hacer al endpoint /myAccount?id=1 con el usuario de id=2 en la base de datos en la autenticación y cualquier contraseña. Como resultado tendremos una respuesta con code error 403:
 
-También en la clase de configuración de seguridad podríamos usar el método access() el cual permite pasar expresion language de Spring Boot. Algunos ejemplos se muestra en la diapositiva (min 10.27). 
+<img width="1341" height="500" alt="imagen" src="https://github.com/user-attachments/assets/631106a0-eef8-40b2-bd53-3ec9f827cec5" />
+
+Si lo hacemos con el usuario id=1 veremos la data exitosamente. Lo mismo podemos probar con los otros endpoints /mybalance?id=1 o /myCards?id=1.
+
+<img width="1321" height="500" alt="imagen" src="https://github.com/user-attachments/assets/40fe835c-5751-4eed-8355-4221444db9e7" />
+ 
+<img width="1316" height="700" alt="imagen" src="https://github.com/user-attachments/assets/09357116-f42b-44de-8efc-8eda39586b7e" />
+
+<img width="1312" height="700" alt="imagen" src="https://github.com/user-attachments/assets/77add7d1-d559-4ba6-8df9-9d60fa38e984" />
+
+También en la clase de configuración de seguridad podríamos usar el método access() el cual permite pasar expresion language de Spring Boot. Algunos ejemplos se muestra en la diapositiva. 
+
+<img width="1406" height="500" alt="imagen" src="https://github.com/user-attachments/assets/ffa75f24-0492-4e71-9771-71ff2b536a5d" />
 
 Video 90
 
