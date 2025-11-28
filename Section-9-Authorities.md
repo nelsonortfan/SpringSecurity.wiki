@@ -42,13 +42,31 @@ Desde postman también podemos probar enviando la petición GET a /user y con ba
 
 # Using Authorities for Endpoints 
 
-Modificamos la clase de configuración para el profile default para que se puedan ver los endpoints no con el authenticated sino basado en el rol que tenga (min 3.16). La opción hasAnyAuthority permite asignar mas de un rol a un endpoint especifico. Copiamos los mismos cambios en el profile PRD (min 4.07). 
+Modificamos la clase de configuración para el profile default para que se puedan ver los endpoints no con el authenticated sino basado en el rol que tenga. La opción hasAnyAuthority permite asignar mas de un rol a un endpoint especifico:
 
-De igual manera en el profile prd modicamos la linea de CORS para que sea con una url de HTTPS que se nos olvido la vez pasada (min 4.58). 
+<img width="1456" height="550" alt="imagen" src="https://github.com/user-attachments/assets/c77f5885-b58e-4bf1-a0f7-1e42bfda73f5" />
 
-Modificamos el archivo application.properties para que siempre arranque con el profile default (min 5.30). Para nuestros tests locales de la App usamos este profile.
+Copiamos los mismos cambios en el profile PRD:
 
-Guardamos y subimos la App. Si desde la UI ingresamos con el usuario de id=1 veremos que podemos acceder a cada uno de los módulos y ver su data. Si cerramos sesión e ingresamos con el usuario de id=2 (cualquier contraseña ya que es profile default y no las valida) veremos que podemos ver el dashboard inicial pero en cada uno de los módulos no se ve data. Incluso si abrimos la consola de desarrollador veremos que tenemos el error 403.
+<img width="1387" height="550" alt="imagen" src="https://github.com/user-attachments/assets/dd541322-0ad6-4a41-8400-886428317653" />
+ 
+De igual manera en el profile prd modicamos la linea de CORS para que sea con una url de HTTPS que se nos olvido la vez pasada:
+
+<img width="1376" height="400" alt="imagen" src="https://github.com/user-attachments/assets/006828e8-7be7-4377-86c9-0521b36d979a" />
+
+Modificamos el archivo application.properties para que siempre arranque con el profile default. Para nuestros tests locales de la App usamos este profile.
+
+Guardamos y subimos la App. Si desde la UI ingresamos con el usuario de id=1 veremos que podemos acceder a cada uno de los módulos y ver su data:
+
+<img width="1918" height="550" alt="imagen" src="https://github.com/user-attachments/assets/a1b5a763-98ce-4f40-9739-b3b46437f70d" />
+
+<img width="1918" height="550" alt="imagen" src="https://github.com/user-attachments/assets/bd349c48-5eb2-4580-98ed-02e981b428a6" />
+
+Si cerramos sesión e ingresamos con el usuario de id=2 (cualquier contraseña ya que es profile default y no las valida) veremos que podemos ver el dashboard inicial pero en cada uno de los módulos no se ve data. Incluso si abrimos la consola de desarrollador veremos que tenemos el error 403:
+
+<img width="1918" height="700" alt="imagen" src="https://github.com/user-attachments/assets/31d86faf-1ce3-4b82-b92c-b73f1c57cd11" />
+
+<img width="1918" height="700" alt="imagen" src="https://github.com/user-attachments/assets/23cb0e98-9c4c-49ad-bb4a-34eb6dbec962" />
 
 Ahora abrimos Postman e intentamos hacer al endpoint /myAccount?id=1 con el usuario de id=2 en la base de datos en la autenticación y cualquier contraseña. Como resultado tendremos una respuesta con code error 403. Si lo hacemos con el usuario id=1 veremos la data exitosamente. Lo mismo podemos probar con los otros endpoints /mybalance?id=1 o /mycard=id=1. 
 
