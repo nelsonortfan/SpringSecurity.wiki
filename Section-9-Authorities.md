@@ -115,6 +115,8 @@ Si quisiéramos usar otro prefijo, tendríamos que crear un Bean del tipo Grante
 
 Se publica como un método static para que Spring lo publique antes de inicializar Spring Security de las clases de configuración. 
 
+# Using Roles for Security
+
 Video 91
 
 Borramos los registros de la tabla authorities y creamos unos nuevos roles para el usuario con id = 1. Tener en cuenta que los roles deben llevar el prefijo de ROLE_ para que funcione de acuerdo a lo que se reviso en Spring Security.
