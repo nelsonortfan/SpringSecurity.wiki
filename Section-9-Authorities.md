@@ -6,11 +6,11 @@ Copiamos el proyecto section8 y lo renombramos a section9. En este proyecto en e
 
 En la BD copiamos el script para crear la tabla authorities. Esta tabla tendrá una foreign key con customer tabla. Ahora insertaremos data en esa tabla:
 
-<img width="1918" height="700" alt="imagen" src="https://github.com/user-attachments/assets/897705dc-e09d-4253-b4d9-bb904292bd2d" />
+<img width="1918" height="650" alt="imagen" src="https://github.com/user-attachments/assets/897705dc-e09d-4253-b4d9-bb904292bd2d" />
 
 Ingresamos varios roles para el usuario con id 1. Si un usuario no tiene roles tendrá un error 403:
 
-<img width="1918" height="500" alt="imagen" src="https://github.com/user-attachments/assets/3dc35194-98dc-4f50-a11f-85234cd5942a" />
+<img width="1918" height="450" alt="imagen" src="https://github.com/user-attachments/assets/3dc35194-98dc-4f50-a11f-85234cd5942a" />
 
 Video 88
 
