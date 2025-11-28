@@ -60,17 +60,23 @@ En la vida real, cuando se crean nuevos usuarios, estos deben crearse con el rol
 
 Copiamos los queries ejecutados en el script sql que hemos venido trabajando para nuestro proyecto. 
 
-En la clase de configuracion de seguridad para el profile default, comentamos las lineas que usamos para los authorities y agregamos ahora las que manejaremos para los roles usando los metodos hasRole() y hasAnyRole() para los respectivos endpoints (min 4.40). Algo a tener en cuenta, es que el valor String que se pasa en los roles debe ser el de la base de datos sin el prefijo ROLE_ ya que este lo agrega Spring automaticamente, en caso contrario nos genera error. 
+En la clase de configuración de seguridad para el profile default, comentamos las lineas que usamos para los authorities y agregamos ahora las que manejaremos para los roles usando los métodos hasRole() y hasAnyRole() para los respectivos endpoints (min 4.40). Algo a tener en cuenta, es que el valor String que se pasa en los roles debe ser el de la base de datos sin el prefijo ROLE_ ya que este lo agrega Spring automáticamente, en caso contrario nos genera error. 
 
 Hacemos los mismos cambios para la clase de configuracion del profile PRD (min 4:56).
 
 Subimos la App y desde Postman hacemos un request al endpoint /myCards?id=1 con el usuario john@example.com y cualquier password al trabajar con el profile default y veremos que tenemos como respuesta un error code 403. Si lo enviamos con el usuario happy@example.com que es el que tiene roles veremos que como respuesta podemos ver la data esperada. 
 
-En general los roles se manejan con los metodos hasRole(), hasAnyRole() y tambien con el metodo access() como se manejo con los Authorities.
+En general los roles se manejan con los métodos hasRole(), hasAnyRole() y también con el método access() como se manejo con los Authorities.
 
 Video 92
 
+En ocasiones queremos ver los eventos que nos indican que la autorización ha fallado de manera similar a como lo hicimos con los eventos de autenticación. Para ello, en el paquete events copiamos la clase AuthenticationEvents y la renombramos como AuthorizationEvents. Hacemos los cambios necesarios para el método de esta clase (min 3.01) y hacemos un debug a la App colocando un break point en el log.error del metodo.
 
+Enviamos una petición desde Postman al endpoint /myCards?id=1 con el usuario john@example.com  y debemos ver el error en la consola de salida (min 3.37).
+
+Si se quisiera, también se podría colocar un método para mostrar las autorizaciones exitosas pero es poco común hacerlo ya que se llenarían los logs de la aplicación y generarían muchos ruido.
+
+Eso se podría ver en la documentación de Spring Boot en la pagina** spring.io** y seleccionando de **projects** la opción de **Spring Security**. En la opción de **Resources** click sobre **Getting Spring Security** y allí seleccionamos la opción **Servlets Applications** para luego elegir **Authorization** y finalmente **Authorization Events**. Allí podremos ver la opción que buscamos que es el código para Authorization Granted Events. 
 
 
 
