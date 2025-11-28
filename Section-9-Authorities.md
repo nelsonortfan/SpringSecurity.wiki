@@ -12,8 +12,6 @@ Ingresamos varios roles para el usuario con id 1. Si un usuario no tiene roles t
 
 <img width="1918" height="450" alt="imagen" src="https://github.com/user-attachments/assets/3dc35194-98dc-4f50-a11f-85234cd5942a" />
 
-Video 88
-
 En el paquete model creamos una nueva clase Authority:
 
 <img width="1237" height="600" alt="imagen" src="https://github.com/user-attachments/assets/05b742e6-76f7-423e-a1d5-9f83a8514a5d" />
@@ -26,9 +24,17 @@ Ahora vamos a la clase EazyBankUserDetailsService y modificamos para usar nuestr
 
 <img width="1642" height="500" alt="imagen" src="https://github.com/user-attachments/assets/5ed50a3d-1aa5-45ce-bb95-1c3289ec784a" />
 
-Iniciamos la App y desde la UI nos logueamos con happy@example.com y password EazyBytes@54321 si hicieramos debug, veríamos que este usuario carga los 4 roles que hemos creado con anterioridad. Sin embargo, a nivel UI no se muestra nada diferente a la pantalla login y si vemos la consola de desarrollo, vemos que hay un error de JSON con los campos authorities.
+Iniciamos la App y desde la UI nos logueamos con happy@example.com y password EazyBytes@54321 si hicieramos debug, veríamos que este usuario carga los 4 roles que hemos creado con anterioridad. Sin embargo, a nivel UI no se muestra nada diferente a la pantalla login y si vemos la consola de desarrollo, vemos que hay un error de JSON con los campos authorities:
 
-Para solucionarlo, vamos a la clase Customer y al campo authorities creado le agregamos la anotación @JsonIgnore (min 10.09). Probamos de nuevo la UI y debería funcionar.
+<img width="1918" height="700" alt="imagen" src="https://github.com/user-attachments/assets/5fc4ccd3-7f3c-49cc-9943-fa5983ab1114" />
+
+Para solucionarlo, vamos a la clase Customer y al campo authorities creado le agregamos la anotación @JsonIgnore:
+
+<img width="1257" height="400" alt="imagen" src="https://github.com/user-attachments/assets/eb16fd34-a6f9-40da-884a-b3249560a43f" />
+
+Probamos de nuevo la UI y debería funcionar:
+
+<img width="1918" height="650" alt="imagen" src="https://github.com/user-attachments/assets/b22a6dde-9266-491c-abb9-b32b03a966d0" />
 
 Desde postman también podemos probar enviando la petición GET a /user y con basic authentication.
 
