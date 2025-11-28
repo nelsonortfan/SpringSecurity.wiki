@@ -14,11 +14,17 @@ Ingresamos varios roles para el usuario con id 1. Si un usuario no tiene roles t
 
 Video 88
 
-En el paquete model creamos una nueva clase Authority. Los cambios necesarios se ven (min 3.20).
+En el paquete model creamos una nueva clase Authority:
 
-En la clase Customer tenemos que hacer un cambio para la relación con la tabla Authority. Creamos un campo con un conjunto de authorities (min 5.15). Usamos el tipo EAGER ya que necesitamos que este cargado antes de que la aplicación arranque y no cuando se invoque como es el caso de EAZY.
+<img width="1237" height="600" alt="imagen" src="https://github.com/user-attachments/assets/05b742e6-76f7-423e-a1d5-9f83a8514a5d" />
 
-Ahora vamos a la clase EazyBankUserDetailsService y modificamos para usar nuestros authorities (min 7.30).
+En la clase Customer tenemos que hacer un cambio para la relación con la tabla Authority. Creamos un campo con un conjunto de authorities. Usamos el tipo EAGER ya que necesitamos que este cargado antes de que la aplicación arranque y no cuando se invoque como es el caso de EAZY:
+
+<img width="1312" height="600" alt="imagen" src="https://github.com/user-attachments/assets/a464d0e3-a4b3-4735-a823-14c1d6973a38" />
+
+Ahora vamos a la clase EazyBankUserDetailsService y modificamos para usar nuestros authorities:
+
+<img width="1642" height="500" alt="imagen" src="https://github.com/user-attachments/assets/5ed50a3d-1aa5-45ce-bb95-1c3289ec784a" />
 
 Iniciamos la App y desde la UI nos logueamos con happy@example.com y password EazyBytes@54321 si hicieramos debug, veríamos que este usuario carga los 4 roles que hemos creado con anterioridad. Sin embargo, a nivel UI no se muestra nada diferente a la pantalla login y si vemos la consola de desarrollo, vemos que hay un error de JSON con los campos authorities.
 
