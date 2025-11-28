@@ -117,19 +117,37 @@ Se publica como un método static para que Spring lo publique antes de inicializ
 
 # Using Roles for Security
 
-Video 91
+Borramos los registros de la tabla authorities y creamos unos nuevos roles para el usuario con id = 1. Tener en cuenta que los roles deben llevar el prefijo de ROLE_ para que funcione de acuerdo a lo que se reviso en Spring Security:
 
-Borramos los registros de la tabla authorities y creamos unos nuevos roles para el usuario con id = 1. Tener en cuenta que los roles deben llevar el prefijo de ROLE_ para que funcione de acuerdo a lo que se reviso en Spring Security.
+<img width="1918" height="450" alt="imagen" src="https://github.com/user-attachments/assets/8721be81-943c-4546-8e5d-c47163c1dc36" />
+
+<img width="1917" height="450" alt="imagen" src="https://github.com/user-attachments/assets/289bf16e-cb1a-4ad3-92e4-bb7f3942116e" />
 
 En la vida real, cuando se crean nuevos usuarios, estos deben crearse con el role que posea menos privilegios. Si se requiere un role avanzado debe contar con las aprobaciones de las respectivas áreas de seguridad y demás. 
 
 Copiamos los queries ejecutados en el script sql que hemos venido trabajando para nuestro proyecto. 
 
-En la clase de configuración de seguridad para el profile default, comentamos las lineas que usamos para los authorities y agregamos ahora las que manejaremos para los roles usando los métodos hasRole() y hasAnyRole() para los respectivos endpoints (min 4.40). Algo a tener en cuenta, es que el valor String que se pasa en los roles debe ser el de la base de datos sin el prefijo ROLE_ ya que este lo agrega Spring automáticamente, en caso contrario nos genera error. 
+En la clase de configuración de seguridad para el profile default, comentamos las lineas que usamos para los authorities y agregamos ahora las que manejaremos para los roles usando los métodos hasRole() y hasAnyRole() para los respectivos endpoints:
 
-Hacemos los mismos cambios para la clase de configuracion del profile PRD (min 4:56).
+<img width="1402" height="550" alt="imagen" src="https://github.com/user-attachments/assets/5101b48b-3f90-409b-a0b6-aeb0dbad58dc" />
 
-Subimos la App y desde Postman hacemos un request al endpoint /myCards?id=1 con el usuario john@example.com y cualquier password al trabajar con el profile default y veremos que tenemos como respuesta un error code 403. Si lo enviamos con el usuario happy@example.com que es el que tiene roles veremos que como respuesta podemos ver la data esperada. 
+Algo a tener en cuenta, es que el valor String que se pasa en los roles debe ser el de la base de datos sin el prefijo ROLE_ ya que este lo agrega Spring automáticamente, en caso contrario nos genera error. 
+
+Hacemos los mismos cambios para la clase de configuracion del profile PRD:
+
+<img width="1390" height="700" alt="imagen" src="https://github.com/user-attachments/assets/8d78ddaf-9ab1-4607-b1d2-cac648fd1806" />
+
+Subimos la App y desde Postman hacemos un request al endpoint /myCards?id=1 con el usuario john@example.com y cualquier password al trabajar con el profile default y veremos que tenemos como respuesta un error code 403:
+
+<img width="1331" height="500" alt="imagen" src="https://github.com/user-attachments/assets/f49d6553-d004-4f03-80cc-9b29692afdf4" />
+
+Si lo enviamos con el usuario happy@example.com que es el que tiene roles veremos que como respuesta podemos ver la data esperada:
+
+<img width="1313" height="650" alt="imagen" src="https://github.com/user-attachments/assets/d264ffb0-b712-4a80-a61f-4423af6b6681" />
+ 
+Veremos em la consola de Spring Boot los roles del usuario con id = 1:
+
+<img width="1752" height="337" alt="imagen" src="https://github.com/user-attachments/assets/597ec184-71fb-429f-880c-21f6b7be3fa6" />
 
 En general los roles se manejan con los métodos hasRole(), hasAnyRole() y también con el método access() como se manejo con los Authorities.
 
