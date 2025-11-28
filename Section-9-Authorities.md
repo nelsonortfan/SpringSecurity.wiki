@@ -151,7 +151,7 @@ Veremos em la consola de Spring Boot los roles del usuario con id = 1:
 
 En general los roles se manejan con los métodos hasRole(), hasAnyRole() y también con el método access() como se manejo con los Authorities.
 
-Video 92
+# Events for Authorization Failed
 
 En ocasiones queremos ver los eventos que nos indican que la autorización ha fallado de manera similar a como lo hicimos con los eventos de autenticación. Para ello, en el paquete events copiamos la clase AuthenticationEvents y la renombramos como AuthorizationEvents. Hacemos los cambios necesarios para el método de esta clase y hacemos un debug a la App colocando un break point en el log.error del método:
 
@@ -163,9 +163,19 @@ Enviamos una petición desde Postman al endpoint /myCards?id=1 con el usuario jo
 
 Si se quisiera, también se podría colocar un método para mostrar las autorizaciones exitosas pero es poco común hacerlo ya que se llenarían los logs de la aplicación y generarían muchos ruido.
 
-Eso se podría ver en la documentación de Spring Boot en la pagina** spring.io** y seleccionando de **projects** la opción de **Spring Security**. En la opción de **Resources** click sobre **Getting Spring Security** y allí seleccionamos la opción **Servlets Applications** para luego elegir **Authorization** y finalmente **Authorization Events**. Allí podremos ver la opción que buscamos que es el código para Authorization Granted Events. En este caso, solo aplicaría para el rol de ADMIN. 
+Eso se podría ver en la documentación de Spring Boot en la pagina **spring.io**:
 
+<img width="1912" height="500" alt="imagen" src="https://github.com/user-attachments/assets/d16cd34c-b527-493a-a122-7e6b6a20e4c6" />
 
+Y seleccionando de **projects** la opción de **Spring Security**. En la opción de **Resources** click sobre **Getting Spring Security** y allí seleccionamos la opción **Servlets Applications**:
+
+<img width="1575" height="700" alt="imagen" src="https://github.com/user-attachments/assets/c43d5fae-dbb0-4466-abbd-a2f7bd97f0f9" />
+
+Para luego elegir **Authorization** y finalmente **Authorization Events**. Allí podremos ver la opción que buscamos que es el código para Authorization Granted Events. En este caso, solo aplicaría para el rol de ADMIN. 
+
+<img width="1918" height="700" alt="imagen" src="https://github.com/user-attachments/assets/60dd7cc3-41f4-4c45-bd8b-de6387296ca7" />
+
+<img width="1903" height="700" alt="imagen" src="https://github.com/user-attachments/assets/c4bed5b5-5d1f-445b-afa9-749b172ed4f6" />
 
 
 
