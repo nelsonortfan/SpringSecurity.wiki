@@ -153,9 +153,13 @@ En general los roles se manejan con los métodos hasRole(), hasAnyRole() y tambi
 
 Video 92
 
-En ocasiones queremos ver los eventos que nos indican que la autorización ha fallado de manera similar a como lo hicimos con los eventos de autenticación. Para ello, en el paquete events copiamos la clase AuthenticationEvents y la renombramos como AuthorizationEvents. Hacemos los cambios necesarios para el método de esta clase (min 3.01) y hacemos un debug a la App colocando un break point en el log.error del metodo.
+En ocasiones queremos ver los eventos que nos indican que la autorización ha fallado de manera similar a como lo hicimos con los eventos de autenticación. Para ello, en el paquete events copiamos la clase AuthenticationEvents y la renombramos como AuthorizationEvents. Hacemos los cambios necesarios para el método de esta clase y hacemos un debug a la App colocando un break point en el log.error del método:
 
-Enviamos una petición desde Postman al endpoint /myCards?id=1 con el usuario john@example.com  y debemos ver el error en la consola de salida (min 3.37).
+<img width="1802" height="430" alt="imagen" src="https://github.com/user-attachments/assets/6cd08db1-e152-4885-9cca-72ae07f1aace" />
+
+Enviamos una petición desde Postman al endpoint /myCards?id=1 con el usuario john@example.com  y debemos ver el error en la consola de salida:
+
+<img width="1855" height="700" alt="imagen" src="https://github.com/user-attachments/assets/0f3081f9-131d-4214-be6b-27bb50f66099" />
 
 Si se quisiera, también se podría colocar un método para mostrar las autorizaciones exitosas pero es poco común hacerlo ya que se llenarían los logs de la aplicación y generarían muchos ruido.
 
