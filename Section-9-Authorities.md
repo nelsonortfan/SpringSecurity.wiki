@@ -93,7 +93,7 @@ También en la clase de configuración de seguridad podríamos usar el método a
 
 <img width="1406" height="500" alt="imagen" src="https://github.com/user-attachments/assets/ffa75f24-0492-4e71-9771-71ff2b536a5d" />
 
-Video 90
+# Roles
 
 En Spring Boot solemos usar los términos Authority y Role como si fueran uno solo pero existen diferencia entre ambos.
 
@@ -109,7 +109,11 @@ Para los Roles tenemos las características:
 * Restringe el acceso de manera mas general.
 * El nombre debe empezar por **ROLE_ prefijo**. Esto ayuda a diferenciar a un rol de un Authority.
 
-Si quisiéramos usar otro prefijo, tendríamos que crear un Bean del tipo GrantedAuthorityDefaults donde indicamos cual seria el prefijo (min 5.45). Se publica como un método static para que Spring lo publique antes de inicializar Spring Security de las clases de configuración. 
+Si quisiéramos usar otro prefijo, tendríamos que crear un Bean del tipo GrantedAuthorityDefaults donde indicamos cual seria el prefijo:
+
+<img width="1388" height="468" alt="imagen" src="https://github.com/user-attachments/assets/3adeaa70-eaf8-413a-8116-f16bb8cbf95d" />
+
+Se publica como un método static para que Spring lo publique antes de inicializar Spring Security de las clases de configuración. 
 
 Video 91
 
