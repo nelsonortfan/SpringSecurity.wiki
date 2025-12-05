@@ -18,4 +18,24 @@ En todas ellas se tiene el método doFilter, que recibe un request, un response 
 
 Adicional, en la clase configuración de Seguridad se puede agregar los filters con ayuda de los métodos **addFilterBefore()**, **addFilterAfter()** y **addFilterAt()**.
 
+# Video 95
+
+Vamos a agregar un filter antes de la autenticación para validar que el email no tenga la palabra **test** (min 1.29).
+
+Para eso usaremos la opción **addFilterBefore**. El orden mostrado en la consola es random pero va antes de la autenticacion.
+
+En el paquete filter creamos la clase RequestValidationBeforeFilter e implementa la interfaz Filter. Sobreescribimos el metodo doFilter (min 7.18) (Se usa substring(6) por la palabra "basic "). 
+
+try- catch code (min 9.51)
+chain code (min 10.42)
+
+En la clase ProjecySecurityConfig agregamos el filter en linea 52 (min 11.27). Ponemos un breakpoint en el método doFilter en la primera linea del método. Desde Postman enviamos la petición Get al endpoint /user con el email happy@example.com. Vamos mirando paso a paso que funciona. Luego enviamos otra petición con el usuario happytest@example.com y si liberamos el breakpoint tendremos un error 400 por el BADREQUEST en el método doFilter.
+
+# Video 96
+
+Tendremos otro caso donde en nuestro filtro agregamos un log si es exitoso. Esta vez usaremos addFilterAfter (min 0.18).
+
+Creamos la clase AuthoritiesLoggingAfterFilter que implemente la interfaz Filter. Implementamos el método doFilter (min 3.24). Le agregamos a la clase la anotación **@slf4j**. En la clase ProjectSecurityConfig agregamos el filter con addFilterAfter (line 55 min 3.42).
+
+Subimos la App, hacemos la prueba desde Postman igual que el filtro anterior con happy@example.com y en la consola debemos ver el log. Si miramos el inicio de la consola, veremos los filters que aplican y el que creamos debe estar después del BasicAuthentication. 
 
