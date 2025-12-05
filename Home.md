@@ -9,3 +9,4 @@
 1. [Section 7](https://github.com/nelsonortfan/SpringSecurity/wiki/Section-7-Spring-Security-Customizaciones-Casos-Comunes)
 1. [Section 8](https://github.com/nelsonortfan/SpringSecurity/wiki/Section-8-CORS-y-CSRF)
 1. [Section 9](https://github.com/nelsonortfan/SpringSecurity/wiki/Section-9-Authorities)
+1. [Section 10](https://github.com/nelsonortfan/SpringSecurity/wiki/Section-10-Filters)
