@@ -62,7 +62,7 @@ Ejecutamos la aplicación y podemos loguearnos con las credenciales almacenadas 
 
 <img width="1621" height="348" alt="imagen" src="https://github.com/user-attachments/assets/1164cbae-2c4f-4390-acd7-897001ceabc8" />
 
-## Tablas personalizadas
+# Tablas personalizadas
 
 En algunas aplicaciones se requiere que las tablas que almacenan la información vengan con más campos dependiendo de las necesidades. Para nuestro caso crearemos una tabla llamada customer donde guardaremos los campos necesarios para almacenar correos, passwords, roles, etc. Este sera el script para crear la tabla en la BD:
 
