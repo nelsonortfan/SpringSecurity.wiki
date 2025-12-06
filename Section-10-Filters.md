@@ -39,3 +39,14 @@ Creamos la clase AuthoritiesLoggingAfterFilter que implemente la interfaz Filter
 
 Subimos la App, hacemos la prueba desde Postman igual que el filtro anterior con happy@example.com y en la consola debemos ver el log. Si miramos el inicio de la consola, veremos los filters que aplican y el que creamos debe estar después del BasicAuthentication. 
 
+# Video 97
+
+El siguiente método que tenemos para añadir filters es addFilterAt() el cual se ejecuta al mismo tiempo que el filtro que vayamos a tomar de referencia. Sin embargo, hay que tener en cuenta que Spring Security no garantiza cual filtro se ejecuta primero, si el de referencia o el que creamos ya que son ejecutados aleatoriamente. Por esta razón casi no se recomienda su uso a menos que la lógica del negocio no le interese cual filter se ejecute primero (min 2.01 diapositiva).
+
+Vamos a crear una nueva clase como filter llamada AuthoritiesLoggingAtFilter que implemente Filter y escribimos la lógica para el método doFilter(). Le agregamos a la clase la anotación @Sfl4j. Este filter solo tendrá como lógica un logging ya que no queremos ninguna dependencia que nos pueda afectar la lógica, eso es solo para efectos mostrar como funciona este método. El código final es (min 3.29).
+
+Agregamos el filter a la clase de configuración de seguridad (min 3.47.)
+
+Copiamos los cambios de los filters que hemos hecho en la clase de configuración de seguridad default y los pegamos en la clase de seguridad de PRD (min 4.30).
+
+Hacemos un breakpoint en el log() del método del filter que hemos creado. Subimos la App y desde Postman enviamos una petición al mismo endpoint que hemos venido trabajando. Veremos que en la consola se ve el mensaje del log. Liberamos el breakpoint y veremos que en la petición de Postman tenemos una respuesta exitosa.
