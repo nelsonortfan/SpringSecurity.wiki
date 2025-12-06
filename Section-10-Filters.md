@@ -60,13 +60,26 @@ Luego enviamos otra petición con el usuario happytest@example.com y si liberamo
 
 <img width="1332" height="567" alt="imagen" src="https://github.com/user-attachments/assets/1c2ebef2-d9d9-481d-90ec-cbcb837e31c8" />
 
-# Video 96
+# Filter addFilterAfter()
 
-Tendremos otro caso donde en nuestro filtro agregamos un log si es exitoso. Esta vez usaremos addFilterAfter (min 0.18).
+Tendremos otro caso donde en nuestro filtro agregamos un log si es exitoso. Esta vez usaremos addFilterAfter:
 
-Creamos la clase AuthoritiesLoggingAfterFilter que implemente la interfaz Filter. Implementamos el método doFilter (min 3.24). Le agregamos a la clase la anotación **@slf4j**. En la clase ProjectSecurityConfig agregamos el filter con addFilterAfter (line 55 min 3.42).
+<img width="1483" height="593" alt="imagen" src="https://github.com/user-attachments/assets/409ecf5a-1100-44d0-b88d-1730e9fe92d1" />
 
-Subimos la App, hacemos la prueba desde Postman igual que el filtro anterior con happy@example.com y en la consola debemos ver el log. Si miramos el inicio de la consola, veremos los filters que aplican y el que creamos debe estar después del BasicAuthentication. 
+Creamos la clase AuthoritiesLoggingAfterFilter que implemente la interfaz Filter. Implementamos el método doFilter. Le agregamos a la clase la anotación **@Slf4j**:
+
+<img width="1325" height="698" alt="imagen" src="https://github.com/user-attachments/assets/9b8a360d-41c1-4954-a762-e34bb5270557" />
+
+En la clase ProjectSecurityConfig agregamos el filter con addFilterAfter:
+
+<img width="1315" height="438" alt="imagen" src="https://github.com/user-attachments/assets/68b667d2-b1f6-422d-87aa-0032d7e286e9" />
+
+Subimos la App, hacemos la prueba desde Postman igual que el filtro anterior con happy@example.com y en la consola debemos ver el log. Si miramos el inicio de la consola, veremos los filters que aplican y el que creamos debe estar después del BasicAuthentication:
+
+<img width="596" height="812" alt="imagen" src="https://github.com/user-attachments/assets/953a981d-dc77-4814-8a53-d57e7c6a5981" />
+
+<img width="1787" height="386" alt="imagen" src="https://github.com/user-attachments/assets/8f3e10cb-057e-42ea-886b-682b65b5fbcb" />
+
 
 # Video 97
 
