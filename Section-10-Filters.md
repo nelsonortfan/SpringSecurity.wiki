@@ -16,9 +16,7 @@ Copiamos el proyecto anterior, lo renombramos a section10. Lo iniciamos y desde 
 
 <img width="1780" height="893" alt="imagen" src="https://github.com/user-attachments/assets/47f12b1a-7796-4747-8e7d-bf8a612a7bb3" />
 
-
-
-# Video 94
+# Implementación de Filters
 
 Para crear los filtros personalizados, se puede hacer extendiendo una de las siguientes opciones:
 
@@ -30,18 +28,37 @@ En todas ellas se tiene el método doFilter, que recibe un request, un response 
 
 Adicional, en la clase configuración de Seguridad se puede agregar los filters con ayuda de los métodos **addFilterBefore()**, **addFilterAfter()** y **addFilterAt()**.
 
-# Video 95
+# Filter addFilterBefore()
 
-Vamos a agregar un filter antes de la autenticación para validar que el email no tenga la palabra **test** (min 1.29).
+Vamos a agregar un filter antes de la autenticación para validar que el email no tenga la palabra **test**:
+
+<img width="1468" height="590" alt="imagen" src="https://github.com/user-attachments/assets/a07f4ef7-e8e0-4809-9aa1-c902aa975fb1" />
 
 Para eso usaremos la opción **addFilterBefore**. El orden mostrado en la consola es random pero va antes de la autenticacion.
 
-En el paquete filter creamos la clase RequestValidationBeforeFilter e implementa la interfaz Filter. Sobreescribimos el metodo doFilter (min 7.18) (Se usa substring(6) por la palabra "basic "). 
+En el paquete filter creamos la clase   e implementa la interfaz Filter. Sobreescribimos el método doFilter (Se usa substring(6) por la palabra "basic "). 
 
-try- catch code (min 9.51)
-chain code (min 10.42)
+<img width="1457" height="920" alt="imagen" src="https://github.com/user-attachments/assets/0f42fff6-db3b-4b35-a943-4f70df53f5d4" />
 
-En la clase ProjecySecurityConfig agregamos el filter en linea 52 (min 11.27). Ponemos un breakpoint en el método doFilter en la primera linea del método. Desde Postman enviamos la petición Get al endpoint /user con el email happy@example.com. Vamos mirando paso a paso que funciona. Luego enviamos otra petición con el usuario happytest@example.com y si liberamos el breakpoint tendremos un error 400 por el BADREQUEST en el método doFilter.
+En la clase ProjecySecurityConfig agregamos el filter: 
+
+<img width="1482" height="580" alt="imagen" src="https://github.com/user-attachments/assets/3c19464b-6f54-49b5-8f20-5bbeabecc865" />
+
+Ponemos un breakpoint en el método doFilter en la primera linea del método:
+
+<img width="1317" height="252" alt="imagen" src="https://github.com/user-attachments/assets/b999ff85-206f-4a4a-b3b6-52d009a73f81" />
+
+Desde Postman enviamos la petición Get al endpoint /user con el email happy@example.com. Vamos mirando paso a paso que funciona:
+
+<img width="1802" height="641" alt="imagen" src="https://github.com/user-attachments/assets/431377d7-8e10-4ade-b389-5517dc10e4a4" />
+
+<img width="1847" height="382" alt="imagen" src="https://github.com/user-attachments/assets/3738a480-b7c5-4663-9839-4c72d0bff35a" />
+
+<img width="1317" height="711" alt="imagen" src="https://github.com/user-attachments/assets/e6722506-72ac-407e-b69b-9e312dd7011d" />
+
+Luego enviamos otra petición con el usuario happytest@example.com y si liberamos el breakpoint tendremos un error 400 por el BADREQUEST en el método doFilter:
+
+<img width="1332" height="567" alt="imagen" src="https://github.com/user-attachments/assets/1c2ebef2-d9d9-481d-90ec-cbcb837e31c8" />
 
 # Video 96
 
