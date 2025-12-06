@@ -2,9 +2,21 @@
 
 Spring Security cuenta con cerca de 20 filters que evalúan la petición y se envían entre ellas las peticiones en forma de cadena.
 
-Podemos en la clase principal habilitar el **WebSecurity** y en el archivo properties el nivel de logs para ver los filtros usados, lo cual solo es recomendado para ambientes no productivos.
+Podemos en la clase principal habilitar el **@EnableWebSecurity** y en el archivo properties el nivel de logs para ver los filtros usados, lo cual solo es recomendado para ambientes no productivos:
+
+<img width="1212" height="402" alt="imagen" src="https://github.com/user-attachments/assets/ff9f5d2b-deda-48ba-973e-a2991c54d0bf" />
+
+<img width="1765" height="622" alt="imagen" src="https://github.com/user-attachments/assets/3ad16d9d-8210-41aa-98dc-50f424efb5e9" />
 
 Copiamos el proyecto anterior, lo renombramos a section10. Lo iniciamos y desde Postman enviamos la petición /user con el método Get después de habilitar la anotación WebSecurity veremos en la consola los filtros usados.
+
+<img width="1313" height="697" alt="imagen" src="https://github.com/user-attachments/assets/c3547667-31fb-4dc9-8f40-9f4b557b7133" />
+
+<img width="782" height="892" alt="imagen" src="https://github.com/user-attachments/assets/b6611eab-04e1-4419-8072-0e09930452cb" />
+
+<img width="1780" height="893" alt="imagen" src="https://github.com/user-attachments/assets/47f12b1a-7796-4747-8e7d-bf8a612a7bb3" />
+
+
 
 # Video 94
 
