@@ -81,14 +81,50 @@ Subimos la App, hacemos la prueba desde Postman igual que el filtro anterior con
 <img width="1787" height="386" alt="imagen" src="https://github.com/user-attachments/assets/8f3e10cb-057e-42ea-886b-682b65b5fbcb" />
 
 
-# Video 97
+# Filter addFilterAt()
 
-El siguiente método que tenemos para añadir filters es addFilterAt() el cual se ejecuta al mismo tiempo que el filtro que vayamos a tomar de referencia. Sin embargo, hay que tener en cuenta que Spring Security no garantiza cual filtro se ejecuta primero, si el de referencia o el que creamos ya que son ejecutados aleatoriamente. Por esta razón casi no se recomienda su uso a menos que la lógica del negocio no le interese cual filter se ejecute primero (min 2.01 diapositiva).
+El siguiente método que tenemos para añadir filters es addFilterAt() el cual se ejecuta al mismo tiempo que el filtro que vayamos a tomar de referencia. Sin embargo, hay que tener en cuenta que Spring Security no garantiza cual filtro se ejecuta primero, si el de referencia o el que creamos ya que son ejecutados aleatoriamente. Por esta razón casi no se recomienda su uso a menos que la lógica del negocio no le interese cual filter se ejecute primero:
 
-Vamos a crear una nueva clase como filter llamada AuthoritiesLoggingAtFilter que implemente Filter y escribimos la lógica para el método doFilter(). Le agregamos a la clase la anotación @Sfl4j. Este filter solo tendrá como lógica un logging ya que no queremos ninguna dependencia que nos pueda afectar la lógica, eso es solo para efectos mostrar como funciona este método. El código final es (min 3.29).
+<img width="1447" height="660" alt="imagen" src="https://github.com/user-attachments/assets/d0f7da9b-7b96-4eda-bc59-cf6be297704e" />
 
-Agregamos el filter a la clase de configuración de seguridad (min 3.47.)
+Vamos a crear una nueva clase como filter llamada AuthoritiesLoggingAtFilter que implemente Filter y escribimos la lógica para el método doFilter(). Le agregamos a la clase la anotación @Sfl4j. Este filter solo tendrá como lógica un logging ya que no queremos ninguna dependencia que nos pueda afectar la lógica, eso es solo para efectos mostrar como funciona este método:
 
-Copiamos los cambios de los filters que hemos hecho en la clase de configuración de seguridad default y los pegamos en la clase de seguridad de PRD (min 4.30).
+<img width="1303" height="518" alt="imagen" src="https://github.com/user-attachments/assets/12ced4ae-c531-4099-b43a-70492b8a568a" />
 
-Hacemos un breakpoint en el log() del método del filter que hemos creado. Subimos la App y desde Postman enviamos una petición al mismo endpoint que hemos venido trabajando. Veremos que en la consola se ve el mensaje del log. Liberamos el breakpoint y veremos que en la petición de Postman tenemos una respuesta exitosa.
+Agregamos el filter a la clase de configuración de seguridad:
+
+<img width="1300" height="405" alt="imagen" src="https://github.com/user-attachments/assets/aedec131-4403-42f7-b827-7c35651621da" />
+
+Copiamos los cambios de los filters que hemos hecho en la clase de configuración de seguridad default y los pegamos en la clase de seguridad de PRD:
+
+<img width="1283" height="538" alt="imagen" src="https://github.com/user-attachments/assets/324b4f90-2810-4012-affc-b13ae37ed9c0" />
+
+Hacemos un breakpoint en el log() del método del filter que hemos creado. Hacemos debug a la App y desde Postman enviamos una petición al mismo endpoint que hemos venido trabajando:
+
+<img width="1293" height="497" alt="imagen" src="https://github.com/user-attachments/assets/4e8f4808-485f-41f0-8900-2ba7ccbb5de1" />
+
+Veremos que en la consola se ve el mensaje del log si ejecutamos el siguiente paso:
+
+<img width="1773" height="507" alt="imagen" src="https://github.com/user-attachments/assets/c7657f5d-c95d-4f1b-aa3f-7125e04b2690" />
+
+<img width="1307" height="630" alt="imagen" src="https://github.com/user-attachments/assets/6d4af5bb-64e3-4d44-87b1-9461456ca817" />
+
+Liberamos el breakpoint y veremos que en la petición de Postman tenemos una respuesta exitosa pero no devuelve data:
+
+<img width="686" height="852" alt="imagen" src="https://github.com/user-attachments/assets/3f1b1ed5-bb06-47d2-98ef-3eab452e1d98" />
+
+<img width="1340" height="607" alt="imagen" src="https://github.com/user-attachments/assets/079b19fc-c833-4ff6-8e03-f808ffa362f2" />
+
+Comentamos la adición del filtro:
+
+<img width="1306" height="323" alt="imagen" src="https://github.com/user-attachments/assets/d0985ef5-2219-4604-a217-3f94ff216841" />
+
+Veremos la respuesta con data exitosa:
+
+<img width="1307" height="677" alt="imagen" src="https://github.com/user-attachments/assets/a09e8bc6-1d94-44ed-ae32-f17b9cea8540" />
+
+
+
+
+
+
