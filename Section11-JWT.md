@@ -28,3 +28,19 @@ Ahora procederemos a construir el token con la ayuda de Jwts.builder. El issuer 
 En la clase ApplicationConstants creamos una nueva constante llamada JWT_HEADER (min 11.16) y en nuestro metodo en la variable response devolvemos el Header con este valor y con el valor String del token creado (min 11.25).   
 
 No olvida agregar el método chain para pasar al siguiente filter (linea 52 min 11.29).
+
+# Video 103
+
+Ahora vamos a construir la lógica para validar los tokens JWT. Vamos a la clase JWTTokenValidatorFilter. No olvidar agregar la linea doFilter del chain en el método doFilterInternal (min 0.37). Primero obtendremos del request el Header y mas específicamente el valor de la constante JWT_HEADER que es Authorization, asignando el valor a un String jwt. Si este valor no es null agregamos el código dentro de un try-catch (min 1.57). Obtenemos el valor del environment similar a como lo hicimos anteriormente y si el secretKey no es null entonces recuperamos los claims del valor jwt obtenido del Header. Obtenemos el username y los authorities (min 4.50).
+
+Creamos un objeto de tipo Authentication con ayuda de la clase UsernamePasswordAuthenticationToken en la cual pasamos el username, los authorities y el password como null. Por debajo, esta clase indicara que ya esta autenticado lo cual evita que tengamos que loguearnos de nuevo. Guardamos esta autenticación en el SecurityContextHolder (min 6.37). En caso de que algo falle la excepción dira que el token es invalido.
+
+# Video 104
+
+Ahora nos vamos al cliente de Angular. Abrimos el archivo login.component.ts y en el método validateUser después de responseData agregamos la linea que nos permite obtener el token del Header y guardarlo en la sesión para que este disponible para toda la App a nivel de UI (linea 29 y 30 min 1.08). 
+
+Vamos ahora al archivo app.request.interceptor.ts y agregamos la condición de else relacionada con JWT (min 2.24 líneas 21-24). Abrimos ahora el archivo logout.component.ts y en el método ngOnInit agregamos la linea para borrar la información de la llave Authorization (linea 19 min 3.21).
+
+Subimos la App de UI.
+
+Por el lado del Backend, antes de subirlo vamos a las variables de ambiente en el edit y pasamos un valor aleatorio a la variable JWT_SECRET (min 4.08). Vamos a la clase principal y en la anotación @EnableWebSecurity y removemos el valor entre parentesis para no llenar la consola de informacion innecesaria (min 5.23). Iniciamos la App desde el backend. 
