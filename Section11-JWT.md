@@ -44,3 +44,31 @@ Vamos ahora al archivo app.request.interceptor.ts y agregamos la condición de e
 Subimos la App de UI.
 
 Por el lado del Backend, antes de subirlo vamos a las variables de ambiente en el edit y pasamos un valor aleatorio a la variable JWT_SECRET (min 4.08). Vamos a la clase principal y en la anotación @EnableWebSecurity y removemos el valor entre parentesis para no llenar la consola de informacion innecesaria (min 5.23). Iniciamos la App desde el backend. 
+
+# Video 105
+
+Empezamos abriendo Postman y vamos a hacer la petición que hemos venido trabajando del método Get y el endpoint /user. Validar que la petición no tenga cookies de peticiones pasadas y que se esta haciendo con autorización básica. Veremos que en la respuesta se obtiene una cookie de CSRF. Luego miramos el Header de response y buscamos el valor Authorization que contendrá el token. Copiamos el token y lo pegamos en la pagina de jwt para decodificar la información contenida.
+
+A continuación haremos otro request GET al endpoint /myAccount?id=1 y en e tipo de Authentication colocamos No Auth. Luego en el Header agregamos la llave Authorization y como valor el token obtenido. Borramos cookies de ese request y al enviarlo veremos que es exitoso. Si ahora cambiamos el valor del token en un valor y volvemos a enviar la petición veremos que recibimos un error 500 diciendo que es un token invalido.
+
+Ahora vamos a la aplicación UI en Angular y abrimos la consola de navegador. Borramos las cookies existentes. Nos logueamos con el mismo usuario que utilizamos para Postman y veremos que se crea la cookie CSRF en el navegador. Seleccionamos en la consola la opción Network y luego buscamos la petición user. Alli buscaremos los Headers y nos centramos en Response para buscar la llave Authorization y ver el token obtenido una vez el login es exitoso. Si seleccionamos la opción de Balancer si el token es exitoso podremos ver la data correspondiente.
+
+# Video 107
+
+En ocasiones se pedirá que el token sea devuelto como parte del cuerpo de una petición en vez de venir en el header. Para ello, vamos a la clase UserController y vamos a agregar un endpoint (min 2.57) el cual se manejara a través del método Post. 
+
+Dentro del paquete model, creamos el record LoginRequestDTO (min 4.02) y también creamos el record LoginResponseDTO (min 4.19). Los records no tienen métodos set pero si los get. 
+
+Dado que desde el controller necesitamos hacer todo el proceso de autenticacion para crear el token, vamos a la clase de configuracion de seguridad del profile default y creamos el bean de tipo AuthenticationManager (min 6.56) en el cual le decimos que no borre las credenciales despues de la autenticacion. 
+
+Volvemos a la clase Controller e inyectamos la variable AuthenticationManager creada con el bean (min 8.20) y luego inyectamos la variable final env de Environment que trabajamos en el filter de generador de Token (min 10:00 linea 38). Copiamos parte del codigo de ese filter y lo pegamos en el metodo que creamos en el controller (min 11.11). Tambien modificamos el final para obtener la respuesta deseada (min 11.34). 
+
+Vamos a la clase de configuracion de seguridad y en el metodo defaultSecurityFilterChain agregamos el endpoint al matcher para que sea publico (linea 68, min 12.12). Tambien lo agregamos en la configuracion de CSRF para que no tenga ninguna restriccion (linea 53 min 12.26). 
+
+# Video 108
+
+Antes de comenzar, modificar el metodo del video anterior con la variable authenticationResponse (min 2.50), caso contrario no tomaria los authorities y devolveria un error 403.
+
+Desde Postman vamos a hacer la prueba sobre un request con metodo Post y endpoint /apiLogin. Dentro del body enviamos como JSON el username happy@example.com y el password EazyBytes@54321 y en la Authorization le decimos que no hay Auth. Al enviar la peticion, como respuesta tendremos en un JSON el status y el token de la solicitud. Veremos tambien que en Headers viene el token asociado con la variable authorization. Tomamos el token y lo pegamos en el header de la peticion Get con endpoint /myAccount?id=1 y deberia funcionar la peticion. 
+
+Hacemos las mismas modificaciones sobre la clase de configuracion del profile PRD. Creamos el bean (min 3.50). Agregamos el endpoint para que sea permitido (min 3.58 linea 68) y para CSRF lo mismo (min 4.04 linea 53). 
