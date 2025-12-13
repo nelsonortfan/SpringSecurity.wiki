@@ -1,21 +1,36 @@
 # Resumen Teoria JWT
 
-# Video 101
+# Configuration to Use JWT
 
-Creamos un nuevo proyecto section11 para JWT. Copiamos en el archivo pom.xml las librerías que necesitamos para manejar JWT en nuestro proyecto (min 1.21).
+Creamos un nuevo proyecto section11 para JWT. Copiamos en el archivo pom.xml las librerías que necesitamos para manejar JWT en nuestro proyecto:
 
-Vamos ahora a la clase de configuración de seguridad del profile default. El primer cambio que hacemos es decirle que no genere siempre la cookie JSESSIONID con el parámetro ALWAYS si no que ahora sea STATELESS (min 2.33) ya que queremos que la  sesión se guarde en el token. 
+<img width="893" height="652" alt="imagen" src="https://github.com/user-attachments/assets/efaa9213-893e-4cf1-88ff-28af818d8897" />
 
-Ya que no vamos a trabajar con JSESSIONID (dado que el uso de Token es mas seguro), removemos la linea de SecurityContext (linea 37 min 3.27). La otra modificación que debemos hacer es en la parte de CORS, ya que desde nuestro backend debemos enviar el token a través del Header hacia nuestro cliente UI. Agregamos entonces la linea para enviar en el Header de Response el token como "Authorization" (linea 47 min 4.59). 
+Vamos ahora a la clase de configuración de seguridad del profile default. El primer cambio que hacemos es decirle que no genere siempre la cookie JSESSIONID con el parámetro ALWAYS si no que ahora sea STATELESS ya que queremos que la  sesión se guarde en el token. 
 
-La idea es que se genere el token una vez el proceso de autenticación haya sido exitoso, y para eso usaremos los Filters. En el paquete Filter creamos una nueva clase llamada JWTTokenGeneratorFilter. Dado que solo queremos que se genere el token una sola vez y no multiples veces, la clase extendera la clase OncePerRequestFilter y sobreescribimos el método doFilterInternal (min 6.18). 
+Ya que no vamos a trabajar con JSESSIONID (dado que el uso de Token es mas seguro), removemos la linea de SecurityContext. La otra modificación que debemos hacer es en la parte de CORS, ya que desde nuestro backend debemos enviar el token a través del Header hacia nuestro cliente UI. Agregamos entonces la linea para enviar en el Header de Response el token como "Authorization":
 
-Algo a tener en cuenta es que dado el requerimiento de negocio, necesitamos que el token se genere la primera vez que se haga el login pero en los próximos request debemos evitar que se generen mas tokens y por el contrario que se valide el token que viene. Para hacer eso, en la misma clase del Filter que hemos creado debemos sobreescribir el método shouldNotFilter y por ahora le dejamos la implementación (min 8.27) para que no se aplique con ese endpoint que le pasamos.
+<img width="1177" height="552" alt="imagen" src="https://github.com/user-attachments/assets/4edeb6c5-d291-48fd-b1e4-ca84ca91cb5e" />
 
-Necesitamos otro Filter que se encargue de validar el Token que se recibe, para ello creamos otra clase en el paquete Filter llamada JWTTokenValidatorFilter. Esta clase también extenderá la clase OncePerRequestFilter y sobreescribimos los métodos doFilterInternal y shouldNotFilter pero esta vez le quitamos la negación que pusimos en el otro (min 9.34). 
+La idea es que se genere el token una vez el proceso de autenticación haya sido exitoso, y para eso usaremos los Filters. En el paquete Filter creamos una nueva clase llamada JWTTokenGeneratorFilter. Dado que solo queremos que se genere el token una sola vez y no multiples veces, la clase extendera la clase OncePerRequestFilter y sobreescribiremos el método doFilterInternal:
 
-En la clase de configuración de seguridad, agregamos estos filters para que puedan ser ejecutados (min 11:02 líneas 56 y 57). Copiamos estos filters y los pegamos en la clase de configuración de seguridad para el profile PRD. Cambiamos también lo de STATELESS y removemos lo de SecurityContext como hicimos anteriormente. Lo mismo con lo de CORS para el Header.
+<img width="1101" height="623" alt="imagen" src="https://github.com/user-attachments/assets/c29fac5f-c064-4e92-a0b1-af0abe28301f" />
 
+Algo a tener en cuenta es que dado el requerimiento de negocio, necesitamos que el token se genere la primera vez que se haga el login pero en los próximos request debemos evitar que se generen mas tokens y por el contrario que se valide el token que viene. Para hacer eso, en la misma clase del Filter que hemos creado debemos sobreescribir el método shouldNotFilter y por ahora le dejamos la implementación para que no se aplique con ese endpoint que le pasamos:
+
+<img width="1110" height="491" alt="imagen" src="https://github.com/user-attachments/assets/d86d6477-0047-460e-a2a5-58895cff6867" />
+
+Necesitamos otro Filter que se encargue de validar el Token que se recibe, para ello creamos otra clase en el paquete Filter llamada JWTTokenValidatorFilter. Esta clase también extenderá la clase OncePerRequestFilter y sobreescribimos los métodos doFilterInternal y shouldNotFilter pero esta vez le quitamos la negación que pusimos en el otro:
+
+<img width="1115" height="496" alt="imagen" src="https://github.com/user-attachments/assets/583b86d2-196e-4ef6-baa1-9f0319322350" />
+
+En la clase de configuración de seguridad, agregamos estos filters para que puedan ser ejecutados:
+
+<img width="1297" height="447" alt="imagen" src="https://github.com/user-attachments/assets/be006d0a-c342-4e89-a9f5-ec09aa78490d" />
+
+Copiamos estos filters y los pegamos en la clase de configuración de seguridad para el profile PRD. Cambiamos también lo de STATELESS y removemos lo de SecurityContext como hicimos anteriormente. Lo mismo con lo de CORS para el Header:
+
+<img width="1311" height="877" alt="imagen" src="https://github.com/user-attachments/assets/e83d503e-6201-4a87-895c-18ebe4c93036" />
 
 # Video 102
 
