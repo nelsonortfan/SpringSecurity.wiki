@@ -78,15 +78,33 @@ Creamos un objeto de tipo Authentication con ayuda de la clase UsernamePasswordA
 
 <img width="1345" height="896" alt="imagen" src="https://github.com/user-attachments/assets/592cee9a-898d-4d06-b658-040a9c50365a" />
 
-# Video 104
+# Changes on Client Side for JWT based Authentication
 
-Ahora nos vamos al cliente de Angular. Abrimos el archivo login.component.ts y en el método validateUser después de responseData agregamos la linea que nos permite obtener el token del Header y guardarlo en la sesión para que este disponible para toda la App a nivel de UI (linea 29 y 30 min 1.08). 
+Ahora nos vamos al cliente de Angular. Abrimos el archivo login.component.ts y en el método validateUser después de responseData agregamos la linea que nos permite obtener el token del Header y guardarlo en la sesión para que este disponible para toda la App a nivel de UI: 
 
-Vamos ahora al archivo app.request.interceptor.ts y agregamos la condición de else relacionada con JWT (min 2.24 líneas 21-24). Abrimos ahora el archivo logout.component.ts y en el método ngOnInit agregamos la linea para borrar la información de la llave Authorization (linea 19 min 3.21).
+<img width="912" height="572" alt="imagen" src="https://github.com/user-attachments/assets/5d238661-cf5c-40ed-8570-d85eeade660f" />
 
-Subimos la App de UI.
+Vamos ahora al archivo app.request.interceptor.ts y agregamos la condición de else relacionada con JWT:
 
-Por el lado del Backend, antes de subirlo vamos a las variables de ambiente en el edit y pasamos un valor aleatorio a la variable JWT_SECRET (min 4.08). Vamos a la clase principal y en la anotación @EnableWebSecurity y removemos el valor entre parentesis para no llenar la consola de informacion innecesaria (min 5.23). Iniciamos la App desde el backend. 
+Abrimos ahora el archivo logout.component.ts y en el método ngOnInit agregamos la linea para borrar la información de la llave Authorization:
+
+<img width="786" height="377" alt="imagen" src="https://github.com/user-attachments/assets/3a1322a0-d02b-486a-9a12-99712d160c92" />
+
+Subimos la App de UI:
+
+<img width="1403" height="513" alt="imagen" src="https://github.com/user-attachments/assets/aa30c3bc-b987-4b61-914f-969da3a9507d" />
+
+Por el lado del Backend, antes de subirlo vamos a las variables de ambiente en el edit y pasamos un valor aleatorio a la variable JWT_SECRET:
+
+<img width="743" height="607" alt="imagen" src="https://github.com/user-attachments/assets/d0118edb-0d1a-44c7-8d8b-6f420320bca1" />
+
+Vamos a la clase principal y en la anotación @EnableWebSecurity y removemos el valor entre paréntesis para no llenar la consola de informacion innecesaria:
+
+<img width="1290" height="398" alt="imagen" src="https://github.com/user-attachments/assets/b8cbb820-77fa-4a05-83fa-866e436138a6" />
+
+Iniciamos la App desde el backend:
+
+<img width="1835" height="630" alt="imagen" src="https://github.com/user-attachments/assets/c9e2bf02-d885-41bc-895c-e72b0a2dc782" />
 
 # Video 105
 
