@@ -1,4 +1,35 @@
-# Resumen Teoria JWT
+# Tokens
+
+En general existen 2 formatos de Tokens:
+
+* **Opaque Token:** Son cadenas aleatorias sin significado. Usado para referenciar información de autenticación guardada en el lado del servidor. Requiere una llamada al servidor de autorizacion para validar y obtener la información del usuario.
+* **JSON Web Token (JWT):** Son Tokens auto contenidos que consiste de 3 capas: Un Header, Un Payload y una Signature codificada en una url base 64. Codifica la información del usuario y sus roles dentro del token. Son Stateless lo que los hace rápido de validar y útiles en sistemas distribuidos sin hacer llamadas frecuentes a los servidores.
+
+En general el cliente envia el token en una cadena de consulta o en el Header Authorization. El server valida el token y si es valido retorna el recurso al cliente:
+
+<img width="1495" height="487" alt="imagen" src="https://github.com/user-attachments/assets/db9f3582-ee27-4608-8406-40fb005a418f" />
+
+Estas son algunas de las ventajas del uso de Tokens:
+
+<img width="1446" height="737" alt="imagen" src="https://github.com/user-attachments/assets/1a214978-d6c4-4f09-b3e7-206d5df1fd1c" />
+
+JWT son tokens que usan el formato JSON utiles para peticiones Web. Puede ser usado en escenarios de Autenticación/Autorización con la informacion necesaria del usuario que se quiera compartir (salvo el Password, ese nunca va). Cada parte del token JWT es separada por un punto "**.**" y de esas partes solo el Header y el Payload son obligatorios:
+
+<img width="1368" height="327" alt="imagen" src="https://github.com/user-attachments/assets/951abd86-3f79-4dae-b115-c91f5f577bce" />
+
+Ambas partes obligatorias van codificias en Base64 como se puede apreciar:
+
+<img width="1373" height="702" alt="imagen" src="https://github.com/user-attachments/assets/c58864be-7ea4-4c2b-8136-629adc49e3c0" />
+
+Por otro lado, el Signature es opcional si se comparte con alguien interno el cual se puede confiar pero no esta abierto en la Web. Sin embargo, si se comparte con terceros, el Signature nos servira para validar que el Header y el Payload no fueron modificados (Tamper el token). Para ello se pueden usar algoritmos ya establecidos sobre los valores de estos elementos como es HMAC SHA256:
+
+<img width="1366" height="287" alt="imagen" src="https://github.com/user-attachments/assets/c4462aa5-cf70-4789-9482-ba90599855ba" />
+
+Luego se vuelve a calcular la Signature desde el lado del Backend con la Secret Key y se comparan los valores Hash del valor calculado y el que viene en el token. Si son iguales entonces es aceptado:
+
+<img width="1462" height="835" alt="imagen" src="https://github.com/user-attachments/assets/215765b6-86e6-4aa9-ad2a-d8d0472490c3" />
+
+
 
 # Configuration to Use JWT
 
