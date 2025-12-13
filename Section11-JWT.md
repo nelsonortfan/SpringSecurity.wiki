@@ -138,17 +138,35 @@ Si seleccionamos la opción de Balancer si el token es exitoso podremos ver la d
 
 <img width="1918" height="953" alt="imagen" src="https://github.com/user-attachments/assets/dac2bf0f-4490-43d6-a39b-c88cd975783e" />
 
-# Video 107
+# JWT in the body of a request
 
-En ocasiones se pedirá que el token sea devuelto como parte del cuerpo de una petición en vez de venir en el header. Para ello, vamos a la clase UserController y vamos a agregar un endpoint (min 2.57) el cual se manejara a través del método Post. 
+En ocasiones se pedirá que el token sea devuelto como parte del cuerpo de una petición en vez de venir en el header. Para ello, vamos a la clase UserController y vamos a agregar un endpoint el cual se manejara a través del método Post. 
 
-Dentro del paquete model, creamos el record LoginRequestDTO (min 4.02) y también creamos el record LoginResponseDTO (min 4.19). Los records no tienen métodos set pero si los get. 
+Dentro del paquete model, creamos el record LoginRequestDTO y también creamos el record LoginResponseDTO (min 4.19). Los records no tienen métodos set pero si los Get:
 
-Dado que desde el controller necesitamos hacer todo el proceso de autenticacion para crear el token, vamos a la clase de configuracion de seguridad del profile default y creamos el bean de tipo AuthenticationManager (min 6.56) en el cual le decimos que no borre las credenciales despues de la autenticacion. 
+<img width="887" height="207" alt="imagen" src="https://github.com/user-attachments/assets/ca047637-aadd-4393-9275-e2cf981a858e" />
 
-Volvemos a la clase Controller e inyectamos la variable AuthenticationManager creada con el bean (min 8.20) y luego inyectamos la variable final env de Environment que trabajamos en el filter de generador de Token (min 10:00 linea 38). Copiamos parte del codigo de ese filter y lo pegamos en el metodo que creamos en el controller (min 11.11). Tambien modificamos el final para obtener la respuesta deseada (min 11.34). 
+<img width="866" height="198" alt="imagen" src="https://github.com/user-attachments/assets/0410d86b-d7e5-45b7-afe0-8a7b82b8d250" />
 
-Vamos a la clase de configuracion de seguridad y en el metodo defaultSecurityFilterChain agregamos el endpoint al matcher para que sea publico (linea 68, min 12.12). Tambien lo agregamos en la configuracion de CSRF para que no tenga ninguna restriccion (linea 53 min 12.26). 
+Dado que desde el controller necesitamos hacer todo el proceso de autenticación para crear el token, vamos a la clase de configuración de seguridad del profile default y creamos el bean de tipo AuthenticationManager en el cual le decimos que no borre las credenciales después de la autenticación:
+
+<img width="1252" height="756" alt="imagen" src="https://github.com/user-attachments/assets/4daa907d-759f-4f5f-aeae-a461c5744eff" />
+
+Volvemos a la clase Controller e inyectamos la variable AuthenticationManager creada con el bean y luego inyectamos la variable final env de Environment que trabajamos en el filter de generador de Token:
+
+<img width="777" height="387" alt="imagen" src="https://github.com/user-attachments/assets/7a9a3809-32e1-47d4-98db-46c7177542c7" />
+
+Copiamos parte del código de ese filter y lo pegamos en el método que creamos en el controller. También modificamos el final para obtener la respuesta deseada:
+
+<img width="1260" height="855" alt="imagen" src="https://github.com/user-attachments/assets/6cae6642-876f-416a-90d2-ed6ab5740296" />
+
+Vamos a la clase de configuración de seguridad y en el método defaultSecurityFilterChain agregamos el endpoint al matcher para que sea publico:
+
+<img width="1471" height="710" alt="imagen" src="https://github.com/user-attachments/assets/e5041e69-e2fe-48f5-978f-6e84736f8406" />
+
+También lo agregamos en la configuración de CSRF para que no tenga ninguna restricción:
+
+<img width="1397" height="412" alt="imagen" src="https://github.com/user-attachments/assets/83d7b26c-0bf8-44a5-8268-0e050d2dfb8b" />
 
 # Video 108
 
