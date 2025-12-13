@@ -32,7 +32,7 @@ Copiamos estos filters y los pegamos en la clase de configuración de seguridad 
 
 <img width="1311" height="877" alt="imagen" src="https://github.com/user-attachments/assets/e83d503e-6201-4a87-895c-18ebe4c93036" />
 
-# Video 102
+# Logic to build JWT
 
 Ahora nos enfocaremos en la lógica para crear el Token una vez el login sea exitoso. Primero obtenemos del SecurityContextHolder la authenticacion para validar que no sea null:
 
@@ -54,11 +54,18 @@ Luego pasamos ese valor String como bytes:
 
 <img width="1141" height="452" alt="imagen" src="https://github.com/user-attachments/assets/324e4700-60d4-461e-bbd8-900b4188c7ff" />
 
-Ahora procederemos a construir el token con la ayuda de Jwts.builder. El issuer es el nombre de nuestra App como información y el subject para indicar que queremos generar un JWT Token. Luego usaremos el método claim() para construir los valores de nuestro token, los cuales los tomara de la información que obtuvo de la authentication (min 9.07). Luego le agregamos el método issuedAt para pasarle la fecha actual y con eso indicar cuando se creo el token. Luego el método expiration toma la fecha actual en milisegundos y le agregamos un valor en milisegundos de 30000000 (8 horas) que será el tiempo que durara sin expirar el token (min 10.11). Le pasamos el método signWith donde pasamos el secretKey para firmar digitalmente el token, y lo agregamos el metodo compact() para que se genere un String y podamos asignar todo a una variable String  jwt (min 10.48). 
+Ahora procederemos a construir el token con la ayuda de Jwts.builder. El issuer es el nombre de nuestra App como información y el subject para indicar que queremos generar un JWT Token. Luego usaremos el método claim() para construir los valores de nuestro token, los cuales los tomara de la información que obtuvo de la authentication:
 
-En la clase ApplicationConstants creamos una nueva constante llamada JWT_HEADER (min 11.16) y en nuestro metodo en la variable response devolvemos el Header con este valor y con el valor String del token creado (min 11.25).   
+<img width="1177" height="278" alt="imagen" src="https://github.com/user-attachments/assets/1c67e5d6-ea73-4b22-b0d2-300819910f64" />
 
-No olvida agregar el método chain para pasar al siguiente filter (linea 52 min 11.29).
+Luego le agregamos el método issuedAt para pasarle la fecha actual y con eso indicar cuando se creo el token. Luego el método expiration toma la fecha actual en milisegundos y le agregamos un valor en milisegundos de 30000000 (8 horas) que será el tiempo que durara sin expirar el token. Le pasamos el método signWith donde pasamos el secretKey para firmar digitalmente el token, y lo agregamos el metodo compact() para que se genere un String y podamos asignar todo a una variable String jwt:
+
+<img width="1195" height="592" alt="imagen" src="https://github.com/user-attachments/assets/acf855b7-cb1d-4b36-b72c-408a6c92799a" />
+
+En la clase ApplicationConstants creamos una nueva constante llamada JWT_HEADER y en nuestro método en la variable response devolvemos el Header con este valor y con el valor String del token creado. No olvida agregar el método chain para pasar al siguiente filter:
+ 
+<img width="1192" height="640" alt="imagen" src="https://github.com/user-attachments/assets/8156581e-bb56-431b-9fc5-5e0d79e6bae9" />
+
 
 # Video 103
 
