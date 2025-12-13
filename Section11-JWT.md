@@ -168,10 +168,25 @@ También lo agregamos en la configuración de CSRF para que no tenga ninguna res
 
 <img width="1397" height="412" alt="imagen" src="https://github.com/user-attachments/assets/83d7b26c-0bf8-44a5-8268-0e050d2dfb8b" />
 
-# Video 108
+# Test JWT in the Body with Post Request
 
-Antes de comenzar, modificar el metodo del video anterior con la variable authenticationResponse (min 2.50), caso contrario no tomaria los authorities y devolveria un error 403.
+Desde Postman vamos a hacer la prueba sobre un request con metodo Post y endpoint /apiLogin. Dentro del body enviamos como JSON el username happy@example.com y el password EazyBytes@54321 y en la Authorization le decimos que no hay Auth. Al enviar la petición, como respuesta tendremos en un JSON el status y el token de la solicitud:
 
-Desde Postman vamos a hacer la prueba sobre un request con metodo Post y endpoint /apiLogin. Dentro del body enviamos como JSON el username happy@example.com y el password EazyBytes@54321 y en la Authorization le decimos que no hay Auth. Al enviar la peticion, como respuesta tendremos en un JSON el status y el token de la solicitud. Veremos tambien que en Headers viene el token asociado con la variable authorization. Tomamos el token y lo pegamos en el header de la peticion Get con endpoint /myAccount?id=1 y deberia funcionar la peticion. 
+<img width="1321" height="682" alt="imagen" src="https://github.com/user-attachments/assets/fd2a7a7d-4f5c-4e62-b5e9-435c76511f94" />
 
-Hacemos las mismas modificaciones sobre la clase de configuracion del profile PRD. Creamos el bean (min 3.50). Agregamos el endpoint para que sea permitido (min 3.58 linea 68) y para CSRF lo mismo (min 4.04 linea 53). 
+Veremos también que en Headers viene el token asociado con la variable authorization:
+
+<img width="1330" height="711" alt="imagen" src="https://github.com/user-attachments/assets/59eb9bdb-cce6-4c42-bbf0-085dbebae84d" />
+
+Tomamos el token y lo pegamos en el header de la peticion Get con endpoint /myAccount?id=1 y debería funcionar la petición:
+
+<img width="1317" height="693" alt="imagen" src="https://github.com/user-attachments/assets/2a090b8b-c3ca-4761-ac8c-753115850235" />
+
+Hacemos las mismas modificaciones sobre la clase de configuración del profile PRD. Creamos el Bean:
+
+<img width="1265" height="768" alt="imagen" src="https://github.com/user-attachments/assets/017f5354-95c1-41ee-84f2-05a82f582169" />
+
+Agregamos el endpoint para que sea permitido y para CSRF lo mismo:
+
+<img width="1432" height="917" alt="imagen" src="https://github.com/user-attachments/assets/5c825b75-0d3e-4e77-a3c9-bbd80fc4127a" />
+ 
