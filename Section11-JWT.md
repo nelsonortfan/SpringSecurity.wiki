@@ -189,4 +189,8 @@ Hacemos las mismas modificaciones sobre la clase de configuración del profile P
 Agregamos el endpoint para que sea permitido y para CSRF lo mismo:
 
 <img width="1432" height="917" alt="imagen" src="https://github.com/user-attachments/assets/5c825b75-0d3e-4e77-a3c9-bbd80fc4127a" />
+
+Este es el token analizado en la página de JWT.io:
+
+<img width="1833" height="942" alt="imagen" src="https://github.com/user-attachments/assets/a7717891-7eaa-4789-96ee-7d93039c58c4" />
  
