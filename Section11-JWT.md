@@ -34,9 +34,25 @@ Copiamos estos filters y los pegamos en la clase de configuración de seguridad 
 
 # Video 102
 
-Ahora nos enfocaremos en la lógica para crear el Token una vez el login sea exitoso. Primero obtenemos del SecurityContextHolder la authenticacion para validar que no sea null (min 1:02). Si no es null, lo primero que haremos es leer una SecretKey que tendremos almacenada como variable de ambiente. Para eso primero traemos en una variable todo el tema de las variables de environment. Si esa variable no es null, obtenemos la variable de entorno JWT_SECRET y en caso de que no exista le decimos que tome un valor por default que en este caso será un valor ramdon agregado (min 3.55 linea 31).
+Ahora nos enfocaremos en la lógica para crear el Token una vez el login sea exitoso. Primero obtenemos del SecurityContextHolder la authenticacion para validar que no sea null:
 
-Para tener un mejor diseño, creamos el paquete constants y en el la clase final ApplicationConstants. Creamos las constantes que usaremos como valores de ambientes (min 5.37). Luego podemos hacer el cambio en el método que estábamos definiendo (min 5.52). Luego pasamos ese valor String como bytes (linea 35 min 6.13).
+<img width="1122" height="317" alt="imagen" src="https://github.com/user-attachments/assets/763c4ec5-dc14-4eb6-a36f-859542cb0e4c" />
+
+Si no es null, lo primero que haremos es leer una SecretKey que tendremos almacenada como variable de ambiente. Para eso primero traemos en una variable todo el tema de las variables de environment. Si esa variable no es null, obtenemos la variable de entorno JWT_SECRET y en caso de que no exista le decimos que tome un valor por default que en este caso será un valor random agregado:
+
+<img width="1132" height="395" alt="imagen" src="https://github.com/user-attachments/assets/e1f5901f-253e-489c-a0ff-db86645ad499" />
+
+Para tener un mejor diseño, creamos el paquete constants y en el la clase final ApplicationConstants. Creamos las constantes que usaremos como valores de ambientes:
+
+<img width="1423" height="386" alt="imagen" src="https://github.com/user-attachments/assets/d3797da3-2fdc-4a94-b63e-7ac67c649a33" />
+
+Luego podemos hacer el cambio en el método que estábamos definiendo:
+
+<img width="1277" height="397" alt="imagen" src="https://github.com/user-attachments/assets/67415ed1-8de9-4f07-98b1-de820f3ef4aa" />
+
+Luego pasamos ese valor String como bytes:
+
+<img width="1141" height="452" alt="imagen" src="https://github.com/user-attachments/assets/324e4700-60d4-461e-bbd8-900b4188c7ff" />
 
 Ahora procederemos a construir el token con la ayuda de Jwts.builder. El issuer es el nombre de nuestra App como información y el subject para indicar que queremos generar un JWT Token. Luego usaremos el método claim() para construir los valores de nuestro token, los cuales los tomara de la información que obtuvo de la authentication (min 9.07). Luego le agregamos el método issuedAt para pasarle la fecha actual y con eso indicar cuando se creo el token. Luego el método expiration toma la fecha actual en milisegundos y le agregamos un valor en milisegundos de 30000000 (8 horas) que será el tiempo que durara sin expirar el token (min 10.11). Le pasamos el método signWith donde pasamos el secretKey para firmar digitalmente el token, y lo agregamos el metodo compact() para que se genere un String y podamos asignar todo a una variable String  jwt (min 10.48). 
 
