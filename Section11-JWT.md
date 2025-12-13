@@ -106,13 +106,37 @@ Iniciamos la App desde el backend:
 
 <img width="1835" height="630" alt="imagen" src="https://github.com/user-attachments/assets/c9e2bf02-d885-41bc-895c-e72b0a2dc782" />
 
-# Video 105
+# Postman and UI Tests
 
-Empezamos abriendo Postman y vamos a hacer la petición que hemos venido trabajando del método Get y el endpoint /user. Validar que la petición no tenga cookies de peticiones pasadas y que se esta haciendo con autorización básica. Veremos que en la respuesta se obtiene una cookie de CSRF. Luego miramos el Header de response y buscamos el valor Authorization que contendrá el token. Copiamos el token y lo pegamos en la pagina de jwt para decodificar la información contenida.
+Empezamos abriendo Postman y vamos a hacer la petición que hemos venido trabajando del método Get y el endpoint /user. Validar que la petición no tenga cookies de peticiones pasadas y que se esta haciendo con autorización básica. Veremos que en la respuesta se obtiene una cookie de CSRF. Luego miramos el Header de response y buscamos el valor Authorization que contendrá el token. Copiamos el token y lo pegamos en la pagina de jwt para decodificar la información contenida:
 
-A continuación haremos otro request GET al endpoint /myAccount?id=1 y en e tipo de Authentication colocamos No Auth. Luego en el Header agregamos la llave Authorization y como valor el token obtenido. Borramos cookies de ese request y al enviarlo veremos que es exitoso. Si ahora cambiamos el valor del token en un valor y volvemos a enviar la petición veremos que recibimos un error 500 diciendo que es un token invalido.
+<img width="1307" height="572" alt="imagen" src="https://github.com/user-attachments/assets/ee928d69-6258-4d6a-995f-2310dce28cab" />
 
-Ahora vamos a la aplicación UI en Angular y abrimos la consola de navegador. Borramos las cookies existentes. Nos logueamos con el mismo usuario que utilizamos para Postman y veremos que se crea la cookie CSRF en el navegador. Seleccionamos en la consola la opción Network y luego buscamos la petición user. Alli buscaremos los Headers y nos centramos en Response para buscar la llave Authorization y ver el token obtenido una vez el login es exitoso. Si seleccionamos la opción de Balancer si el token es exitoso podremos ver la data correspondiente.
+<img width="1327" height="858" alt="imagen" src="https://github.com/user-attachments/assets/145d287e-e288-47ce-b2fa-3ee69af669c9" />
+
+A continuación haremos otro request GET al endpoint /myAccount?id=1 y en el tipo de Authentication colocamos No Auth. Luego en el Header agregamos la llave Authorization y como valor el token obtenido. Borramos cookies de ese request y al enviarlo veremos que es exitoso:
+
+<img width="1330" height="857" alt="imagen" src="https://github.com/user-attachments/assets/aaa5964e-4d34-4e13-871a-51df968e1d41" />
+
+Si ahora cambiamos el valor del token en un valor y volvemos a enviar la petición veremos que recibimos un error 500 diciendo que es un token invalido:
+
+<img width="1301" height="871" alt="imagen" src="https://github.com/user-attachments/assets/deacf76f-f119-403f-8f06-4a5d09a2be5b" />
+
+Ahora vamos a la aplicación UI en Angular y abrimos la consola de navegador. Borramos las cookies existentes. Nos logueamos con el mismo usuario que utilizamos para Postman:
+
+<img width="1918" height="942" alt="imagen" src="https://github.com/user-attachments/assets/8332a7a0-d896-4a88-aa6d-f99150f78903" />
+
+Y veremos que se crea la cookie CSRF en el navegador:
+
+<img width="1918" height="943" alt="imagen" src="https://github.com/user-attachments/assets/82302c57-d754-49d8-87c0-dcceace11810" />
+
+Seleccionamos en la consola la opción Network y luego buscamos la petición user. Alli buscaremos los Headers y nos centramos en Response para buscar la llave Authorization y ver el token obtenido una vez el login es exitoso:
+
+<img width="1918" height="963" alt="imagen" src="https://github.com/user-attachments/assets/5b03c3b7-d6f1-40ce-b6f3-9a3bed00850f" />
+
+Si seleccionamos la opción de Balancer si el token es exitoso podremos ver la data correspondiente:
+
+<img width="1918" height="953" alt="imagen" src="https://github.com/user-attachments/assets/dac2bf0f-4490-43d6-a39b-c88cd975783e" />
 
 # Video 107
 
