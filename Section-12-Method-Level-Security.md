@@ -1,4 +1,4 @@
-* Video 109
+# Video 109
 
 En Spring Security podemos asegurar no solo los endpoints sino también los métodos a nivel de las capas de Controller, Service o Repository. Esto es útil para aplicaciones donde la seguridad en producción es importante. Para poder usar estos métodos seguros, debemos usar la anotación @EnableMethodSecurity sobre la clase de main. También es bastante útil en aplicaciones que no sean Web donde no tenemos endpoints pero queremos proteger los métodos. 
 
@@ -6,11 +6,11 @@ Para aplicar las reglas de autorización, se puede usar la invocación por autor
 
 El método @EnableMethodSecurity usa 3 tipos de configuración diferentes para configurar la autorización, pero la mas usada es la que tiene que ver con el parámetro prePostEnabled el cual usa las anotaciones @PreAuthorize y @PostAuthorize. Agregamos la anotación en la clase main para un nuevo proyecto section12 (min 7.49).
 
-* Video 110
+# Video 110
 
 En la opción de preauthorize se decide si el usuario es autorizado antes de que se ejecute el método  mientras que en la opción postauthorize se revisa si esta autorizado después de la ejecución. Para filtar los parámetros del método antes de hacer el llamado usamos Prefiltering (diferentes opciones se visualizan en la diapositiva min 1.59, la idea es no usar todas al tiempo). Existen casos donde el postauthorize puede ser usado y es que después de la ejecución del método, se puede devolver un objeto con información del usuario, la cual podemos comparar con quien esta haciendo la invocación y si corresponden se le devuelve la data a retornar, en caso contrario no. El uso de métodos seguros ayuda a que sean mas seguras las aplicaciones criticas no solo a nivel de controllers sino tambien a nivel de entre capas,
 
-* Video 111
+# Video 111
 
 En la clase de configuración de seguridad, tomamos el endpoint /myLoans y le quitamos el rol por la opción authenticated() (min 0.18) y hacemos el mismo cambio en la clase de configuración de seguridad de PRD. Vamos ahora a la interfaz LoanRepository y sobre el método agregamos la anotación preauthorize con el rol de User (min 2.05).
 
