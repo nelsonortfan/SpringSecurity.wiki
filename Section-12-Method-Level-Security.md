@@ -22,4 +22,22 @@ Quitamos ahora la anotación de la interfaz Repository y vamos al LoansControlle
 
 Si hacemos el mismo ejercicio desde la GUI, veremos que cuando seleccionamos Loans no aparece data y en la consola de desarrollador veremos el error 403. Volvemos a poner el Rol de USER en el controller y si probamos de nuevo en la GUI esta vez si veremos la data.
 
- 
+# Video 112
+
+Ahora veremos lo que es Filtering Authorization. Para filtrar los parámetros antes de llamar el método usamos la anotación PreFilter. En ella nos debemos asegurar que el objeto filterObject debe ser del tipo de la interfaz Collection (min 1.41).
+
+También podemos tener la anotación @PostFilter para validar el parámetro que se devuelve por parte del método (min 3.38). 
+
+# Video 113
+
+Para ver una prueba de la anotación PreFilter, abrimos la clase ContactController y modificamos el endpoint /contact primero modificando el parámetro de entrada, creando un List<Contact> (min 0.55). Modificamos el resto del método para que obtenga el primer contacto de la lista y pueda al final guardarlo (min 1.54).
+
+Sobre el método agregamos la anotación @PreFilter y dentro de los parámetros invocamos el filterObject que accedera al campo contactName del Entity Contact que estamos trabajando y del cual es la lista de entrada y el tipo de dato que se retorna (min 5.27). Le hacemos un breakpoint a la primera linea del método. 
+
+En la parte de UI, abrimos la clase dashboard.service.ts y vamos a modificar el método saveMessage ya que vamos a enviar una lista de Contacts, que en realidad es convertir el Contact que teníamos en un array (min 3.33).
+
+Subimos la App y la UI, y desde la UI en el endpoint /contact llenamos los datos colocando en el primer campo el valor de "Test" (min 4.02). Le damos click en enviar al formulario y veremos el breakpoint en el backend. Veremos que se ve en el debug que el size del array es 0 a pesar de que se envia la data y esto es por la condición que tiene el PreFilter. No veremos ningún cambio en la UI.
+
+Cambiamos el valor de Test en el form de la UI y volvemos a enviar la data, esta vez veremos que el size es igual a 1 en el backend y veremos un mensaje de confirmación en la UI.
+
+Abrimos Postman y con petición POST hacia el endpoint /contact con la data (min 7.08) y veremos que el size es igual a 1 en el breakpoint. Si liberamos el breakpoint tendremos respuesta exitosa en nuestro request de Postman. Si modificamos el request con el nombre "Test" (min 7.40) veremos que el size es 0 y si liberamos tendremos respuesta 200 pero sin data de respuesta.
