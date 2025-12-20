@@ -17,7 +17,7 @@ En la opción de preauthorize se decide si el usuario es autorizado antes de que
 
 Existen casos donde el postauthorize puede ser usado y es que después de la ejecución del método, se puede devolver un objeto con información del usuario, la cual podemos comparar con quien esta haciendo la invocación y si corresponden se le devuelve la data a retornar, en caso contrario no. El uso de métodos seguros ayuda a que sean mas seguras las aplicaciones criticas no solo a nivel de controllers sino también a nivel de entre capas,
 
-# Pruebas @PreAuthorize
+# Pruebas @PreAuthorize y @PostAuthorize
 
 En la clase de configuración de seguridad, tomamos el endpoint /myLoans y le quitamos el rol por la opción authenticated():
 
@@ -47,15 +47,55 @@ Repetimos el proceso para obtener el token desde postman y repetir la petición 
 
 <img width="1305" height="947" alt="imagen" src="https://github.com/user-attachments/assets/5d1aca98-e233-4650-9727-83285d05903e" />
 
-Quitamos ahora la anotación de la interfaz Repository y vamos al LoansController y la agregamos sobre el método getLoanDetails pero en vez de preauthorize usaremos postauthorize (min 5.15). Hacemos un break point sobre la primera linea del método. Ejecutamos la App, corremos postman para obtener el token, hacer de nuevo la petición y vemos que en el debug el método se ejecuta si lo vamos adelantando paso a paso. Liberamos el breakpoint y en postman debemos tener un error 403. 
+Veremos el error tambien en la consola del backend:
 
-Si hacemos el mismo ejercicio desde la GUI, veremos que cuando seleccionamos Loans no aparece data y en la consola de desarrollador veremos el error 403. Volvemos a poner el Rol de USER en el controller y si probamos de nuevo en la GUI esta vez si veremos la data.
+<img width="1752" height="480" alt="imagen" src="https://github.com/user-attachments/assets/0f986498-9550-4190-b90d-85abb8ae7e51" />
 
-# Video 112
+Quitamos ahora la anotación de la interfaz Repository y vamos al LoansController y la agregamos sobre el método getLoanDetails pero en vez de preauthorize usaremos postauthorize. Hacemos un break point sobre la primera linea del método:
 
-Ahora veremos lo que es Filtering Authorization. Para filtrar los parámetros antes de llamar el método usamos la anotación PreFilter. En ella nos debemos asegurar que el objeto filterObject debe ser del tipo de la interfaz Collection (min 1.41).
+<img width="967" height="650" alt="imagen" src="https://github.com/user-attachments/assets/18ea466b-2cf2-4e1e-ad25-022c2c5e5fbe" />
 
-También podemos tener la anotación @PostFilter para validar el parámetro que se devuelve por parte del método (min 3.38). 
+Ejecutamos la App en modo Debug, corremos postman para obtener el token, hacer de nuevo la petición y vemos que en el debug el método se ejecuta si lo vamos adelantando paso a paso:
+
+<img width="1762" height="943" alt="imagen" src="https://github.com/user-attachments/assets/ad15e94f-f910-4922-b3d2-ad361868f8b3" />
+
+Luego de ver el id=1 damos los siguientes pasos hasta ver que se tiene un array de tamaño 4 para los Loans:
+
+<img width="1782" height="957" alt="imagen" src="https://github.com/user-attachments/assets/b9769692-79ed-45a6-a3f9-521c4cae0ef9" />
+
+Continuamos paso a paso con el botón **Step Over**:
+
+<img width="1776" height="693" alt="imagen" src="https://github.com/user-attachments/assets/f08b20ce-6135-417d-942d-741d825cc155" />
+
+Finalizamos el programa con el botón **Resume Program**. Liberamos el breakpoint (con el botón **Mute Breakpoints**) y en postman debemos tener un error 403:
+
+<img width="1312" height="883" alt="imagen" src="https://github.com/user-attachments/assets/d911e33a-b8ad-49c2-8629-90cf75c13b57" />
+
+Y vemos la consola:
+
+<img width="1757" height="586" alt="imagen" src="https://github.com/user-attachments/assets/a35355a9-9494-4ed1-8309-108bec5d3f84" />
+
+Si hacemos el mismo ejercicio desde la GUI, veremos que cuando seleccionamos Loans no aparece data y en la consola de desarrollador veremos el error 403:
+
+<img width="1681" height="957" alt="imagen" src="https://github.com/user-attachments/assets/1acf8aba-0a64-4d37-a3c2-c9ecc212339f" />
+
+Volvemos a poner el Rol de USER en el controller:
+
+<img width="935" height="495" alt="imagen" src="https://github.com/user-attachments/assets/f144811b-c0dc-474f-be99-eb534d93bfa5" />
+
+Y si probamos de nuevo en la GUI esta vez si veremos la data:
+
+<img width="1707" height="957" alt="imagen" src="https://github.com/user-attachments/assets/5e6e1caf-2a61-4d2b-a027-469423bab6c7" />
+
+# Filtering Authorization en Métodos
+
+Ahora veremos lo que es Filtering Authorization. Para filtrar los parámetros antes de llamar el método usamos la anotación PreFilter. En ella nos debemos asegurar que el objeto filterObject debe ser del tipo de la interfaz Collection:
+
+<img width="1482" height="822" alt="imagen" src="https://github.com/user-attachments/assets/94bba47e-8f05-4538-99cc-6ae74d8dc6b1" />
+
+También podemos tener la anotación @PostFilter para validar el parámetro que se devuelve por parte del método:
+
+<img width="1487" height="822" alt="imagen" src="https://github.com/user-attachments/assets/7c4ee279-2ff8-4b90-a9de-28787e37361a" />
 
 # Video 113
 
