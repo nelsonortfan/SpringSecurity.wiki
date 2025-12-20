@@ -4,11 +4,18 @@ En Spring Security podemos asegurar no solo los endpoints sino también los mét
 
 Para aplicar las reglas de autorización, se puede usar la invocación por autorización donde se valida si un usuario puede acceder al método basado en su rol o autorities o se puede usar filtro de autorización donde se valida que parámetros recibe y que devuelve el método.
 
-El método @EnableMethodSecurity usa 3 tipos de configuración diferentes para configurar la autorización, pero la mas usada es la que tiene que ver con el parámetro prePostEnabled el cual usa las anotaciones @PreAuthorize y @PostAuthorize. Agregamos la anotación en la clase main para un nuevo proyecto section12 (min 7.49).
+El método @EnableMethodSecurity usa 3 tipos de configuración diferentes para configurar la autorización, pero la mas usada es la que tiene que ver con el parámetro prePostEnabled el cual usa las anotaciones @PreAuthorize y @PostAuthorize. Agregamos la anotación en la clase main para un nuevo proyecto section12:
+
+<img width="1657" height="580" alt="imagen" src="https://github.com/user-attachments/assets/e695b4b4-f0cb-46c7-83dd-c43c3bac9aa4" />
+
 
 # Video 110
 
-En la opción de preauthorize se decide si el usuario es autorizado antes de que se ejecute el método  mientras que en la opción postauthorize se revisa si esta autorizado después de la ejecución. Para filtar los parámetros del método antes de hacer el llamado usamos Prefiltering (diferentes opciones se visualizan en la diapositiva min 1.59, la idea es no usar todas al tiempo). Existen casos donde el postauthorize puede ser usado y es que después de la ejecución del método, se puede devolver un objeto con información del usuario, la cual podemos comparar con quien esta haciendo la invocación y si corresponden se le devuelve la data a retornar, en caso contrario no. El uso de métodos seguros ayuda a que sean mas seguras las aplicaciones criticas no solo a nivel de controllers sino tambien a nivel de entre capas,
+En la opción de preauthorize se decide si el usuario es autorizado antes de que se ejecute el método  mientras que en la opción postauthorize se revisa si esta autorizado después de la ejecución. Para filtar los parámetros del método antes de hacer el llamado usamos Prefiltering (diferentes opciones se visualizan en la diapositiva, la idea es no usar todas al tiempo):
+
+<img width="1488" height="826" alt="imagen" src="https://github.com/user-attachments/assets/12771a5e-92e0-47b1-8d11-c3f56d2c7574" />
+
+Existen casos donde el postauthorize puede ser usado y es que después de la ejecución del método, se puede devolver un objeto con información del usuario, la cual podemos comparar con quien esta haciendo la invocación y si corresponden se le devuelve la data a retornar, en caso contrario no. El uso de métodos seguros ayuda a que sean mas seguras las aplicaciones criticas no solo a nivel de controllers sino tambien a nivel de entre capas,
 
 # Video 111
 
