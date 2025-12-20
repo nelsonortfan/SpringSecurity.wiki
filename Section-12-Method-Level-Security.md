@@ -4,7 +4,7 @@ En Spring Security podemos asegurar no solo los endpoints sino también los mét
 
 Para aplicar las reglas de autorización, se puede usar la invocación por autorización donde se valida si un usuario puede acceder al método basado en su rol o autorities o se puede usar filtro de autorización donde se valida que parámetros recibe y que devuelve el método.
 
-El método @EnableMethodSecurity usa 3 tipos de configuración diferentes para configurar la autorización, pero la mas usada es la que tiene que ver con el parámetro prePostEnabled el cual usa las anotaciones @PreAuthorize y @PostAuthorize. Agregamos la anotación en la clase main para un nuevo proyecto section12:
+El método @EnableMethodSecurity usa 3 tipos de configuración diferentes para configurar la autorización, pero la mas usada es la que tiene que ver con el parámetro prePostEnabled el cual usa las anotaciones **@PreAuthorize** y **@PostAuthorize**. Agregamos la anotación en la clase main para un nuevo proyecto section12:
 
 <img width="1657" height="580" alt="imagen" src="https://github.com/user-attachments/assets/e695b4b4-f0cb-46c7-83dd-c43c3bac9aa4" />
 
@@ -17,13 +17,35 @@ En la opción de preauthorize se decide si el usuario es autorizado antes de que
 
 Existen casos donde el postauthorize puede ser usado y es que después de la ejecución del método, se puede devolver un objeto con información del usuario, la cual podemos comparar con quien esta haciendo la invocación y si corresponden se le devuelve la data a retornar, en caso contrario no. El uso de métodos seguros ayuda a que sean mas seguras las aplicaciones criticas no solo a nivel de controllers sino también a nivel de entre capas,
 
-# Video 111
+# Pruebas @PreAuthorize
 
-En la clase de configuración de seguridad, tomamos el endpoint /myLoans y le quitamos el rol por la opción authenticated() (min 0.18) y hacemos el mismo cambio en la clase de configuración de seguridad de PRD. Vamos ahora a la interfaz LoanRepository y sobre el método agregamos la anotación preauthorize con el rol de User (min 2.05).
+En la clase de configuración de seguridad, tomamos el endpoint /myLoans y le quitamos el rol por la opción authenticated():
 
-Subimos la App, invocamos el endpoint /user con un GET para obtener el token en los Headers desde Postman usando authentication Basic y enviando usuario y password. Luego vamos al endpoint /myLoans?id=1 y en el Header copiamos la clave Authorization con el token copiado para hacer el request. No se elige ninguna opción de autenticación para este endpoint. Se envia la solicitud y debe funcionar.
+<img width="1291" height="406" alt="imagen" src="https://github.com/user-attachments/assets/7d018392-e7be-40f7-9812-8cf5b0206ab3" />
 
-Ahora volvemos a la interfaz de Repository y le cambios el rol de USER a ROOT. Repetimos el proceso para obtener el token desde postman y repetir la petición y debemos tener un error 403. 
+Y hacemos el mismo cambio en la clase de configuración de seguridad de PRD:
+
+<img width="1286" height="518" alt="imagen" src="https://github.com/user-attachments/assets/d28dd8f2-dd99-42d4-9856-054e5ac9ed37" />
+
+Vamos ahora a la interfaz LoanRepository y sobre el método agregamos la anotación preauthorize con el rol de User:
+
+<img width="826" height="511" alt="imagen" src="https://github.com/user-attachments/assets/eb25bc8b-1d31-49e0-a8d6-b758101845e4" />
+
+Subimos la App, invocamos el endpoint /user con un GET para obtener el token en los Headers desde Postman usando authentication Basic y enviando usuario y password:
+
+<img width="1318" height="878" alt="imagen" src="https://github.com/user-attachments/assets/9e432ba6-75e0-4d3d-a985-d36673839b8c" />
+
+Luego vamos al endpoint /myLoans?id=1 y en el Header copiamos la clave Authorization con el token copiado para hacer el request. No se elige ninguna opción de autenticación para este endpoint. Se envia la solicitud y debe funcionar:
+
+<img width="1337" height="906" alt="imagen" src="https://github.com/user-attachments/assets/7c6d96b0-7673-4669-a5e6-84c75b936a06" />
+
+Ahora volvemos a la interfaz de Repository y le cambios el rol de USER a ROOT:
+
+<img width="815" height="400" alt="imagen" src="https://github.com/user-attachments/assets/f990ed62-0fea-47b5-9701-73dfa155f891" />
+
+Repetimos el proceso para obtener el token desde postman y repetir la petición y debemos tener un error 403:
+
+<img width="1305" height="947" alt="imagen" src="https://github.com/user-attachments/assets/5d1aca98-e233-4650-9727-83285d05903e" />
 
 Quitamos ahora la anotación de la interfaz Repository y vamos al LoansController y la agregamos sobre el método getLoanDetails pero en vez de preauthorize usaremos postauthorize (min 5.15). Hacemos un break point sobre la primera linea del método. Ejecutamos la App, corremos postman para obtener el token, hacer de nuevo la petición y vemos que en el debug el método se ejecuta si lo vamos adelantando paso a paso. Liberamos el breakpoint y en postman debemos tener un error 403. 
 
