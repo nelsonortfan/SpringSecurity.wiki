@@ -151,7 +151,7 @@ Y si liberamos tendremos respuesta 200 pero sin data de respuesta:
 
 <img width="1322" height="712" alt="imagen" src="https://github.com/user-attachments/assets/df603b83-825c-44f0-8e11-6be44b13d4ff" />
 
-# Pruebas PostFilter
+# Pruebas @PostFilter
 
 Sobre la clase ContactController tomamos el método del @PreFilter y le copiamos la anotación @PostFilter con las mismas características. Comentamos el @PreFilter. Hacer los cambios para esta prueba que devolverá un Array:
 
@@ -159,7 +159,7 @@ Sobre la clase ContactController tomamos el método del @PreFilter y le copiamos
 
 Si desde Postman enviamos la petición Post /contact con un contactName valido funcionara:
 
-<img width="1777" height="883" alt="imagen" src="https://github.com/user-attachments/assets/35aaebf8-0cb5-44f7-b673-50289f0b78f0" />
+<img width="1777" height="700" alt="imagen" src="https://github.com/user-attachments/assets/35aaebf8-0cb5-44f7-b673-50289f0b78f0" />
 
 <img width="1317" height="813" alt="imagen" src="https://github.com/user-attachments/assets/d9eac4ca-2ec6-41f3-bc05-8d2d0d6c6f59" />
 
@@ -177,11 +177,11 @@ Para probarlo desde la UI, abrimos la clase contact.component.ts. Dado que ahora
 
 Enviamos desde la UI un test con el usuario "Test" y veremos que refresca pero no confirma nada:
 
-<img width="1918" height="997" alt="imagen" src="https://github.com/user-attachments/assets/24ebfcdf-17f4-41ba-b3eb-07b930eed9bf" />
+<img width="1918" height="800" alt="imagen" src="https://github.com/user-attachments/assets/24ebfcdf-17f4-41ba-b3eb-07b930eed9bf" />
 
 Vemos la petición enviada:
 
-<img width="1918" height="951" alt="imagen" src="https://github.com/user-attachments/assets/7fcae620-7102-4ee0-8c44-e7823e7703a4" />
+<img width="1918" height="800" alt="imagen" src="https://github.com/user-attachments/assets/7fcae620-7102-4ee0-8c44-e7823e7703a4" />
 
 Vemos la respuesta vacía:
 
@@ -193,5 +193,5 @@ Cambiamos luego a otro usuario con nombre diferente y veremos que guarda exitosa
 
 La respuesta no es vacía en este caso:
 
-<img width="1566" height="990" alt="imagen" src="https://github.com/user-attachments/assets/2bcb0c10-87f5-46c1-a095-130e38212ad1" />
+<img width="1566" height="700" alt="imagen" src="https://github.com/user-attachments/assets/2bcb0c10-87f5-46c1-a095-130e38212ad1" />
 
