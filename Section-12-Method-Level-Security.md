@@ -171,5 +171,27 @@ Si le colocamos solo la palabra "Test" dará código 200 pero devolverá vació:
 
 <img width="1312" height="671" alt="imagen" src="https://github.com/user-attachments/assets/942a63ac-44e1-43fa-9cc2-14b16d3c8bbc" />
  
+Para probarlo desde la UI, abrimos la clase contact.component.ts. Dado que ahora estamos trabajando con un Array de Contacts, creamos un array. Modificamos el resto del método para que del Array pasemos de nuevo al model de Contact para verlo en la GUI:
 
+<img width="893" height="797" alt="imagen" src="https://github.com/user-attachments/assets/c340253f-0998-48b5-91c4-dd77dc2672b3" />
+
+Enviamos desde la UI un test con el usuario "Test" y veremos que refresca pero no confirma nada:
+
+<img width="1918" height="997" alt="imagen" src="https://github.com/user-attachments/assets/24ebfcdf-17f4-41ba-b3eb-07b930eed9bf" />
+
+Vemos la petición enviada:
+
+<img width="1918" height="951" alt="imagen" src="https://github.com/user-attachments/assets/7fcae620-7102-4ee0-8c44-e7823e7703a4" />
+
+Vemos la respuesta vacía:
+
+<img width="1918" height="821" alt="imagen" src="https://github.com/user-attachments/assets/8b237c92-be27-4d52-8768-9013909b15ee" />
+
+Cambiamos luego a otro usuario con nombre diferente y veremos que guarda exitosamente:
+
+<img width="1918" height="883" alt="imagen" src="https://github.com/user-attachments/assets/96a65fed-74fb-4418-aa6a-ad870e0562db" />
+
+La respuesta no es vacía en este caso:
+
+<img width="1566" height="990" alt="imagen" src="https://github.com/user-attachments/assets/2bcb0c10-87f5-46c1-a095-130e38212ad1" />
 
