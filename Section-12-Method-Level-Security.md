@@ -127,4 +127,26 @@ Cambiamos el valor de Test en el form de la UI y volvemos a enviar la data, esta
 
 **Nota:** Toca limpiar la consola de desarrollador al enviar la segunda peticion para que no queden errores y se tome la peticion desde el navegador con los datos enviados.
 
-Abrimos Postman y con petición POST hacia el endpoint /contact con la data (min 7.08) y veremos que el size es igual a 1 en el breakpoint. Si liberamos el breakpoint tendremos respuesta exitosa en nuestro request de Postman. Si modificamos el request con el nombre "Test" (min 7.40) veremos que el size es 0 y si liberamos tendremos respuesta 200 pero sin data de respuesta.
+Abrimos Postman y con petición POST hacia el endpoint /contact con la data:
+
+<img width="1317" height="923" alt="imagen" src="https://github.com/user-attachments/assets/1e4a81cd-2e67-4c4e-b669-3428f33adccb" />
+
+Y veremos que el size es igual a 1 en el breakpoint:
+
+<img width="1842" height="933" alt="imagen" src="https://github.com/user-attachments/assets/ef942369-09c4-4318-b5d4-50186a624ae8" />
+
+Si liberamos el breakpoint (botón Resume Program) tendremos respuesta exitosa en nuestro request de Postman:
+
+<img width="1316" height="782" alt="imagen" src="https://github.com/user-attachments/assets/aba4bf43-74e5-447d-9cdf-942c46c8ae7c" />
+
+Si modificamos el request con el nombre "Test": 
+
+<img width="1325" height="802" alt="imagen" src="https://github.com/user-attachments/assets/c55f5914-b488-4cbf-a88d-663449c158a5" />
+
+Veremos que el size es 0:
+
+<img width="1846" height="801" alt="imagen" src="https://github.com/user-attachments/assets/529b940b-ee70-42b6-8971-ff270ac9c0c8" />
+
+Y si liberamos tendremos respuesta 200 pero sin data de respuesta:
+
+<img width="1322" height="712" alt="imagen" src="https://github.com/user-attachments/assets/df603b83-825c-44f0-8e11-6be44b13d4ff" />
