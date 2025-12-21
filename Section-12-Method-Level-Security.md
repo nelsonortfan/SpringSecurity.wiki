@@ -150,3 +150,26 @@ Veremos que el size es 0:
 Y si liberamos tendremos respuesta 200 pero sin data de respuesta:
 
 <img width="1322" height="712" alt="imagen" src="https://github.com/user-attachments/assets/df603b83-825c-44f0-8e11-6be44b13d4ff" />
+
+# Pruebas PostFilter
+
+Sobre la clase ContactController tomamos el método del @PreFilter y le copiamos la anotación @PostFilter con las mismas características. Comentamos el @PreFilter. Hacer los cambios para esta prueba que devolverá un Array:
+
+<img width="1012" height="536" alt="imagen" src="https://github.com/user-attachments/assets/bdab2949-f5c1-4422-b468-6812a0d86059" />
+
+Si desde Postman enviamos la petición Post /contact con un contactName valido funcionara:
+
+<img width="1777" height="883" alt="imagen" src="https://github.com/user-attachments/assets/35aaebf8-0cb5-44f7-b673-50289f0b78f0" />
+
+<img width="1317" height="813" alt="imagen" src="https://github.com/user-attachments/assets/d9eac4ca-2ec6-41f3-bc05-8d2d0d6c6f59" />
+
+Si le colocamos solo la palabra "Test" dará código 200 pero devolverá vació:
+
+<img width="1320" height="807" alt="imagen" src="https://github.com/user-attachments/assets/b5416013-bd5d-4667-ad3d-dd93424b4077" />
+
+<img width="1848" height="870" alt="imagen" src="https://github.com/user-attachments/assets/7b81d07b-8363-46ce-9bb1-dd47f2885d19" />
+
+<img width="1312" height="671" alt="imagen" src="https://github.com/user-attachments/assets/942a63ac-44e1-43fa-9cc2-14b16d3c8bbc" />
+ 
+
+
