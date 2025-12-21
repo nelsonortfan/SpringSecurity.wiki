@@ -97,16 +97,34 @@ También podemos tener la anotación @PostFilter para validar el parámetro que 
 
 <img width="1487" height="822" alt="imagen" src="https://github.com/user-attachments/assets/7c4ee279-2ff8-4b90-a9de-28787e37361a" />
 
-# Video 113
+# Pruebas @PreFilter
 
-Para ver una prueba de la anotación PreFilter, abrimos la clase ContactController y modificamos el endpoint /contact primero modificando el parámetro de entrada, creando un List<Contact> (min 0.55). Modificamos el resto del método para que obtenga el primer contacto de la lista y pueda al final guardarlo (min 1.54).
+Para ver una prueba de la anotación PreFilter, abrimos la clase ContactController y modificamos el endpoint /contact primero modificando el parámetro de entrada, creando un List<Contact>. Modificamos el resto del método para que obtenga el primer contacto de la lista y pueda al final guardarlo:
 
-Sobre el método agregamos la anotación @PreFilter y dentro de los parámetros invocamos el filterObject que accedera al campo contactName del Entity Contact que estamos trabajando y del cual es la lista de entrada y el tipo de dato que se retorna (min 5.27). Le hacemos un breakpoint a la primera linea del método. 
+<img width="973" height="661" alt="imagen" src="https://github.com/user-attachments/assets/ee8c37c6-d7ca-45f5-a47d-a5df573794c8" />
 
-En la parte de UI, abrimos la clase dashboard.service.ts y vamos a modificar el método saveMessage ya que vamos a enviar una lista de Contacts, que en realidad es convertir el Contact que teníamos en un array (min 3.33).
+Sobre el método agregamos la anotación @PreFilter y dentro de los parámetros invocamos el filterObject que accedera al campo contactName del Entity Contact que estamos trabajando y del cual es la lista de entrada y el tipo de dato que se retorna. Le hacemos un breakpoint a la primera linea del método:
 
-Subimos la App y la UI, y desde la UI en el endpoint /contact llenamos los datos colocando en el primer campo el valor de "Test" (min 4.02). Le damos click en enviar al formulario y veremos el breakpoint en el backend. Veremos que se ve en el debug que el size del array es 0 a pesar de que se envia la data y esto es por la condición que tiene el PreFilter. No veremos ningún cambio en la UI.
+<img width="977" height="520" alt="imagen" src="https://github.com/user-attachments/assets/6c330873-5a6f-49c1-908a-3b91eb3eb9fc" />
 
-Cambiamos el valor de Test en el form de la UI y volvemos a enviar la data, esta vez veremos que el size es igual a 1 en el backend y veremos un mensaje de confirmación en la UI.
+En la parte de UI, abrimos la clase dashboard.service.ts y vamos a modificar el método saveMessage ya que vamos a enviar una lista de Contacts, que en realidad es convertir el Contact que teníamos en un array:
+
+<img width="1342" height="313" alt="imagen" src="https://github.com/user-attachments/assets/f2d9b4fb-8686-4166-8cdb-12eba1ca7b96" />
+
+Subimos la App y la UI, y desde la UI en el endpoint /contact llenamos los datos colocando en el primer campo el valor de "Test":
+
+<img width="1582" height="830" alt="imagen" src="https://github.com/user-attachments/assets/0f808ebe-7b2d-41fa-8ee0-b220a8795c93" />
+
+Le damos click en enviar al formulario y veremos el breakpoint en el backend. Veremos que se ve en el debug que el size del array es 0 a pesar de que se envia la data y esto es por la condición que tiene el PreFilter. No veremos ningún cambio en la UI.
+
+<img width="1917" height="828" alt="imagen" src="https://github.com/user-attachments/assets/0f9cfc9a-420d-4ccd-93ed-39e6e1de7486" />
+
+Cambiamos el valor de Test en el form de la UI y volvemos a enviar la data, esta vez veremos que el size es igual a 1 en el backend y veremos un mensaje de confirmación en la UI:
+
+<img width="1843" height="838" alt="imagen" src="https://github.com/user-attachments/assets/826b3fb0-7ba6-415f-8f35-e8e8f9dae5a7" />
+
+<img width="1918" height="905" alt="imagen" src="https://github.com/user-attachments/assets/0c3bb01f-b3f4-445a-8551-c10b539b658b" />
+
+**Nota:** Toca limpiar la consola de desarrollador al enviar la segunda peticion para que no queden errores y se tome la peticion desde el navegador con los datos enviados.
 
 Abrimos Postman y con petición POST hacia el endpoint /contact con la data (min 7.08) y veremos que el size es igual a 1 en el breakpoint. Si liberamos el breakpoint tendremos respuesta exitosa en nuestro request de Postman. Si modificamos el request con el nombre "Test" (min 7.40) veremos que el size es 0 y si liberamos tendremos respuesta 200 pero sin data de respuesta.
