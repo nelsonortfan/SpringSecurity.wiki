@@ -22,3 +22,13 @@ Agregamos las siguientes propiedades para podernos conectar a la App con un usua
 
 En caso de que no quisiéramos usar esos valores pode default que colocamos, podemos pasar otros a través de Variables de Ambiente con los valores mostrados en el archivo **application.properties**.
 
+Arrancamos la App y vamos a buscar el endpoint para ingresar las credenciales que hemos definido:
+
+<img width="1372" height="483" alt="imagen" src="https://github.com/user-attachments/assets/e7e7b05f-66c2-43e3-b023-e1d4b906d05e" />
+
+Si el login es exitoso, veremos nuestra pagina creada:
+
+<img width="988" height="340" alt="imagen" src="https://github.com/user-attachments/assets/232b8fe9-3322-46ac-b5f9-6a94c100ef0e" />
+
+# Agregando Login con Red Social
+
