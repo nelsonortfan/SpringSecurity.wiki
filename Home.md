@@ -12,3 +12,4 @@
 1. [Section 10](https://github.com/nelsonortfan/SpringSecurity/wiki/Section-10-Filters)
 1. [Section 11](https://github.com/nelsonortfan/SpringSecurity/wiki/Section11-JWT)
 1. [Section 12](https://github.com/nelsonortfan/SpringSecurity/wiki/Section-12-Method-Level-Security)
+1. [Section 14](https://github.com/nelsonortfan/SpringSecurity/wiki/Section-14-Login-Auth-with-Social-Media)
