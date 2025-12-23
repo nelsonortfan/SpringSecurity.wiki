@@ -15,3 +15,10 @@ Creamos un paquete Controller y haremos un endpoint que se pueda consumir vía W
 En el folder **static** del folder **resources**, creamos la siguiente página html:
 
 <img width="1242" height="511" alt="imagen" src="https://github.com/user-attachments/assets/7af4d110-6d6e-4f67-9902-bc14a0735b4f" />
+
+Agregamos las siguientes propiedades para podernos conectar a la App con un usuario y un password que no sean Random:
+
+<img width="1553" height="233" alt="imagen" src="https://github.com/user-attachments/assets/7b6ea019-799d-4637-a611-b3612e133dd6" />
+
+En caso de que no quisiéramos usar esos valores pode default que colocamos, podemos pasar otros a través de Variables de Ambiente con los valores mostrados en el archivo **application.properties**.
+
