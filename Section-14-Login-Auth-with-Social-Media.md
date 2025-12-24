@@ -126,9 +126,25 @@ Sobre la url, buscamos el endpoint /logout de Spring Security que nos terminara 
 
 Confirmamos que si:
 
-<img width="1572" height="798" alt="imagen" src="https://github.com/user-attachments/assets/4e24c711-d90f-4980-b6dd-aaada7b4979b" />
+<img width="1572" height="500" alt="imagen" src="https://github.com/user-attachments/assets/4e24c711-d90f-4980-b6dd-aaada7b4979b" />
 
-Vamos de nuevo al endpoint de /secure para ir a la pagina de Login y seleccionar esta vez GitHub Login:
+Vamos de nuevo al endpoint de /secure para ir a la pagina de Login y seleccionar esta vez GitHub Login. Nos envía a la pagina de GitHub:
+
+<img width="1562" height="992" alt="imagen" src="https://github.com/user-attachments/assets/2011b283-0cef-4986-927f-7715e24d3f2f" />
+
+Nos logueamos con las credenciales y confirmamos la autorización:
+
+<img width="1550" height="700" alt="imagen" src="https://github.com/user-attachments/assets/9efc791d-5514-4a42-bf6d-9356adf35f42" />
+
+Veremos que en el breakpoint se muestra el uso de OAuth2, junto con el Scope que ofrece GitHub y que esta definido en el Enum de Providers que trabajamos:
+
+<img width="1845" height="700" alt="imagen" src="https://github.com/user-attachments/assets/89e54388-74e6-4eb6-84c6-758c9a335a40" />
+
+Liberamos el breakpoint y debemos ver la pagina:
+
+<img width="857" height="316" alt="imagen" src="https://github.com/user-attachments/assets/93461307-bc65-4d27-84a5-0bbe7b915600" />
+
+
 
 
 
