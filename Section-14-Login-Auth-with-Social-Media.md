@@ -88,4 +88,9 @@ Se copian los valores en el código (Hard Code) pero en la vida real estos valor
 
 <img width="1283" height="687" alt="imagen" src="https://github.com/user-attachments/assets/de50e09a-8b38-4f81-996b-3e6f0358ec3b" />
 
+Si queremos, actualizamos la información de la App en GitHub con logo y descripción y para que los cambios hechos sean tomados, actualizamos la App:
+
+<img width="1503" height="700" alt="imagen" src="https://github.com/user-attachments/assets/ae4fee1e-14c5-4900-aa03-599e731fa6d7" />
+
+El proceso de configuración para las otras redes sociales puede ser similar.
 
