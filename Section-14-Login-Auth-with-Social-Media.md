@@ -36,3 +36,12 @@ Procedemos a crear un nuevo package **config** donde dejaremos nuestra clase de 
 
 <img width="1301" height="666" alt="imagen" src="https://github.com/user-attachments/assets/9dfc3291-1239-4789-88db-ae44d1ceddef" />
 
+Por ahora hemos habilitado la opción de OAuth pero no le hemos dicho que Servidor de Autenticación va a usar. Para ello debemos conocer que en Spring Security existe una interfaz llamada **ClientRegistrationRepository** usada para OAuth:
+
+<img width="920" height="332" alt="imagen" src="https://github.com/user-attachments/assets/2f7481b7-11ed-4454-bc14-6fff084f0c35" />
+
+Y veremos que una de sus implementaciones es **InMemoryClientRegistrationRepository** la cual se guardan todos los detalles del Servidor de Autenticación en modo del objeto **ClientRegistration** del cual es el atributo **registrations** como se puede apreciar
+
+<img width="1410" height="788" alt="imagen" src="https://github.com/user-attachments/assets/fac4ec18-e6b9-446e-9e72-b44146e61507" />
+
+
