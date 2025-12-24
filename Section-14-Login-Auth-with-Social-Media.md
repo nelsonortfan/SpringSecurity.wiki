@@ -116,4 +116,19 @@ Al loguearnos, veremos el breakpoint:
 
 <img width="1845" height="700" alt="imagen" src="https://github.com/user-attachments/assets/aff4029d-ff2b-4930-8c11-2631ea499cab" />
 
+Liberamos el breakpoint para que se pueda ver la página:
+
+<img width="992" height="335" alt="imagen" src="https://github.com/user-attachments/assets/fcd429da-8fcc-4efd-8498-c7f84cf1404d" />
+
+Sobre la url, buscamos el endpoint /logout de Spring Security que nos terminara la sesión:
+
+<img width="1187" height="397" alt="imagen" src="https://github.com/user-attachments/assets/8f3dc094-849b-4bc6-81f1-db329208bf2c" />
+
+Confirmamos que si:
+
+<img width="1572" height="798" alt="imagen" src="https://github.com/user-attachments/assets/4e24c711-d90f-4980-b6dd-aaada7b4979b" />
+
+Vamos de nuevo al endpoint de /secure para ir a la pagina de Login y seleccionar esta vez GitHub Login:
+
+
 
