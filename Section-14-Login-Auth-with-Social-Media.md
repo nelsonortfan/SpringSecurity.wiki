@@ -32,3 +32,7 @@ Si el login es exitoso, veremos nuestra pagina creada:
 
 # Agregando Login con Red Social
 
+Procedemos a crear un nuevo package **config** donde dejaremos nuestra clase de configuración de Seguridad llamada ProjectSecurityConfig donde le decimos que usen el Login que viene por default de Spring Security para autenticarse y le vamos a indicar que va a usar OAuth:
+
+<img width="1301" height="666" alt="imagen" src="https://github.com/user-attachments/assets/9dfc3291-1239-4789-88db-ae44d1ceddef" />
+
