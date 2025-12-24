@@ -92,5 +92,17 @@ Si queremos, actualizamos la información de la App en GitHub con logo y descrip
 
 <img width="1503" height="700" alt="imagen" src="https://github.com/user-attachments/assets/ae4fee1e-14c5-4900-aa03-599e731fa6d7" />
 
-El proceso de configuración para las otras redes sociales puede ser similar.
+El proceso de configuración para las otras redes sociales puede ser similar. Se debe tener en cuenta que en la red social se deben habilitar los Scopes si aplica que necesita la integración de acuerdo al Enum CommonOauth2Provider, por ejemplo en Facebook se requieren los Scopes de Public_profile y Email:
+
+<img width="1407" height="510" alt="imagen" src="https://github.com/user-attachments/assets/80666b17-177b-4b48-bdc9-80fa0fac36ce" />
+
+Iniciamos la Aplicación en Modo Debug:
+
+<img width="1787" height="636" alt="imagen" src="https://github.com/user-attachments/assets/5dfc5142-94a6-46ba-93b2-b63735fa86dd" />
+
+Vamos a la url de nuestro endpoint asegurado, la cual nos redirige a la pagina de Login y veremos que tenemos la opción de autenticar usando GitHub:
+
+<img width="1573" height="650" alt="imagen" src="https://github.com/user-attachments/assets/b0671423-d0de-4a6b-8ef3-b5f5d1611b47" />
+
+
 
