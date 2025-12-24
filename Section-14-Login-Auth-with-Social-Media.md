@@ -98,11 +98,11 @@ El proceso de configuración para las otras redes sociales puede ser similar. Se
 
 Iniciamos la Aplicación en Modo Debug:
 
-<img width="1787" height="636" alt="imagen" src="https://github.com/user-attachments/assets/5dfc5142-94a6-46ba-93b2-b63735fa86dd" />
+<img width="1787" height="450" alt="imagen" src="https://github.com/user-attachments/assets/5dfc5142-94a6-46ba-93b2-b63735fa86dd" />
 
 Vamos a la url de nuestro endpoint asegurado, la cual nos redirige a la pagina de Login y veremos que tenemos la opción de autenticar usando GitHub:
 
-<img width="1573" height="650" alt="imagen" src="https://github.com/user-attachments/assets/b0671423-d0de-4a6b-8ef3-b5f5d1611b47" />
+<img width="1573" height="450" alt="imagen" src="https://github.com/user-attachments/assets/b0671423-d0de-4a6b-8ef3-b5f5d1611b47" />
 
 
 
