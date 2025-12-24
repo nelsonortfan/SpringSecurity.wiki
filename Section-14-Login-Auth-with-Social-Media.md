@@ -44,4 +44,36 @@ Y veremos que una de sus implementaciones es **InMemoryClientRegistrationReposit
 
 <img width="1410" height="788" alt="imagen" src="https://github.com/user-attachments/assets/fac4ec18-e6b9-446e-9e72-b44146e61507" />
 
+Por esa razón, creamos por el momento un Bean de este tipo en nuestra clase de configuración de seguridad:
+
+<img width="1286" height="588" alt="imagen" src="https://github.com/user-attachments/assets/174c8d2e-cab8-47c0-a783-ab4de99db6f7" />
+
+Debido a que vamos a usar un Servidor de Red Social para autenticar, podemos buscar dentro de Spring Security la opción **CommonOAuth2Provider** el cual es un Enum con valores ya predefinidos para las diferentes redes sociales:
+
+<img width="1410" height="931" alt="imagen" src="https://github.com/user-attachments/assets/6492127c-cd3f-44e2-8bf8-66d5822f8d1a" />
+
+De cada una de las redes sociales, se ve que se tienen las propiedades necesarias para conectarnos a ellas para que sean nuestros Servidores de Autenticación. 
+
+La idea es usar la que necesitemos, en este caso por ejemplo GitHub, y la invocamos con la ayuda de un método privado en nuestra clase de Seguridad. Para cada red social, definimos un registrationId que puede ser cualquier String que queramos usar para identificar nuestra red social,  vamos a necesitar un **clientId** y un **clientSecret** el cual se configura en cada una de las redes sociales. Por ahora la dejamos vació:
+
+<img width="1277" height="777" alt="imagen" src="https://github.com/user-attachments/assets/a3607d78-e010-4480-a472-3c87ba47bd86" />
+
+Y ahora lo relacionamos con el Bean del ClientRegistrationRepository:
+
+<img width="1272" height="697" alt="imagen" src="https://github.com/user-attachments/assets/f7afd0ab-7ea9-461f-a5fa-0cf8bac085d5" />
+
+Algo a tener en cuenta es que el constructor de InMemoryRegistrationRepository se pueden recibir multiples ClientRegistration de diferentes redes sociales. En este caso solo estamos usando Github, pero podemos agregar también con Google, Facebook, etc y separamos cada uno por coma:
+
+<img width="1367" height="422" alt="imagen" src="https://github.com/user-attachments/assets/4228ddb2-2f9a-4de6-a09f-e72258e491cf" />
+
+Vamos ahora a nuestra cuenta de GitHub para obtener los valores que necesitamos para autenticar con la red social. Vamos a la opción de **Settings** y escogemos la opción de **Developer Settings**:
+
+<img width="1918" height="700" alt="imagen" src="https://github.com/user-attachments/assets/67956b2f-e87d-4909-afc7-88f79a0d6ac0" />
+
+<img width="1917" height="497" alt="imagen" src="https://github.com/user-attachments/assets/0b5eb8ec-4cd0-42a6-a5e3-eaa33a367ba1" />
+
+
+
+
+
 
