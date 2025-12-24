@@ -144,7 +144,37 @@ Liberamos el breakpoint y debemos ver la pagina:
 
 <img width="857" height="316" alt="imagen" src="https://github.com/user-attachments/assets/93461307-bc65-4d27-84a5-0bbe7b915600" />
 
+# Uso de Red Social con propiedades
 
+Otra forma de hacer la conexión es por medio de propiedades en vez de usar Beans del Client Registration. Sobre la clase de configuración de Seguridad comentamos estos Beans:
+
+<img width="1331" height="895" alt="imagen" src="https://github.com/user-attachments/assets/e0378352-04d8-48da-8811-fd6a92f2ef06" />
+
+Ahora agregamos las siguientes propiedades sobre el archivo **application.properties** donde podemos pasar los valores por variables de entorno o que tome los valores por default que le estamos indicando, los cuales son el clientId y el clientSecret:
+
+<img width="1471" height="371" alt="imagen" src="https://github.com/user-attachments/assets/56d0bd8e-650d-40a3-95ca-3a1e328995ae" />
+
+Iniciamos la App en modo Debug y vamos al endpoint que tenemos asegurado. Nos autenticamos usando GitHub y debe funcionar igual. Vemos en la consola que efectivamente hizo la autenticacion:
+
+<img width="1795" height="485" alt="imagen" src="https://github.com/user-attachments/assets/8c313331-d554-4542-b108-9cf1e348311f" />
+
+Vemos la pagina sin problemas:
+
+<img width="771" height="343" alt="imagen" src="https://github.com/user-attachments/assets/e554317b-cfca-43bf-894e-c9a58cc9e085" />
+
+En la vida real no se usa mucho la autenticación con redes sociales para aplicaciones empresariales ya que solo hacen Autenticación, pero la parte de Autorización no la maneja ya que no tiene los Roles. Es por eso que debemos usar Servidores de Autorización como Keycloak o los que use la empresa.
+
+Finalmente, vamos a GitHub y nos ubicamos sobre la App creada. Seleccionamos la opción Advanced:
+
+<img width="1640" height="500" alt="imagen" src="https://github.com/user-attachments/assets/f8e652ae-689a-445a-9678-c5fbc7bdcdd4" />
+
+Damos click en la opción para eliminar la Aplicación:
+
+<img width="1627" height="450" alt="imagen" src="https://github.com/user-attachments/assets/29a53908-0f89-4c3e-87c3-a503ba243281" />
+
+Confirmamos la eliminación:
+
+<img width="576" height="353" alt="imagen" src="https://github.com/user-attachments/assets/9da82ec9-e64d-4391-8101-a0343959d69e" />
 
 
 
