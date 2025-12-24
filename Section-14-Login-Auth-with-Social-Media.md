@@ -104,5 +104,16 @@ Vamos a la url de nuestro endpoint asegurado, la cual nos redirige a la pagina d
 
 <img width="1573" height="450" alt="imagen" src="https://github.com/user-attachments/assets/b0671423-d0de-4a6b-8ef3-b5f5d1611b47" />
 
+Pero antes de hacer la prueba, vemos que tenemos 2 formas de autenticar, una con la red social y la otra usando las credenciales que hemos creado localmente. Para ver la diferencia, modificamos el Controller de la siguiente manera:
+
+<img width="1252" height="626" alt="imagen" src="https://github.com/user-attachments/assets/7bf64c43-632d-4001-a454-2adfae948f07" />
+
+Iniciamos de nuevo la App en modo Debug y nos conectamos al endpoint. Nos logueamos con las credenciales locales no sin antes haber colocado un breakpoint en el controller:
+
+<img width="1568" height="500" alt="imagen" src="https://github.com/user-attachments/assets/e097d009-b078-4685-8c13-3d9c10f2c86a" />
+
+Al loguearnos, veremos el breakpoint:
+
+<img width="1845" height="700" alt="imagen" src="https://github.com/user-attachments/assets/aff4029d-ff2b-4930-8c11-2631ea499cab" />
 
 
