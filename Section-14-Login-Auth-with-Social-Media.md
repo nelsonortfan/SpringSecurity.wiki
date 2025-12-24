@@ -70,10 +70,22 @@ Vamos ahora a nuestra cuenta de GitHub para obtener los valores que necesitamos 
 
 <img width="1918" height="700" alt="imagen" src="https://github.com/user-attachments/assets/67956b2f-e87d-4909-afc7-88f79a0d6ac0" />
 
-<img width="1917" height="497" alt="imagen" src="https://github.com/user-attachments/assets/0b5eb8ec-4cd0-42a6-a5e3-eaa33a367ba1" />
+<img width="1917" height="300" alt="imagen" src="https://github.com/user-attachments/assets/0b5eb8ec-4cd0-42a6-a5e3-eaa33a367ba1" />
 
+Seleccionamos la opción OAuth Apps y le damos crear un nuevo OAuth App:
 
+<img width="1573" height="627" alt="imagen" src="https://github.com/user-attachments/assets/f857a690-79d3-4ded-abe3-d57bd24e285c" />
 
+Ingresamos los datos correspondientes usando la url donde esta nuestra pagina de login:
 
+<img width="1416" height="700" alt="imagen" src="https://github.com/user-attachments/assets/96e086f5-9fa8-4693-bd24-87a7ea6ab743" />
+
+Una vez creados, veremos el ClientId el cual usaremos en nuestro código. Generamos el Client Secret (GitHub nos pedirá password de autenticación para confirmar) el cual debe copiarse ya que solo sera visible una vez. Si se pierde debe generarse uno nuevo:
+
+<img width="1605" height="700" alt="imagen" src="https://github.com/user-attachments/assets/1327991f-3442-4a55-a399-dd9cab0b8346" />
+
+Se copian los valores en el código (Hard Code) pero en la vida real estos valores deben ser usados con ayuda de variables de ambiente:
+
+<img width="1283" height="687" alt="imagen" src="https://github.com/user-attachments/assets/de50e09a-8b38-4f81-996b-3e6f0358ec3b" />
 
 
