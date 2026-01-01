@@ -40,4 +40,15 @@ Creamos un nuevo Client con las siguientes características:
 
 <img width="1860" height="600" alt="imagen" src="https://github.com/user-attachments/assets/937677bc-c7b8-45b2-84d7-b2744a11fe43" />
 
+Marcamos la opción de **Client authentication** y si miramos las diferentes opciones en el flow, veremos que la que dice **Service Accounts Roles** nos muestra que se usa para el tipo de flujo **Client Credentials** Grant que es el que necesitamos:
+
+<img width="1851" height="600" alt="imagen" src="https://github.com/user-attachments/assets/69648d12-53c2-44ae-808d-a20b83d20640" />
+
+Ignoramos las siguientes opciones y damos click en Save:
+
+<img width="1851" height="600" alt="imagen" src="https://github.com/user-attachments/assets/f31e15b7-1022-4ffe-973d-2c5182d46899" />
+
+Y veremos la confirmación de que nuestro Client fue creado:
+
+<img width="1842" height="600" alt="imagen" src="https://github.com/user-attachments/assets/1eaa71d0-8df7-44f9-b096-87e25763e8ee" />
 
