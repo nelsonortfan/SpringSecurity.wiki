@@ -1,3 +1,9 @@
+
+A continuación usaremos el servidor de Keycloak como OAuth2 para que nuestra aplicacion pueda manejar la seguridad:
+
+<img width="1512" height="600" alt="imagen" src="https://github.com/user-attachments/assets/580cc278-8313-4114-a0ec-64934e601dca" />
+
+
 # Keycloak Server
 
 Comenzamos haciendo la instalacion de Keycloak, en este caso usaremos una imagen de Docker para lo cual ejecutamos el siguiente comando:
