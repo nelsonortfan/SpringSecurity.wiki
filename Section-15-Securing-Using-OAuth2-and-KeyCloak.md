@@ -25,3 +25,13 @@ Damos click en Create Realm para crear uno para nosotros:
 Una vez creado, veremos que estamos ubicados en ese realm:
 
 <img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/1de9d59a-c5dc-4447-ab38-a450d93cc9de" />
+
+# Creacion del cliente
+
+La idea es que vamos a usar la siguiente comunicación para que podamos conectarnos a nuestra App que sera la que tenga los recursos:
+
+<img width="1487" height="600" alt="imagen" src="https://github.com/user-attachments/assets/25b5391f-2b4c-4ebe-9992-ec5583048995" />
+
+En Keycloack sobre el Realm que hemos creado miramos la opción de Clients:
+
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/7fa6aa1e-3756-4c05-a5a4-66fbe25ab2fb" />
