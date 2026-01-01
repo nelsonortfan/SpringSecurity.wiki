@@ -78,3 +78,26 @@ En el package config creamos una nueva clase llamada KeycloakRoleConverter. Ya q
 
 Esta clase implementara una interfaz por lo que hacemos los primeros cambios que nos ayude a implementar el método que necesitamos (min 8.50). Modificamos el método con nuestra necesidad (min 10.26) en el cual del token obtenemos el valor realm_access el cual posee varios key-value objetos y luego tomamos el listado que tiene el key "roles" para crear un nuevo SimpleGrantedAuthority y guardarlos en una lista. Se agrega el prefijo "ROLE_" ya que así es como lo identifica Spring Security.
 
+# Resumen video 139
+
+En la clase ProjectSecurityConfig, vamos al método defaultSecurityFilterChain y creamos un objeto JwtAuthenticationConverter, del cual hacemos el setJwtGrantedAuthoritiesConverter y pasamos como parámetro una nueva clase de nuestro KeycloakRoleConverter (min 0.52).
+
+adicional en ese método al final, borramos las configuraciones http de formlogin y la que le siguen (min 1.46) y agregamos una de oauth2ResourceServer junto con una expresión lambda usando un token tipo jwt y copiamos la variable jwtAuthenticationConverter creada al inicio (min 3.22).
+
+También en ese método borramos los endpoints que eliminamos en el requestMatchers (linea 66 min 3.02) y en la opción de ignoringRequestMatchers (linea 56 min 3.08). 
+
+Vamos a la clase ProjectSecurityProdConfig y hacemos los mismos cambios. 
+
+Luego vamos a la clase AccountController y vemos que el método recibe un id para hacer la búsqueda. Para las Apps con GUI esto tiene sentido ya que ese ID lo obtiene luego de hacer la autenticación con usuario y password, pero aca en nuestro caso no lo tiene ya que son Apps de backend quienes invocaran nuestro recurso. Por eso cambiamos el método para que en vez de id reciba el email (min 5.04). 
+
+Para ello también inyectamos un CustomerRepository que nos ayude a buscar el objeto por el email y cuando lo obtenga traiga el id. Los cambios completos del método se ven (min 6.29).
+
+Este cambio realizado se hace sobre los otros controllers que tienen una situación similar (BalanceController (min 7.00), CardsController (min 7.05), LoansControllers (min 7.10)). 
+
+Vamos ahora al archivo application.properties y agregamos la propiedad para comunicarnos con Keycloak usando jwt (min 7.45). El valor que tomara lo podemos tomar ingresando a Keycloak y sobre nuestro realm. seleccionamos Realm settings y en la pestaña General veremos la opción de enpdoints, de la cual tomamos la de OpenID la cual nos mostrara varios valores. Tomamos el valor de la que dice jwks_uri. 
+
+Esa url muestra diferentes keys con las cuales el Resource Server puede validar si un Access token es valido o no (min 9.12). Esto lo que hará es bajar todas las llaves publicas (de ahí que sea la extensión certs) para que nuestra App no tenga que estarse conectando directamente con Keycloak para validar. 
+
+Copiamos el valor, pero también lo podemos definir como una variable de ambiente, que en caso de no encontrarse toma como default la que copiamos (min 10.44).
+
+Copiamos la misma propiedad en el archivo application_prod.properties.
