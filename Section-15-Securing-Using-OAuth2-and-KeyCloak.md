@@ -8,4 +8,6 @@ Veremos que se crea correctamente:
 
 ![Docker keycloak Inicio](https://github.com/user-attachments/assets/6b32722d-417b-4aaa-9574-852e030b9a53)
 
-Una vez iniciado, abrimos la consola en el puerto 7080 ya que el 8080 esta siendo usado por nuestra aplicación. 
+Una vez iniciado, abrimos la consola en el puerto 7080 ya que el 8080 esta siendo usado por nuestra aplicación. Nos logueamos usando el usuario y password **admin**:
+
+<img width="1863" height="963" alt="imagen" src="https://github.com/user-attachments/assets/622ca166-8822-44d2-b90f-b6a739797e37" />
