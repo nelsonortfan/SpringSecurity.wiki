@@ -52,3 +52,7 @@ Y veremos la confirmación de que nuestro Client fue creado:
 
 <img width="1842" height="600" alt="imagen" src="https://github.com/user-attachments/assets/1eaa71d0-8df7-44f9-b096-87e25763e8ee" />
 
+Si damos click en la pestaña Credentials, veremos que podemos obtener el secret de nuestro Client:
+
+<img width="1852" height="600" alt="imagen" src="https://github.com/user-attachments/assets/eb4f21e7-912e-438b-a063-afc74505f3f2" />
+
