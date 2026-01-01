@@ -10,12 +10,12 @@ Veremos que se crea correctamente:
 
 Una vez iniciado, abrimos la consola en el puerto 7080 ya que el 8080 esta siendo usado por nuestra aplicación. Nos logueamos usando el usuario y password **admin**:
 
-<img width="1863" height="700" alt="imagen" src="https://github.com/user-attachments/assets/622ca166-8822-44d2-b90f-b6a739797e37" />
+<img width="1863" height="600" alt="imagen" src="https://github.com/user-attachments/assets/622ca166-8822-44d2-b90f-b6a739797e37" />
 
 Damos click en Create Realm para crear uno para nosotros:
 
-<img width="1918" height="700" alt="imagen" src="https://github.com/user-attachments/assets/213c7506-705a-4d3c-a425-7347b681f828" />
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/213c7506-705a-4d3c-a425-7347b681f828" />
 
 Una vez creado, veremos que estamos ubicados en ese realm:
 
-<img width="1918" height="700" alt="imagen" src="https://github.com/user-attachments/assets/1de9d59a-c5dc-4447-ab38-a450d93cc9de" />
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/1de9d59a-c5dc-4447-ab38-a450d93cc9de" />
