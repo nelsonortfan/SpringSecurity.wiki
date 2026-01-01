@@ -56,3 +56,25 @@ Si damos click en la pestaña Credentials, veremos que podemos obtener el secret
 
 <img width="1852" height="600" alt="imagen" src="https://github.com/user-attachments/assets/eb4f21e7-912e-438b-a063-afc74505f3f2" />
 
+# Configuración del Proyecto Spring Boot
+
+# Resumen video 138
+
+Copiamos el Backend de springsection12 y lo renombramos a springsection15. Renombramos archivos Maven. Abrimos Intellij.
+
+De la pagina de Spring initializer copiamos la dependencia Maven de OAuth Resource Server y la pegamos en el archivo pom.xml de nuestro proyecto.
+
+Dentro del proyecto, abrimos el package config y borramos las clases, EazyBankProdUsernamePwdAuthenticationProvider, EazyBankUserDetailsService y  EazyBankUsernamePwdAuthenticationProvider ya que ahora la autenticación la haremos con Keycloak. 
+
+Abrimos la clase ProjectSecurityConfig y borramos el Bean authenticationManager. Lo mismo hacemos en la clase ProjectSecurityProdConfig. También borramos el vean compromisedPasswordChecker en esta ultima clase. Borramos también el Bean de PasswordEncoder. Borramos estos Beans en el otro archivo.
+
+Borramos también de esta clase los filters que estaban relacionados con el BasicAuthenticationFilter.class (min 4.54) salvo el de CSRFCookieFilter. Hacerlo también en la otra clase. En el package filter borramos todas las clases excepto la de CsrfCookieFilter. 
+
+En la clase ApplicationConstants borramos todos los atributos por el momento.
+
+Abrimos la clase UserController y borramos todo el método post de /apiLogin y también el que tiene el endpoint /register. Debe quedar solo un método que es el endpoint /user. Borramos el atributo PasswordEncoder, AuthenticationManager y el de Environment. 
+
+En el package config creamos una nueva clase llamada KeycloakRoleConverter. Ya que ahora es el servidor de Keycloak el que genera el token, debemos tener esta clase para convertir los roles que vienen del Access token en la forma de simple granted authority ya que esa es la única manera que Spring Security entiende los roles o authorities. 
+
+Esta clase implementara una interfaz por lo que hacemos los primeros cambios que nos ayude a implementar el método que necesitamos (min 8.50). Modificamos el método con nuestra necesidad (min 10.26) en el cual del token obtenemos el valor realm_access el cual posee varios key-value objetos y luego tomamos el listado que tiene el key "roles" para crear un nuevo SimpleGrantedAuthority y guardarlos en una lista. Se agrega el prefijo "ROLE_" ya que así es como lo identifica Spring Security.
+
