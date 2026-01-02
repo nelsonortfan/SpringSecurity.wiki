@@ -205,3 +205,6 @@ Enviamos de nuevo la petición desde Postman y ya se debe ver la respuesta exito
 
 <img width="1323" height="500" alt="imagen" src="https://github.com/user-attachments/assets/f9060c37-f2c7-4c41-8592-7d6aade8358c" />
  
+Podemos ver tambien el resultado en la consola de nuestra App:
+
+<img width="1767" height="500" alt="imagen" src="https://github.com/user-attachments/assets/985d599b-6acd-4711-8c75-c962fe10fe53" />
