@@ -101,3 +101,17 @@ Esa url muestra diferentes keys con las cuales el Resource Server puede validar 
 Copiamos el valor, pero también lo podemos definir como una variable de ambiente, que en caso de no encontrarse toma como default la que copiamos (min 10.44).
 
 Copiamos la misma propiedad en el archivo application_prod.properties.
+
+# Resumen video 140
+
+Usaremos Postman como third Application. 
+
+Ya que no usaremos el id, debemos corregir algunas urls de los endpoints en Postman. Para el endpoint GET de myAccount usaremos el email por lo que usaremos la url /myAccount?email=happy@example.com luego en la pestaña Authorization usaremos la opción OAuth 2.0. En la opción de Token Name le damos un nombre, en nuestro caso diremos que se llama AccessToken. En el Grant Type asegurarnos que sea Client Credentials. 
+
+De la pagina que vimos con anterioridad de donde sacamos jwks_uri ahora sacaremos el valor de la llave token_endpoint y lo copiamos en Postman en la opción Access Token URL sin las comillas. En keycloak creamos el client eazybankapi luego usaremos ese valor para para el parámetro Client ID. De keycloak para este Client copiamos el Client Secret y lo ponemos en Postman. Para los valores de Scope agregamos openid y email. Para la opción  de Client Authentication  seleccionamos la opción de Send client credentials in body. 
+
+bajamos y le damos click en la opción de Get New Access Token. Obtenemos el Access Token y le decimos que use ese token el cual será cargado en la parte de Current Token. Veremos en esa parte que el token y el Use Token Type será Access Token y que el Header Prefix es Bearer. Veremos la fecha de expiración del token.
+
+Si enviamos ahora la petición obtendremos un error 403 y la razón es que en nuestra clase de configuración tenemos que el acceso a ese endpoint esta basado en el rol. Para solucionarlo, vamos a Keycloak y en la pestaña de Realm Roles creamos el rol USER. Luego creemos otro rol ADMIN. Luego vamos a los clients y seleccionamos nuestro client eazybankapi sobre la pestaña Service account roles asignamos los roles creados. Se escoge esta opción y no la pestaña Roles por el tipo de configuración elegida de Client Credentials. 
+
+Dado que hemos asignado roles, debemos obtener un nuevo token ya que el anterior no tenia esos roles. Con el token obtenido podemos ver que se debe ver los roles creados. Enviamos de nuevo la petición desde Postman y ya se debe ver la respuesta exitosa. 
