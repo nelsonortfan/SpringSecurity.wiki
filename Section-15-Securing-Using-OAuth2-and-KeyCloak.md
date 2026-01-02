@@ -99,8 +99,6 @@ Modificamos el método con nuestra necesidad en el cual del token obtenemos el v
 
 <img width="1730" height="500" alt="imagen" src="https://github.com/user-attachments/assets/7a566661-78bc-44a5-ae1a-022c68545ec9" />
 
-# Resumen video 139
-
 En la clase ProjectSecurityConfig, vamos al método defaultSecurityFilterChain y creamos un objeto JwtAuthenticationConverter, del cual hacemos el setJwtGrantedAuthoritiesConverter y pasamos como parámetro una nueva clase de nuestro KeycloakRoleConverter:
 
 <img width="1835" height="392" alt="imagen" src="https://github.com/user-attachments/assets/d9f4597e-f598-49f8-9b2c-1db4ba62cba5" />
@@ -117,19 +115,45 @@ Vamos a la clase ProjectSecurityProdConfig y hacemos los mismos cambios:
 
 <img width="1845" height="700" alt="imagen" src="https://github.com/user-attachments/assets/912b630e-9373-4757-88fe-8a6aa1122bad" />
 
-Luego vamos a la clase AccountController y vemos que el método recibe un id para hacer la búsqueda. Para las Apps con GUI esto tiene sentido ya que ese ID lo obtiene luego de hacer la autenticación con usuario y password, pero aca en nuestro caso no lo tiene ya que son Apps de backend quienes invocaran nuestro recurso. Por eso cambiamos el método para que en vez de id reciba el email (min 5.04). 
+Luego vamos a la clase AccountController y vemos que el método recibe un id para hacer la búsqueda. Para las Apps con GUI esto tiene sentido ya que ese ID lo obtiene luego de hacer la autenticación con usuario y password, pero aca en nuestro caso no lo tiene ya que son Apps de backend quienes invocaran nuestro recurso. Por eso cambiamos el método para que en vez de id reciba el email. 
 
-Para ello también inyectamos un CustomerRepository que nos ayude a buscar el objeto por el email y cuando lo obtenga traiga el id. Los cambios completos del método se ven (min 6.29).
+Para ello también inyectamos un CustomerRepository que nos ayude a buscar el objeto por el email y cuando lo obtenga traiga el id. Los cambios completos del método se ven:
 
-Este cambio realizado se hace sobre los otros controllers que tienen una situación similar (BalanceController (min 7.00), CardsController (min 7.05), LoansControllers (min 7.10)). 
+<img width="1597" height="500" alt="imagen" src="https://github.com/user-attachments/assets/a7bd9f3c-6843-4a04-a738-e1613a41f0f9" />
 
-Vamos ahora al archivo application.properties y agregamos la propiedad para comunicarnos con Keycloak usando jwt (min 7.45). El valor que tomara lo podemos tomar ingresando a Keycloak y sobre nuestro realm. seleccionamos Realm settings y en la pestaña General veremos la opción de enpdoints, de la cual tomamos la de OpenID la cual nos mostrara varios valores. Tomamos el valor de la que dice jwks_uri. 
+Este cambio realizado se hace sobre los otros controllers que tienen una situación similar:
 
-Esa url muestra diferentes keys con las cuales el Resource Server puede validar si un Access token es valido o no (min 9.12). Esto lo que hará es bajar todas las llaves publicas (de ahí que sea la extensión certs) para que nuestra App no tenga que estarse conectando directamente con Keycloak para validar. 
+* BalanceController:
 
-Copiamos el valor, pero también lo podemos definir como una variable de ambiente, que en caso de no encontrarse toma como default la que copiamos (min 10.44).
+<img width="1526" height="500" alt="imagen" src="https://github.com/user-attachments/assets/25bb377b-10b2-47de-9d7e-53c105ffcb22" />
 
-Copiamos la misma propiedad en el archivo application_prod.properties.
+* CardsController:
+
+<img width="1567" height="500" alt="imagen" src="https://github.com/user-attachments/assets/7e3af0ca-8b6f-43e8-99f5-1345c0bd8918" />
+
+* LoansControllers:
+
+<img width="1737" height="500" alt="imagen" src="https://github.com/user-attachments/assets/df9094ef-6809-4c83-84a4-51ea964f0f17" />
+
+Vamos ahora al archivo application.properties y agregamos la propiedad para comunicarnos con Keycloak usando jwt. El valor que tomara lo podemos tomar ingresando a Keycloak y sobre nuestro realm. seleccionamos Realm settings y en la pestaña General veremos la opción de enpdoints, de la cual tomamos la de OpenID la cual nos mostrara varios valores:
+
+<img width="1637" height="700" alt="imagen" src="https://github.com/user-attachments/assets/c137a2e1-e7dd-4b17-8770-5c4f06729c88" />
+
+Tomamos el valor de la que dice jwks_uri:
+
+<img width="1373" height="500" alt="imagen" src="https://github.com/user-attachments/assets/76d6718e-9916-4cc7-af99-752eb2544651" />
+ 
+Esa url muestra diferentes keys con las cuales el Resource Server puede validar si un Access token es valido o no. Esto lo que hará es bajar todas las llaves publicas (de ahí que sea la extensión certs) para que nuestra App no tenga que estarse conectando directamente con Keycloak para validar:
+
+<img width="1918" height="917" alt="imagen" src="https://github.com/user-attachments/assets/1ba4a317-d584-4c50-b1ee-02696ba8c051" />
+ 
+Copiamos el valor, pero también lo podemos definir como una variable de ambiente, que en caso de no encontrarse toma como default la que copiamos:
+
+<img width="1492" height="500" alt="imagen" src="https://github.com/user-attachments/assets/7639e881-1205-4705-a3c0-e23c01e3eed4" />
+
+Copiamos la misma propiedad en el archivo application_prod.properties:
+
+<img width="1918" height="500" alt="imagen" src="https://github.com/user-attachments/assets/cdfe158c-1576-405b-89de-215bf3c42695" />
 
 # Resumen video 140
 
