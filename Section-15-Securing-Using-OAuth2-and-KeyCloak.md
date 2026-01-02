@@ -60,11 +60,17 @@ Si damos click en la pestaña Credentials, veremos que podemos obtener el secret
 
 # Resumen video 138
 
-Copiamos el Backend de springsection12 y lo renombramos a springsection15. Renombramos archivos Maven. Abrimos Intellij.
+Copiamos el Backend de springsection12 y lo renombramos a springsection15. Renombramos archivos Maven. Abrimos Intellij:
 
-De la pagina de Spring initializer copiamos la dependencia Maven de OAuth Resource Server y la pegamos en el archivo pom.xml de nuestro proyecto.
+<img width="1682" height="640" alt="imagen" src="https://github.com/user-attachments/assets/4c69180c-6c87-4d03-8397-1aa3983b7d87" />
 
-Dentro del proyecto, abrimos el package config y borramos las clases, EazyBankProdUsernamePwdAuthenticationProvider, EazyBankUserDetailsService y  EazyBankUsernamePwdAuthenticationProvider ya que ahora la autenticación la haremos con Keycloak. 
+De la pagina de Spring initializer copiamos la dependencia Maven de OAuth Resource Server y la pegamos en el archivo pom.xml de nuestro proyecto:
+
+<img width="1542" height="287" alt="imagen" src="https://github.com/user-attachments/assets/ecc6b0a6-e467-41cd-98af-c2d2663ca803" />
+
+Dentro del proyecto, abrimos el package config y borramos las clases, EazyBankProdUsernamePwdAuthenticationProvider, EazyBankUserDetailsService y  EazyBankUsernamePwdAuthenticationProvider ya que ahora la autenticación la haremos con Keycloak:
+
+<img width="716" height="635" alt="imagen" src="https://github.com/user-attachments/assets/3c5b14c9-b5fb-49e3-8814-f2d80fa5eaad" />
 
 Abrimos la clase ProjectSecurityConfig y borramos el Bean authenticationManager. Lo mismo hacemos en la clase ProjectSecurityProdConfig. También borramos el vean compromisedPasswordChecker en esta ultima clase. Borramos también el Bean de PasswordEncoder. Borramos estos Beans en el otro archivo.
 
