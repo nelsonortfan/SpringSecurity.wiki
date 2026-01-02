@@ -155,16 +155,53 @@ Copiamos la misma propiedad en el archivo application_prod.properties:
 
 <img width="1918" height="500" alt="imagen" src="https://github.com/user-attachments/assets/cdfe158c-1576-405b-89de-215bf3c42695" />
 
-# Resumen video 140
+# Test Client Credentials Using Postman
 
 Usaremos Postman como third Application. 
 
 Ya que no usaremos el id, debemos corregir algunas urls de los endpoints en Postman. Para el endpoint GET de myAccount usaremos el email por lo que usaremos la url /myAccount?email=happy@example.com luego en la pestaña Authorization usaremos la opción OAuth 2.0. En la opción de Token Name le damos un nombre, en nuestro caso diremos que se llama AccessToken. En el Grant Type asegurarnos que sea Client Credentials. 
 
-De la pagina que vimos con anterioridad de donde sacamos jwks_uri ahora sacaremos el valor de la llave token_endpoint y lo copiamos en Postman en la opción Access Token URL sin las comillas. En keycloak creamos el client eazybankapi luego usaremos ese valor para para el parámetro Client ID. De keycloak para este Client copiamos el Client Secret y lo ponemos en Postman. Para los valores de Scope agregamos openid y email. Para la opción  de Client Authentication  seleccionamos la opción de Send client credentials in body. 
+De la pagina que vimos con anterioridad de donde sacamos jwks_uri ahora sacaremos el valor de la llave token_endpoint y lo copiamos en Postman en la opción Access Token URL sin las comillas:
 
-bajamos y le damos click en la opción de Get New Access Token. Obtenemos el Access Token y le decimos que use ese token el cual será cargado en la parte de Current Token. Veremos en esa parte que el token y el Use Token Type será Access Token y que el Header Prefix es Bearer. Veremos la fecha de expiración del token.
+<img width="1597" height="418" alt="imagen" src="https://github.com/user-attachments/assets/8e054b6e-da25-4176-bbe6-7a895e4ccf7b" />
 
-Si enviamos ahora la petición obtendremos un error 403 y la razón es que en nuestra clase de configuración tenemos que el acceso a ese endpoint esta basado en el rol. Para solucionarlo, vamos a Keycloak y en la pestaña de Realm Roles creamos el rol USER. Luego creemos otro rol ADMIN. Luego vamos a los clients y seleccionamos nuestro client eazybankapi sobre la pestaña Service account roles asignamos los roles creados. Se escoge esta opción y no la pestaña Roles por el tipo de configuración elegida de Client Credentials. 
+En keycloak creamos el client eazybankapi luego usaremos ese valor para para el parámetro Client ID. De keycloak para este Client copiamos el Client Secret y lo ponemos en Postman:
 
-Dado que hemos asignado roles, debemos obtener un nuevo token ya que el anterior no tenia esos roles. Con el token obtenido podemos ver que se debe ver los roles creados. Enviamos de nuevo la petición desde Postman y ya se debe ver la respuesta exitosa. 
+<img width="1902" height="650" alt="imagen" src="https://github.com/user-attachments/assets/6dccf508-c483-44e3-9e89-5a1f6d3c668d" />
+
+Para los valores de Scope agregamos openid y email. Para la opción  de Client Authentication  seleccionamos la opción de Send client credentials in body:
+
+<img width="1315" height="500" alt="imagen" src="https://github.com/user-attachments/assets/f5126113-e5d9-4385-a3e7-722d5ed203c5" />
+ 
+Bajamos y le damos click en la opción de Get New Access Token. Obtenemos el Access Token y le decimos que use ese token el cual será cargado en la parte de Current Token:
+
+<img width="1448" height="500" alt="imagen" src="https://github.com/user-attachments/assets/793e0340-259a-4892-9af0-96c5c8858b47" />
+
+Veremos en esa parte que el token y el Use Token Type será Access Token y que el Header Prefix es Bearer. Veremos la fecha de expiración del token.
+
+<img width="1313" height="500" alt="imagen" src="https://github.com/user-attachments/assets/4121c129-9c9a-4578-9a21-cfcffa932315" />
+
+Si enviamos ahora la petición obtendremos un error 403 y la razón es que en nuestra clase de configuración tenemos que el acceso a ese endpoint esta basado en el rol:
+
+<img width="1312" height="500" alt="imagen" src="https://github.com/user-attachments/assets/19ea38cd-7eec-4ff9-a2b3-ba0bd13b3915" />
+
+Para solucionarlo, vamos a Keycloak y en la pestaña de Realm Roles creamos el rol USER. Luego creemos otro rol ADMIN:
+
+<img width="1918" height="500" alt="imagen" src="https://github.com/user-attachments/assets/771ecef8-4364-48a2-8782-0482ba4acab9" />
+
+Luego vamos a los clients y seleccionamos nuestro client eazybankapi sobre la pestaña Service account roles asignamos los roles creados. Se escoge esta opción y no la pestaña Roles por el tipo de configuración elegida de Client Credentials:
+
+<img width="1918" height="500" alt="imagen" src="https://github.com/user-attachments/assets/fb75544d-307f-477a-8d11-240f994951da" />
+
+<img width="1370" height="500" alt="imagen" src="https://github.com/user-attachments/assets/4cda9e6a-9110-454b-83a8-3efd338f2c57" />
+
+<img width="1918" height="500" alt="imagen" src="https://github.com/user-attachments/assets/ef37a7c8-fc64-451b-bc78-77e6c330377d" />
+
+Dado que hemos asignado roles, debemos obtener un nuevo token ya que el anterior no tenia esos roles. Con el token obtenido podemos ver que se debe ver los roles creados:
+
+<img width="1918" height="700" alt="imagen" src="https://github.com/user-attachments/assets/824dd129-2ad3-4b22-8e32-c6fb51faa6c5" />
+
+Enviamos de nuevo la petición desde Postman y ya se debe ver la respuesta exitosa:
+
+<img width="1323" height="500" alt="imagen" src="https://github.com/user-attachments/assets/f9060c37-f2c7-4c41-8592-7d6aade8358c" />
+ 
