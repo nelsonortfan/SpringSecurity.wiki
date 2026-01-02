@@ -99,16 +99,23 @@ Modificamos el método con nuestra necesidad en el cual del token obtenemos el v
 
 <img width="1730" height="500" alt="imagen" src="https://github.com/user-attachments/assets/7a566661-78bc-44a5-ae1a-022c68545ec9" />
 
-
 # Resumen video 139
 
-En la clase ProjectSecurityConfig, vamos al método defaultSecurityFilterChain y creamos un objeto JwtAuthenticationConverter, del cual hacemos el setJwtGrantedAuthoritiesConverter y pasamos como parámetro una nueva clase de nuestro KeycloakRoleConverter (min 0.52).
+En la clase ProjectSecurityConfig, vamos al método defaultSecurityFilterChain y creamos un objeto JwtAuthenticationConverter, del cual hacemos el setJwtGrantedAuthoritiesConverter y pasamos como parámetro una nueva clase de nuestro KeycloakRoleConverter:
 
-adicional en ese método al final, borramos las configuraciones http de formlogin y la que le siguen (min 1.46) y agregamos una de oauth2ResourceServer junto con una expresión lambda usando un token tipo jwt y copiamos la variable jwtAuthenticationConverter creada al inicio (min 3.22).
+<img width="1835" height="392" alt="imagen" src="https://github.com/user-attachments/assets/d9f4597e-f598-49f8-9b2c-1db4ba62cba5" />
 
-También en ese método borramos los endpoints que eliminamos en el requestMatchers (linea 66 min 3.02) y en la opción de ignoringRequestMatchers (linea 56 min 3.08). 
+adicional en ese método al final, borramos las configuraciones http de formlogin y la que le siguen y agregamos una de oauth2ResourceServer junto con una expresión lambda usando un token tipo jwt y copiamos la variable jwtAuthenticationConverter creada al inicio:
 
-Vamos a la clase ProjectSecurityProdConfig y hacemos los mismos cambios. 
+<img width="1842" height="500" alt="imagen" src="https://github.com/user-attachments/assets/64580d68-f57d-4c62-b08c-d8e2cc876d24" />
+
+También en ese método borramos los endpoints que eliminamos en el requestMatchers y en la opción de ignoringRequestMatchers:
+
+<img width="1828" height="500" alt="imagen" src="https://github.com/user-attachments/assets/a627195e-44ca-47d4-ae86-3d9f50ac0693" />
+ 
+Vamos a la clase ProjectSecurityProdConfig y hacemos los mismos cambios:
+
+<img width="1845" height="700" alt="imagen" src="https://github.com/user-attachments/assets/912b630e-9373-4757-88fe-8a6aa1122bad" />
 
 Luego vamos a la clase AccountController y vemos que el método recibe un id para hacer la búsqueda. Para las Apps con GUI esto tiene sentido ya que ese ID lo obtiene luego de hacer la autenticación con usuario y password, pero aca en nuestro caso no lo tiene ya que son Apps de backend quienes invocaran nuestro recurso. Por eso cambiamos el método para que en vez de id reciba el email (min 5.04). 
 
