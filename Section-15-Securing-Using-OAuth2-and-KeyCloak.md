@@ -57,8 +57,6 @@ Si damos click en la pestaña Credentials, veremos que podemos obtener el secret
 
 # Configuración del Proyecto Spring Boot
 
-# Resumen video 138
-
 Copiamos el Backend de springsection12 y lo renombramos a springsection15. Renombramos archivos Maven. Abrimos Intellij:
 
 <img width="1682" height="500" alt="imagen" src="https://github.com/user-attachments/assets/4c69180c-6c87-4d03-8397-1aa3983b7d87" />
@@ -91,13 +89,13 @@ Abrimos la clase UserController y borramos todo el método post de /apiLogin y t
 
 <img width="1696" height="500" alt="imagen" src="https://github.com/user-attachments/assets/bc72efaf-d282-443d-99f6-94168d384f12" />
 
-En el package config creamos una nueva clase llamada KeycloakRoleConverter. Ya que ahora es el servidor de Keycloak el que genera el token, debemos tener esta clase para convertir los roles que vienen del Access token en la forma de simple granted authority ya que esa es la única manera que Spring Security entiende los roles o authorities. 
+En el package config creamos una nueva clase llamada KeycloakRoleConverter. Ya que ahora es el servidor de Keycloak el que genera el token, debemos tener esta clase para convertir los roles que vienen del Access token en la forma de Simple Granted Authority ya que esa es la única manera que Spring Security entiende los roles o authorities. 
 
 Esta clase implementara una interfaz por lo que hacemos los primeros cambios que nos ayude a implementar el método que necesitamos:
 
 <img width="1670" height="523" alt="imagen" src="https://github.com/user-attachments/assets/50811aef-8d7e-475d-903e-cfd28b8414e2" />
 
-Modificamos el método con nuestra necesidad en el cual del token obtenemos el valor realm_access el cual posee varios key-value objetos y luego tomamos el listado que tiene el key "roles" para crear un nuevo SimpleGrantedAuthority y guardarlos en una lista. Se agrega el prefijo "ROLE_" ya que así es como lo identifica Spring Security:
+Modificamos el método con nuestra necesidad en el cual del token obtenemos el valor realm_access el cual posee varios key-value objetos y luego tomamos el listado que tiene el key **roles** para crear un nuevo SimpleGrantedAuthority y guardarlos en una lista. Se agrega el prefijo **ROLE_** ya que así es como lo identifica Spring Security:
 
 <img width="1730" height="500" alt="imagen" src="https://github.com/user-attachments/assets/7a566661-78bc-44a5-ae1a-022c68545ec9" />
 
