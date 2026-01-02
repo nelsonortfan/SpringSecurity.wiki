@@ -3,7 +3,6 @@ A continuación usaremos el servidor de Keycloak como OAuth2 para que nuestra ap
 
 <img width="1512" height="600" alt="imagen" src="https://github.com/user-attachments/assets/580cc278-8313-4114-a0ec-64934e601dca" />
 
-
 # Keycloak Server
 
 Comenzamos haciendo la instalacion de Keycloak, en este caso usaremos una imagen de Docker para lo cual ejecutamos el siguiente comando:
@@ -62,7 +61,7 @@ Si damos click en la pestaña Credentials, veremos que podemos obtener el secret
 
 Copiamos el Backend de springsection12 y lo renombramos a springsection15. Renombramos archivos Maven. Abrimos Intellij:
 
-<img width="1682" height="640" alt="imagen" src="https://github.com/user-attachments/assets/4c69180c-6c87-4d03-8397-1aa3983b7d87" />
+<img width="1682" height="500" alt="imagen" src="https://github.com/user-attachments/assets/4c69180c-6c87-4d03-8397-1aa3983b7d87" />
 
 De la pagina de Spring initializer copiamos la dependencia Maven de OAuth Resource Server y la pegamos en el archivo pom.xml de nuestro proyecto:
 
@@ -72,17 +71,36 @@ Dentro del proyecto, abrimos el package config y borramos las clases, EazyBankPr
 
 <img width="716" height="635" alt="imagen" src="https://github.com/user-attachments/assets/3c5b14c9-b5fb-49e3-8814-f2d80fa5eaad" />
 
-Abrimos la clase ProjectSecurityConfig y borramos el Bean authenticationManager. Lo mismo hacemos en la clase ProjectSecurityProdConfig. También borramos el vean compromisedPasswordChecker en esta ultima clase. Borramos también el Bean de PasswordEncoder. Borramos estos Beans en el otro archivo.
+Abrimos la clase ProjectSecurityConfig y borramos el Bean authenticationManager. Lo mismo hacemos en la clase ProjectSecurityProdConfig. También borramos el vean compromisedPasswordChecker en esta ultima clase. Borramos también el Bean de PasswordEncoder. Borramos estos Beans en el otro archivo:
 
-Borramos también de esta clase los filters que estaban relacionados con el BasicAuthenticationFilter.class (min 4.54) salvo el de CSRFCookieFilter. Hacerlo también en la otra clase. En el package filter borramos todas las clases excepto la de CsrfCookieFilter. 
+<img width="1736" height="518" alt="imagen" src="https://github.com/user-attachments/assets/c7659e6c-a253-4b43-a4fe-cdac02e37ecd" />
 
-En la clase ApplicationConstants borramos todos los atributos por el momento.
+Borramos también de esta clase los filters que estaban relacionados con el BasicAuthenticationFilter.class salvo el de CSRFCookieFilter. Hacerlo también en la otra clase:
 
-Abrimos la clase UserController y borramos todo el método post de /apiLogin y también el que tiene el endpoint /register. Debe quedar solo un método que es el endpoint /user. Borramos el atributo PasswordEncoder, AuthenticationManager y el de Environment. 
+<img width="1847" height="500" alt="imagen" src="https://github.com/user-attachments/assets/2344c723-e7fc-44ba-8c87-140e3fe1e1b0" />
+
+En el package filter borramos todas las clases excepto la de CsrfCookieFilter:
+
+<img width="730" height="500" alt="imagen" src="https://github.com/user-attachments/assets/59ce12bd-db2f-4bc1-a181-4912880dda0c" />
+
+En la clase ApplicationConstants borramos todos los atributos por el momento:
+
+<img width="1241" height="500" alt="imagen" src="https://github.com/user-attachments/assets/2c898871-a0d6-427a-bc84-6688ae9179ee" />
+
+Abrimos la clase UserController y borramos todo el método post de /apiLogin y también el que tiene el endpoint /register. Debe quedar solo un método que es el endpoint /user. Borramos el atributo PasswordEncoder, AuthenticationManager y el de Environment:
+
+<img width="1696" height="500" alt="imagen" src="https://github.com/user-attachments/assets/bc72efaf-d282-443d-99f6-94168d384f12" />
 
 En el package config creamos una nueva clase llamada KeycloakRoleConverter. Ya que ahora es el servidor de Keycloak el que genera el token, debemos tener esta clase para convertir los roles que vienen del Access token en la forma de simple granted authority ya que esa es la única manera que Spring Security entiende los roles o authorities. 
 
-Esta clase implementara una interfaz por lo que hacemos los primeros cambios que nos ayude a implementar el método que necesitamos (min 8.50). Modificamos el método con nuestra necesidad (min 10.26) en el cual del token obtenemos el valor realm_access el cual posee varios key-value objetos y luego tomamos el listado que tiene el key "roles" para crear un nuevo SimpleGrantedAuthority y guardarlos en una lista. Se agrega el prefijo "ROLE_" ya que así es como lo identifica Spring Security.
+Esta clase implementara una interfaz por lo que hacemos los primeros cambios que nos ayude a implementar el método que necesitamos:
+
+<img width="1670" height="523" alt="imagen" src="https://github.com/user-attachments/assets/50811aef-8d7e-475d-903e-cfd28b8414e2" />
+
+Modificamos el método con nuestra necesidad en el cual del token obtenemos el valor realm_access el cual posee varios key-value objetos y luego tomamos el listado que tiene el key "roles" para crear un nuevo SimpleGrantedAuthority y guardarlos en una lista. Se agrega el prefijo "ROLE_" ya que así es como lo identifica Spring Security:
+
+<img width="1730" height="500" alt="imagen" src="https://github.com/user-attachments/assets/7a566661-78bc-44a5-ae1a-022c68545ec9" />
+
 
 # Resumen video 139
 
