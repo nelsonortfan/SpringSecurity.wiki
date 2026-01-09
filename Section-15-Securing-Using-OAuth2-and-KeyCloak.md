@@ -271,6 +271,10 @@ Si volvemos a enviar la petición, fallara ya que cada request es validado direc
 
 <img width="1317" height="600" alt="imagen" src="https://github.com/user-attachments/assets/74fbf524-6cb4-4e89-87c1-00fddf319146" />
 
+Vemos que en la consola de la App, veremos que existe error al conectarnos hacia Keycloak:
+
+<img width="1786" height="500" alt="imagen" src="https://github.com/user-attachments/assets/3b17fbd1-7e92-4fc6-bd06-3fcc1dc7b9df" />
+
 Para las siguientes configuraciones, devolveremos los cambios a Tokens con JWT ya que es lo más comun que se trabaja en las organizaciones. 
 
 
