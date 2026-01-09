@@ -221,3 +221,37 @@ Modificamos el método para que el token que se reciba se tomen los parámetros,
 
 <img width="1842" height="500" alt="imagen" src="https://github.com/user-attachments/assets/83e80fed-ae85-439f-ac9a-b272a647dcc1" />
 
+Vamos al archivo application.properties y comentamos la propiedad que definimos para oauth2 y agregamos otras 3 que seran usadas para manejar los Opaque Tokens:
+
+<img width="1745" height="500" alt="imagen" src="https://github.com/user-attachments/assets/aca64426-ff71-4cb9-b331-1b03b6c55b7f" />
+
+Los valores de estos 3 valores dependeran de una llave que tiene Keycloak llamada introspection_endpoint y lo colocaremos en el valor **spring.security.oauth2.resourceserver.opaque.introspection-uri**:
+
+<img width="1375" height="410" alt="imagen" src="https://github.com/user-attachments/assets/a4ec5dbe-9768-4ac1-86b2-98ced42febf1" />
+
+Ahora creamos un nuevo cliente para esta configuración con estas caracteristicas:
+
+<img width="1918" height="500" alt="imagen" src="https://github.com/user-attachments/assets/f1d1f142-ede5-4647-ae69-60116e3de723" />
+
+<img width="1918" height="500" alt="imagen" src="https://github.com/user-attachments/assets/2a96dd46-a5c2-43a3-8af7-9a25cb48efb1" />
+
+Obtenemos el Client Secret del cliente:
+
+<img width="1918" height="500" alt="imagen" src="https://github.com/user-attachments/assets/c7342435-7944-4ef9-b5b8-31df7f09d28d" />
+
+Actualizamos los valores en las propiedades:
+
+<img width="1830" height="500" alt="imagen" src="https://github.com/user-attachments/assets/248dce3d-8621-42df-9bb1-2ad18b3df9ee" />
+
+Ahora vamos a la clase ProjectSecurityConfig y agregamos los siguientes 3 campos cuyos valores se tomaran de los que añadimos en el archivo application.properties:
+
+<img width="1840" height="500" alt="imagen" src="https://github.com/user-attachments/assets/a56625b9-fa38-446b-9437-a1e6db0b6247" />
+
+Vamos al método **defaultSecurityFilterChain** y comentamos la linea que usamos para conectarnos al OAuth2ResourceServer:
+
+<img width="1850" height="500" alt="imagen" src="https://github.com/user-attachments/assets/dca289eb-907e-4188-bfe0-e618b484d747" />
+
+Y en su lugar agregaremos la siguiente linea que usara los campos que añadimos para poder manejar los Opaque Tokens:
+
+<img width="1611" height="500" alt="imagen" src="https://github.com/user-attachments/assets/6a6645b6-03b5-4ef0-8540-88194b50050f" />
+
