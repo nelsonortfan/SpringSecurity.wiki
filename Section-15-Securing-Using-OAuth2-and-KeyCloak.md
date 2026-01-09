@@ -255,4 +255,19 @@ Y en su lugar agregaremos la siguiente linea que usara los campos que añadimos 
 
 <img width="1611" height="600" alt="imagen" src="https://github.com/user-attachments/assets/6a6645b6-03b5-4ef0-8540-88194b50050f" />
 
+Iniciamos la App en modo Debug:
+
+<img width="1786" height="500" alt="imagen" src="https://github.com/user-attachments/assets/593e6e90-5ae1-4e96-bb78-db447ceaa36d" />
+
+Abrimos Postman y enviamos la misma petición que hicimos con el JWT token obteniendo un nuevo token y vemos que la respuesta es correcta:
+
+<img width="1326" height="500" alt="imagen" src="https://github.com/user-attachments/assets/66506ade-fff5-43af-b1aa-a1d3725d275d" />
+
+Apagamos el server de Keycloak:
+
+<img width="1918" height="450" alt="imagen" src="https://github.com/user-attachments/assets/67a17e0e-88dc-4d5f-b192-6b60d81fc5f3" />
+
+Si volvemos a enviar la petición, fallara ya que cada request es validado directo con Keycloak:
+
+<img width="1317" height="500" alt="imagen" src="https://github.com/user-attachments/assets/74fbf524-6cb4-4e89-87c1-00fddf319146" />
 
