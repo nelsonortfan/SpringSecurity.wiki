@@ -245,7 +245,7 @@ Actualizamos los valores en las propiedades:
 
 Ahora vamos a la clase ProjectSecurityConfig y agregamos los siguientes 3 campos cuyos valores se tomaran de los que añadimos en el archivo application.properties:
 
-<img width="1840" height="500" alt="imagen" src="https://github.com/user-attachments/assets/a56625b9-fa38-446b-9437-a1e6db0b6247" />
+<img width="1840" height="400" alt="imagen" src="https://github.com/user-attachments/assets/a56625b9-fa38-446b-9437-a1e6db0b6247" />
 
 Vamos al método **defaultSecurityFilterChain** y comentamos la linea que usamos para conectarnos al OAuth2ResourceServer:
 
@@ -253,5 +253,6 @@ Vamos al método **defaultSecurityFilterChain** y comentamos la linea que usamos
 
 Y en su lugar agregaremos la siguiente linea que usara los campos que añadimos para poder manejar los Opaque Tokens:
 
-<img width="1611" height="500" alt="imagen" src="https://github.com/user-attachments/assets/6a6645b6-03b5-4ef0-8540-88194b50050f" />
+<img width="1611" height="600" alt="imagen" src="https://github.com/user-attachments/assets/6a6645b6-03b5-4ef0-8540-88194b50050f" />
+
 
