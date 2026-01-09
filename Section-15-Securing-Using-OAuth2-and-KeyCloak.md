@@ -269,5 +269,8 @@ Apagamos el server de Keycloak:
 
 Si volvemos a enviar la petición, fallara ya que cada request es validado directo con Keycloak:
 
-<img width="1317" height="500" alt="imagen" src="https://github.com/user-attachments/assets/74fbf524-6cb4-4e89-87c1-00fddf319146" />
+<img width="1317" height="600" alt="imagen" src="https://github.com/user-attachments/assets/74fbf524-6cb4-4e89-87c1-00fddf319146" />
+
+Para las siguientes configuraciones, devolveremos los cambios a Tokens con JWT ya que es lo más comun que se trabaja en las organizaciones. 
+
 
