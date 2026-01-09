@@ -208,3 +208,16 @@ Enviamos de nuevo la petición desde Postman y ya se debe ver la respuesta exito
 Podemos ver tambien el resultado en la consola de nuestra App:
 
 <img width="1767" height="500" alt="imagen" src="https://github.com/user-attachments/assets/985d599b-6acd-4711-8c75-c962fe10fe53" />
+
+# Opaque Tokens
+
+Cuando usamos los Token JWT vemos que al iniciar el Resource Server descarga los certificados de Keycloak para no tener que validar en cada petición que recibe si el token es valido o no. Incluso si el servidor de Keycloak se cae, el Resource Server puede seguir manejando las peticiones ya que tiene los certificados ya descargados. En aplicaciones criticas donde se requiere que cada petición se valide, lo mejor es trabajar **Opaque Tokens**.
+
+Para ello, creamos una nueva clase llamada **KeycloakOpaqueRoleConverter** en el paquete config y que implemente la interfaz OpaqueTokenAuthenticationConverter:
+
+<img width="1840" height="505" alt="imagen" src="https://github.com/user-attachments/assets/4ab8ec85-6b40-4650-abae-50741880215a" />
+
+Modificamos el método para que el token que se reciba se tomen los parámetros, se construyan los roles y se retorne un UsernamePasswordAuthenticationToken:
+
+<img width="1842" height=500" alt="imagen" src="https://github.com/user-attachments/assets/83e80fed-ae85-439f-ac9a-b272a647dcc1" />
+
