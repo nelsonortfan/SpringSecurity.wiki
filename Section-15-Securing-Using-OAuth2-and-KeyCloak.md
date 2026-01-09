@@ -215,9 +215,9 @@ Cuando usamos los Token JWT vemos que al iniciar el Resource Server descarga los
 
 Para ello, creamos una nueva clase llamada **KeycloakOpaqueRoleConverter** en el paquete config y que implemente la interfaz OpaqueTokenAuthenticationConverter:
 
-<img width="1840" height="505" alt="imagen" src="https://github.com/user-attachments/assets/4ab8ec85-6b40-4650-abae-50741880215a" />
+<img width="1840" height="400" alt="imagen" src="https://github.com/user-attachments/assets/4ab8ec85-6b40-4650-abae-50741880215a" />
 
 Modificamos el método para que el token que se reciba se tomen los parámetros, se construyan los roles y se retorne un UsernamePasswordAuthenticationToken:
 
-<img width="1842" height=500" alt="imagen" src="https://github.com/user-attachments/assets/83e80fed-ae85-439f-ac9a-b272a647dcc1" />
+<img width="1842" height="500" alt="imagen" src="https://github.com/user-attachments/assets/83e80fed-ae85-439f-ac9a-b272a647dcc1" />
 
