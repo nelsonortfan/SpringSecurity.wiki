@@ -277,14 +277,45 @@ Vemos que en la consola de la App, veremos que existe error al conectarnos hacia
 
 Para las siguientes configuraciones, devolveremos los cambios a Tokens con JWT ya que es lo más comun que se trabaja en las organizaciones. 
 
-# video 143 Authorization Code Grant Type
+# Authorization Code Grant Type
 
 Vamos a manejar ahora Authorization Code Grant Type Flow.
 
-En Keycloak comenzamos creando un nuevo cliente llamado eazybankclient y en la descripción colocamos "Client to see the demo of Auth Code Grant type Flow". Habilitamos la opción de Client Authentication y en el Flow colocamos solo Standard Flow. En la opción de Valid redirect Url colocamos el valor de * que significa que esta bien cualquier url donde el auth server va a redireccionar al usuario final después de que la autenticación es completa, pero en la vida real se debe colocar la url de la App a donde se quiere enviar al usuario. Por ahora estará bien asi ya que usaremos el cliente de Postman. Guardamos el cliente creado y vamos a mirar en Credentials para ver el Client Secret. 
+En Keycloak comenzamos creando un nuevo cliente llamado eazybankclient y en la descripción colocamos "Client to see the demo of Auth Code Grant type Flow":
 
+<img width="1913" height="600" alt="imagen" src="https://github.com/user-attachments/assets/78d57707-e8d0-4f6c-ac58-df060134aa88" />
 
-En este tipo de flujo, necesitamos tener una cuenta de un cliente, por eso en Keycloak creamos un User sobre nuestro Realm en la opción de Users Crearemos un nuevo User de manera manual, en username colocaremos el valor happy@example.com, con el mismo valor de email. En First name colocamos Happy y Last Name dejamos Example. Habilitamos la opción de email verified y le damos créate. Una vez creado, click en la pestaña Credentials y le damos la opción de Set Password. Pero antes, en keycloak vamos a la opción de Authenticaion y luego la opción Policies y sobre la pestaña de Password Policy click en la opción de la longitud del password y le dejamos el valor de 8. Agregamos otra política para el password llamada Not Username. Otra policie agregada es Uppercase characters y le dejamos el valor de 1. hacemos lo mismo con lowercase, con special characters y con digits. Con esto guardamos las policies y ahora si volvemos a la opción de Set Password y todo esto se hizo para que el password que vayamos a definir cumpla con estos requisitos y nos brinde seguridad. Definimos el password EazyBytes@12345 para que cumpla con los criterios y colocamos el valor de temporary en off. Damos click en guardar.
+Habilitamos la opción de Client Authentication y en el Flow colocamos solo Standard Flow:
+
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/5670011d-276a-4e21-916f-eeb2a0ee35f5" />
+
+En la opción de Valid redirect Url colocamos el valor de * que significa que esta bien cualquier url donde el auth server va a redireccionar al usuario final después de que la autenticación es completa, pero en la vida real se debe colocar la url de la App a donde se quiere enviar al usuario. Por ahora estará bien asi ya que usaremos el cliente de Postman:
+
+<img width="1912" height="600" alt="imagen" src="https://github.com/user-attachments/assets/d4f20a93-e9d6-4db4-9d8e-4bee85e5cbe5" />
+
+Guardamos el cliente creado y vamos a mirar en Credentials para ver el Client Secret. 
+
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/4de1c58c-5518-4546-97d5-cd157cfd51ec" />
+
+En este tipo de flujo, necesitamos tener una cuenta de un cliente, por eso en Keycloak creamos un User sobre nuestro Realm en la opción de Users Crearemos un nuevo User de manera manual, en username colocaremos el valor **happy@example.com**, con el mismo valor de email. En First name colocamos Happy y Last Name dejamos Example. Habilitamos la opción de email verified y le damos créate:
+
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/2f13c95d-26de-4379-b4bc-bcb2cac8dd82" />
+
+Una vez creado, click en la pestaña Credentials y le damos la opción de Set Password. Pero antes, en keycloak vamos a la opción de Authenticaion y luego la opción Policies y sobre la pestaña de Password Policy click en la opción de la longitud del password y le dejamos el valor de 8. Agregamos otra política para el password llamada Not Username. Otra policie agregada es Uppercase characters y le dejamos el valor de 1. hacemos lo mismo con lowercase, con special characters y con digits:
+
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/344dab70-30d7-40d8-83c5-2ea3110c1426" />
+
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/4ba24b06-a224-4858-9731-c210176a3f1f" />
+
+Con esto guardamos las policies y ahora si volvemos a la opción de Set Password y todo esto se hizo para que el password que vayamos a definir cumpla con estos requisitos y nos brinde seguridad. Definimos el password **EazyBytes@12345** para que cumpla con los criterios y colocamos el valor de temporary en off. Damos click en guardar:
+
+<img width="1918" height="500" alt="imagen" src="https://github.com/user-attachments/assets/53fa961c-dfd5-43b6-b8cf-b978213fdb81" />
+
+<img width="1918" height="500" alt="imagen" src="https://github.com/user-attachments/assets/d2f211f3-cd8a-4be7-9e87-b0aa7399a8d4" />
+
+<img width="1918" height="500" alt="imagen" src="https://github.com/user-attachments/assets/085834e1-b9a7-4b04-af6a-de1944c19fe3" />
+
+<img width="1918" height="500" alt="imagen" src="https://github.com/user-attachments/assets/dee1c0e5-3f92-45c6-9c0a-dfe3b57c4c03" />
 
 # Video 144
 
