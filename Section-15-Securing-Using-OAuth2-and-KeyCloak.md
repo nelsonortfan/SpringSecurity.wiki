@@ -349,20 +349,17 @@ La razón por la que falla es porque nuestro usuario creado no tiene roles, ento
 
 Vamos a keycloak con el usuario admin y sobre nuestro User creado vamos a la pestaña Role mapping y le decimos que asigne un rol filtando por Real roles. Seleccionamos los roles ADMIN y USER. Obtenemos un nuevo token en Postman, sin necesidad de cerrar los browser ya que ya nos habíamos logueado, y una vez tengamos el token enviamos la petición y debe ser exitosa:
 
-<img width="921" height="489" alt="imagen" src="https://github.com/user-attachments/assets/a1a758f6-36a9-45b5-a069-827c93a8bcb5" />
-
 <img width="921" height="437" alt="imagen" src="https://github.com/user-attachments/assets/52a26b11-c063-4d3a-aa4f-d5c7edc91445" />
 
 <img width="921" height="384" alt="imagen" src="https://github.com/user-attachments/assets/8ead1f69-5db5-4c89-a41e-4698fad7027d" />
 
-<img width="921" height="562" alt="imagen" src="https://github.com/user-attachments/assets/77f4c2bc-7472-4d2a-992c-20d1cc48c0b0" />
+<img width="1378" height="500" alt="imagen" src="https://github.com/user-attachments/assets/386155f4-9855-498f-8edd-da0e89ef106c" />
 
 En este momento la duración de los tokens es de 5 minutos pero si queremos ampliarlo vamos a Realm Settings de Keycloak y en la opción Tokens miramos el campo Access Token Lifespan podemos cambiar el tiempo. Por ahora no haremos cambios. En caso de que el token expire, en Postman donde esta el token sale un botón que dice refresh que actualiza el token sin tener que hacer todo el proceso de nuevo. Podemos hacer la prueba en Postman, borramos todo lo de la consola de Postman y enviamos el refresh cuando el token haya vencido y si vemos de nuevo la consola solo veremos una petición Post donde al verla con detalle se envía de información un token de refresh. 
 
-<img width="921" height="456" alt="imagen" src="https://github.com/user-attachments/assets/978c0df9-2960-4e35-8c5a-96fb65744c5a" />
+<img width="1373" height="500" alt="imagen" src="https://github.com/user-attachments/assets/d2487a06-0ca9-4944-afbc-9403ff8afe80" />
 
-<img width="921" height="485" alt="imagen" src="https://github.com/user-attachments/assets/f0d604da-f4ed-4021-b02b-06d3226948ab" />
-
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/a36e7dc3-9a1e-4e45-bb09-a5a9733afebb" />
 
 # Video 145 PKCE
 
