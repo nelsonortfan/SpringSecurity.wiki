@@ -337,6 +337,8 @@ Cerramos todos los navegadores que tengamos abiertos y desde Postman le decimos 
 
 <img width="1382" height="500" alt="imagen" src="https://github.com/user-attachments/assets/b1a9f3c2-7aad-466a-854a-7fc3f8dd688a" />
 
+<img width="1918" height="500" alt="imagen" src="https://github.com/user-attachments/assets/a91bf74f-76d4-4d60-b54b-250c8eba9d0d" />
+
 Una vez autenticado nos devolverá a Postman diciendo que fue exitoso y tendremos el token. Usamos el token y enviamos la petición teniendo como respuesta un Code Response 403:
 
 <img width="1517" height="500" alt="imagen" src="https://github.com/user-attachments/assets/ccef3fc7-8da8-4472-a672-f80229350935" />
