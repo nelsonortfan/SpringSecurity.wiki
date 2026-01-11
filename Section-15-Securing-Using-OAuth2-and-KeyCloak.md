@@ -375,4 +375,75 @@ Si quisiéramos usar PKCE con Code Grant Type lo que hacemos es que en el flujo 
 
 Siempre que obtenemos el token, veremos 3 tokesn: Access_token, refresh_token y id_token. Si no queremos tener este ultimo quitamos del Scope la opción openid. Si no queremos el refresh_token lo podemos configurar en Keycloak para que no lo genere pero en la practica este es necesario por las Apps de las organizaciones.
 
+# video 146
+
+PKCE Authorization Grant Code con UI
+
+En la pagina de Angular no se podrá guardar un Secret Client por ende usaremos PKCE. Para hacerlo, no lo haremos desde ceros, usaremos una de los paquetes que ofrece Angular para integrarnos con Keycloak. 
+
+Empezamos con una copia de nuestra UI de Angular y en el archivo package.json agregamos las dependencias:
+
+"keycloak-angular": "^14.4.0"
+
+"keycloak-js": "^24.0.5"
+
+Luego abrimos el archivo angular.json y agregamos las líneas 17 y 18 en allowedCommonJsDependencies (min 4.15):
+
+"base64-js",
+"js-sha256"
+
+Abrimos el archivo app.module.ts e importamos la libreria de keycloak:
+
+import { KeycloakAngularModule, KeycloakService } from 'keycloak-angular';
+
+y luego agregamos la funcion initializeKeycloak (lineas 19 a 32 min 4:59). Tener en cuenta que nuestro puerto no es 8180 si no 7080 para conectarnos a Keycloak.
+
+En keycloak abrimos nuestro cliente eazypublicclient y en settings en la direccion de redireccion de URIs quitamos el * y ponemos http://localhost:4200/dashboard que es la url de nuestra App de Angular. 
+
+Volvemos al archivo app.module.ts y en la opcion de providers agregamos el APP_INITIALIZER junto a las demas lineas que referencian Keycloak (min 7:15).
+
+Abrimos ahora el archivo header.component.html y vemos que para login y logout tenemos unas funciones. Estas funciomnes estan definidas en el archivo header.component.ts. Abrimos ese archivo:
+
+En ese archivo importamos las siguientes librerias:
+
+import { KeycloakService } from 'keycloak-angular';
+import { keycloakProfile } from 'keycloak-js';
+
+vamos y agregamos los metodos login() y logout() que nos ayudaran a redireccionar hacia keycloak y la pagina home (min 8:35).
+
+En ese mismo archivo debemos ver la variable de userProfile relacionada con Keycloak y también el constructor. Modificamos también el método ngOnInit() el cual valida si el usuario ya esta logueado y si es asi cargue el profile de Keycloak. 
+
+En keycloak volvemos de nuevo al settings de nuestro cliente y en la opción Valid post logout redirect URIs colocamos el valor de http://localhost:4200/home
+
+# Video 147
+
+En nuestra aplicación de Angular borramos el interceptor que veníamos trabajando ya que Keycloak tiene el propio suyo para hacer todas estas configuraciones. 
+
+Abrimos el archivo app-routing.module.ts y vemos que en todos los paths se agrega la opción de AuthKeyClockGuard el cual será una clase que esta en la clase auth.route.ts Aquí veremos una validación si la autenticación fue completa o no (this.authenticated linea 29), la cual a su vez usa viene de la clase keycloak-auth-guard.d.ts que viene de la librería de Keycloak. En caso de que este autenticado cargaremos el profile.
+
+Veremos tambien que en el archivo auth.route.ts se cargan los roles en la variable requiredRoles. En el archivo app-routing.module.ts vemos que en algunos casos, el AuthKeyClockGuard viene con data que posee roles como USER y/o ADMIN. Estos roles son los mismos que se definieron en los permisos del backend en Spring Boot para las urls.
+
+En caso de que los roles se requieran o no, se agrega la logica correspondiente en el archivo auth.route.ts
+
+Abrimos el archivo dashboard.service.ts y en los paths cambiamos el parametro a enviar por el de ?email al igual que el campo a enviar que sera el string email. 
+
+Lo mismo abrimos el archivo account.component.ts y en el metodo ngOnInit() cambiamos para que busque por el email. Estos cambios tamnbien tienen que hacerse en loans, balance, cards,etc componentes. 
+
+Abrimos la terminal cmd y parados sobre el proyecto ejecutamos el comando:
+
+npm install
+
+Una vez todo este completado, ejecutar el comando ng serve para ver que todo funcione OK (tener ya el backend ejecutandose y keycloak).
+
+# video 148
+
+Vamos a la url http://localhost:4200/home y si seleccionamos la opción de Notices debería funcionar sin problema. Luego le damos click en login y nos debe enviar a la pagina de Keycloak y nos autenticamos con el usuario happy@example.com y abrimos la consola de desarrollador del navegador. Veremos que existe un error de crossOrigin ya que intenta conectarse con un backend de Keycloak.
+
+Para resolver este problema, vamos al cliente en keycloak eazypublicclient y en los settings buscamos el campo web origins donde pondremos el valor * y guardamos. Volvemos al navegador, refrescamos la pagina y ahora si debemos ver la pagina cargada. Si vemos los servicios Cards, Loans y Balance deben cargar la data y si vemos la de Account veremos la información con Name y Email traídos de Keycloak (celular vacio ya que no lo agregamos en el User). 
+
+Luego damos click en logout y veremos que nos envia a la pagina home. Si le cambiamos la url para ir al dashboard nos pedirá credenciales.
+
+Antes de ingresar de nuevo, podemos ir a keycloak y al User quitarle los roles. Ingresamos de nuevo a la pagina de Angular con las credenciales y los servicios Balance y Card no se moverán al hacer click, el de Loans mostrara la pagina con datos vacíos ya que a nivel de UI pasa pero a nivel de Backend el usuario no tiene rol para ver la información. Devolvemos de nuevo los roles al usuario.
+
+Vamos ahora a probar el refresh token pero antes en Keycloak le bajamos al spantime del token a 1 minuto. Nos logueamos en la App de Angular con el usuario, vemos los diferentes endpoints y esperamos por mas de 1 minuto. Abrimos la consola de desarrollador en la parte de Network y si volvemos a seleccionar un endpoint como Loans veremos que funciona, pero si miramos en Network en el Name token, al ver el payload vemos que automáticamente ha enviado el refresh token y en response veremos el nuevo token con la nueva fecha de expiración. Sin embargo, es importante señalar que para aplicaciones criticas el refresh token no es algo recomendado, en los otros casos no hay problema en usarlo.
  
