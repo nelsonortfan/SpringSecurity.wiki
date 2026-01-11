@@ -343,11 +343,26 @@ Una vez autenticado nos devolverá a Postman diciendo que fue exitoso y tendremo
 
 <img width="1380" height="500" alt="imagen" src="https://github.com/user-attachments/assets/8ae052ab-ce1e-4bdd-a18b-8a43a466a47d" />
 
-La razón por la que falla es porque nuestro usuario creado no tiene roles, entonces debemos proceder a crearlo. Pero antes, en la consola de Postman podemos ver las peticiones realizadas y con mas detalle la información obtenida (min 4.15).
+La razón por la que falla es porque nuestro usuario creado no tiene roles, entonces debemos proceder a crearlo. Pero antes, en la consola de Postman podemos ver las peticiones realizadas y con mas detalle la información obtenida:
 
-Vamos a keycloak con el usuario admin y sobre nuestro User creado vamos a la pestaña Role mapping y le decimos que asigne un rol filtando por Real roles. Seleccionamos los roles ADMIN y USER. Obtenemos un nuevo token en Postman, sin necesidad de cerrar los browser ya que ya nos habíamos logueado, y una vez tengamos el token enviamos la petición y debe ser exitosa.
+<img width="921" height="489" alt="imagen" src="https://github.com/user-attachments/assets/aa2c0e52-7a33-4939-8faf-402ff61bf869" />
 
-En este momento la duración de los tokens es de 5 minutos pero si queremos ampliarlo vamos a Realm Settings de Keycloak y en la opción Tokens miramos el campo Access Token Lifespan podemos cambiar el tiempo. Por ahora no haremos cambios. En caso de que el token expire, en Postman donde esta el token sale un botón que dice refresh que actualiza el token sin tener que hacer todo el proceso de nuevo. Podemos hacer la prueba en Postman, borramos todo lo de la consola de Postman y enviamos el refresh cuando el token haya vencido y si vemos de nuevo la consola solo veremos una petición Post donde al verla con detalle se envía de información un token de refresh.  
+Vamos a keycloak con el usuario admin y sobre nuestro User creado vamos a la pestaña Role mapping y le decimos que asigne un rol filtando por Real roles. Seleccionamos los roles ADMIN y USER. Obtenemos un nuevo token en Postman, sin necesidad de cerrar los browser ya que ya nos habíamos logueado, y una vez tengamos el token enviamos la petición y debe ser exitosa:
+
+<img width="921" height="489" alt="imagen" src="https://github.com/user-attachments/assets/a1a758f6-36a9-45b5-a069-827c93a8bcb5" />
+
+<img width="921" height="437" alt="imagen" src="https://github.com/user-attachments/assets/52a26b11-c063-4d3a-aa4f-d5c7edc91445" />
+
+<img width="921" height="384" alt="imagen" src="https://github.com/user-attachments/assets/8ead1f69-5db5-4c89-a41e-4698fad7027d" />
+
+<img width="921" height="562" alt="imagen" src="https://github.com/user-attachments/assets/77f4c2bc-7472-4d2a-992c-20d1cc48c0b0" />
+
+En este momento la duración de los tokens es de 5 minutos pero si queremos ampliarlo vamos a Realm Settings de Keycloak y en la opción Tokens miramos el campo Access Token Lifespan podemos cambiar el tiempo. Por ahora no haremos cambios. En caso de que el token expire, en Postman donde esta el token sale un botón que dice refresh que actualiza el token sin tener que hacer todo el proceso de nuevo. Podemos hacer la prueba en Postman, borramos todo lo de la consola de Postman y enviamos el refresh cuando el token haya vencido y si vemos de nuevo la consola solo veremos una petición Post donde al verla con detalle se envía de información un token de refresh. 
+
+<img width="921" height="456" alt="imagen" src="https://github.com/user-attachments/assets/978c0df9-2960-4e35-8c5a-96fb65744c5a" />
+
+<img width="921" height="485" alt="imagen" src="https://github.com/user-attachments/assets/f0d604da-f4ed-4021-b02b-06d3226948ab" />
+
 
 # Video 145 PKCE
 
