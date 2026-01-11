@@ -351,9 +351,13 @@ La razón por la que falla es porque nuestro usuario creado no tiene roles, ento
 
 Vamos a keycloak con el usuario admin y sobre nuestro User creado vamos a la pestaña Role mapping y le decimos que asigne un rol filtando por Real roles. Seleccionamos los roles ADMIN y USER. Obtenemos un nuevo token en Postman, sin necesidad de cerrar los browser ya que ya nos habíamos logueado, y una vez tengamos el token enviamos la petición y debe ser exitosa:
 
-<img width="921" height="437" alt="imagen" src="https://github.com/user-attachments/assets/52a26b11-c063-4d3a-aa4f-d5c7edc91445" />
+<img width="1918" height="500" alt="imagen" src="https://github.com/user-attachments/assets/7e2b5aed-23f7-4cb6-be8d-f883669db3e4" />
 
-<img width="921" height="384" alt="imagen" src="https://github.com/user-attachments/assets/8ead1f69-5db5-4c89-a41e-4698fad7027d" />
+<img width="1918" height="500" alt="imagen" src="https://github.com/user-attachments/assets/399cb47e-9276-4ddb-9766-b117d4a6669c" />
+
+<img width="1918" height="500" alt="imagen" src="https://github.com/user-attachments/assets/d363f11c-9a8e-4b32-ad66-351cb6aa6f92" />
+
+<img width="1918" height="500" alt="imagen" src="https://github.com/user-attachments/assets/6d4416c2-dca4-4370-8cfb-e4185e982b98" />
 
 <img width="1378" height="500" alt="imagen" src="https://github.com/user-attachments/assets/386155f4-9855-498f-8edd-da0e89ef106c" />
 
