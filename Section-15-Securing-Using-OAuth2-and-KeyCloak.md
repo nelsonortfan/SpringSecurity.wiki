@@ -317,8 +317,6 @@ Con esto guardamos las policies y ahora si volvemos a la opción de Set Password
 
 <img width="1918" height="500" alt="imagen" src="https://github.com/user-attachments/assets/dee1c0e5-3f92-45c6-9c0a-dfe3b57c4c03" />
 
-# Video 144
-
 Para probarlo desde Postman, podemos tomar la misma de petición de prueba que hemos venido trabajando sin inconveniente, solo que en la parte de Configure New Token en la parte de Grant Type elegimos la opción **Authorization Code**. En la parte de Callback Url seleccionar la parte de **Authorize using browser**. En el valor de Auth Url colocamos el valor de la url de la pagina de endpoints de Keycloak la que tiene el campo **authorization_endpoint**. De la misma pagina tomamos el valor del campo **token_endpoint** para colocarlo en el campo Access Token Url:
 
 <img width="1322" height="467" alt="imagen" src="https://github.com/user-attachments/assets/eeb80f35-b6c5-4f61-8a19-97e9193e5779" />
@@ -337,7 +335,7 @@ Cerramos todos los navegadores que tengamos abiertos y desde Postman le decimos 
 
 <img width="1382" height="500" alt="imagen" src="https://github.com/user-attachments/assets/b1a9f3c2-7aad-466a-854a-7fc3f8dd688a" />
 
-<img width="1918" height="500" alt="imagen" src="https://github.com/user-attachments/assets/a91bf74f-76d4-4d60-b54b-250c8eba9d0d" />
+<img width="1918" height="300" alt="imagen" src="https://github.com/user-attachments/assets/a91bf74f-76d4-4d60-b54b-250c8eba9d0d" />
 
 Una vez autenticado nos devolverá a Postman diciendo que fue exitoso y tendremos el token. Usamos el token y enviamos la petición teniendo como respuesta un Code Response 403:
 
