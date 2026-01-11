@@ -277,4 +277,35 @@ Vemos que en la consola de la App, veremos que existe error al conectarnos hacia
 
 Para las siguientes configuraciones, devolveremos los cambios a Tokens con JWT ya que es lo más comun que se trabaja en las organizaciones. 
 
+# video 143 Authorization Code Grant Type
 
+Vamos a manejar ahora Authorization Code Grant Type Flow.
+
+En Keycloak comenzamos creando un nuevo cliente llamado eazybankclient y en la descripción colocamos "Client to see the demo of Auth Code Grant type Flow". Habilitamos la opción de Client Authentication y en el Flow colocamos solo Standard Flow. En la opción de Valid redirect Url colocamos el valor de * que significa que esta bien cualquier url donde el auth server va a redireccionar al usuario final después de que la autenticación es completa, pero en la vida real se debe colocar la url de la App a donde se quiere enviar al usuario. Por ahora estará bien asi ya que usaremos el cliente de Postman. Guardamos el cliente creado y vamos a mirar en Credentials para ver el Client Secret. 
+
+
+En este tipo de flujo, necesitamos tener una cuenta de un cliente, por eso en Keycloak creamos un User sobre nuestro Realm en la opción de Users Crearemos un nuevo User de manera manual, en username colocaremos el valor happy@example.com, con el mismo valor de email. En First name colocamos Happy y Last Name dejamos Example. Habilitamos la opción de email verified y le damos créate. Una vez creado, click en la pestaña Credentials y le damos la opción de Set Password. Pero antes, en keycloak vamos a la opción de Authenticaion y luego la opción Policies y sobre la pestaña de Password Policy click en la opción de la longitud del password y le dejamos el valor de 8. Agregamos otra política para el password llamada Not Username. Otra policie agregada es Uppercase characters y le dejamos el valor de 1. hacemos lo mismo con lowercase, con special characters y con digits. Con esto guardamos las policies y ahora si volvemos a la opción de Set Password y todo esto se hizo para que el password que vayamos a definir cumpla con estos requisitos y nos brinde seguridad. Definimos el password EazyBytes@12345 para que cumpla con los criterios y colocamos el valor de temporary en off. Damos click en guardar.
+
+# Video 144
+
+Para probarlo desde Postman, podemos tomar la misma de petición de prueba que hemos venido trabajando sin inconveniente, solo que en la parte de Configure New Token en la parte de Grant Type elegimos la opción Authorization Code. En la parte de Callback Url seleccionar la parte de Authorize using browser. En el valor de Auth Url colocamos el valor de la url de la pagina de endpoints de Keycloak la que tiene el campo authorization_endpoint. De la misma pagina tomamos el valor del campo token_endpoint para colocarlo en el campo Access Token Url. En el Client ID colocamos el valor del cliente creado que es eazybankclient al igual que su Client Secret. El resto lo dejamos igual, en Stare se deja un valor random (min 2.13 en caso de no tenerlo). 
+
+Cerramos todos los navegadores que tengamos abiertos y desde Postman le decimos que nos genere un nuevo token. Esto abrirá un web browser donde nos logueamos con el User y Password creado hacia el Realm name que hemos creado. Una vez autenticado nos devolverá a Postman diciendo que fue exitoso y tendremos el token. Usamos el token y enviamos la petición teniendo como respuesta un Code Response 403.
+
+La razón por la que falla es porque nuestro usuario creado no tiene roles, entonces debemos proceder a crearlo. Pero antes, en la consola de Postman podemos ver las peticiones realizadas y con mas detalle la información obtenida (min 4.15).
+
+Vamos a keycloak con el usuario admin y sobre nuestro User creado vamos a la pestaña Role mapping y le decimos que asigne un rol filtando por Real roles. Seleccionamos los roles ADMIN y USER. Obtenemos un nuevo token en Postman, sin necesidad de cerrar los browser ya que ya nos habíamos logueado, y una vez tengamos el token enviamos la petición y debe ser exitosa.
+
+En este momento la duración de los tokens es de 5 minutos pero si queremos ampliarlo vamos a Realm Settings de Keycloak y en la opción Tokens miramos el campo Access Token Lifespan podemos cambiar el tiempo. Por ahora no haremos cambios. En caso de que el token expire, en Postman donde esta el token sale un botón que dice refresh que actualiza el token sin tener que hacer todo el proceso de nuevo. Podemos hacer la prueba en Postman, borramos todo lo de la consola de Postman y enviamos el refresh cuando el token haya vencido y si vemos de nuevo la consola solo veremos una petición Post donde al verla con detalle se envía de información un token de refresh.  
+
+# Video 145 PKCE
+
+Para este tipo de configuración, en Keycloak creamos un nuevo cliente llamado eazypublicclient con la descripción de Client to show the demo of PKCE grant type Flow. En el client authentication debe estar deshabilitado y el único flujo seleccionado es Standard Flow. En Valid redirect URl dejamos de nuevo el valor * y damos la opción de guardar. Ya que deshabilitamos la authentication, no veremos la pestaña credentials en nuestro cliente. Seleccionamos la pestaña advanced del cliente y buscamos el campo Proof Key for Code Exchange Code Challenge Method y seleccionamos el valor S256. Guardamos los cambios.
+
+Vamos a Postman y sobre la petición, en la parte del token elegimos en Grant Type la opción Authorization Code (With PKCE). En la opción Code Challenge Method elegir SHA-256. En Client ID dejamos el valor eazypublicclient y en Client Secret removemos cualquier valor de ese campo. Le damos Generate Token y nos logueamos con el User creado anteriormente. Usamos el token generado y enviamos la petición y debe ser Code Response 200. Vamos a la consola de Postman y veremos detalle de la petición.
+
+Si quisiéramos usar PKCE con Code Grant Type lo que hacemos es que en el flujo habilitamos la authentication y en Postman copiamos el Client Secret de las Credentials. 
+
+Siempre que obtenemos el token, veremos 3 tokesn: Access_token, refresh_token y id_token. Si no queremos tener este ultimo quitamos del Scope la opción openid. Si no queremos el refresh_token lo podemos configurar en Keycloak para que no lo genere pero en la practica este es necesario por las Apps de las organizaciones.
+
+ 
