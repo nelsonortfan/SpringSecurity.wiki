@@ -321,6 +321,8 @@ Con esto guardamos las policies y ahora si volvemos a la opción de Set Password
 
 Para probarlo desde Postman, podemos tomar la misma de petición de prueba que hemos venido trabajando sin inconveniente, solo que en la parte de Configure New Token en la parte de Grant Type elegimos la opción Authorization Code. En la parte de Callback Url seleccionar la parte de Authorize using browser. En el valor de Auth Url colocamos el valor de la url de la pagina de endpoints de Keycloak la que tiene el campo authorization_endpoint. De la misma pagina tomamos el valor del campo token_endpoint para colocarlo en el campo Access Token Url. En el Client ID colocamos el valor del cliente creado que es eazybankclient al igual que su Client Secret. El resto lo dejamos igual, en State se deja un valor random de tipo UUID:
 
+<img width="1390" height="500" alt="imagen" src="https://github.com/user-attachments/assets/64105c8f-6802-407f-9ca1-bc5298afe394" />
+
 <img width="1375" height="500" alt="imagen" src="https://github.com/user-attachments/assets/f6d993fc-285d-4d5d-9724-0e4184ebf336" />
 
 Cerramos todos los navegadores que tengamos abiertos y desde Postman le decimos que nos genere un nuevo token. Esto abrirá un web browser donde nos logueamos con el User y Password creado hacia el Realm name que hemos creado. Una vez autenticado nos devolverá a Postman diciendo que fue exitoso y tendremos el token. Usamos el token y enviamos la petición teniendo como respuesta un Code Response 403.
