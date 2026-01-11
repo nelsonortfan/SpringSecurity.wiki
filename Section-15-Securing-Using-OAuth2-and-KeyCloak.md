@@ -329,7 +329,19 @@ En el Client ID colocamos el valor del cliente creado que es eazybankclient al i
 
 <img width="1383" height="500" alt="imagen" src="https://github.com/user-attachments/assets/064cea81-cfeb-465f-8af3-ca38a009514a" />
 
-Cerramos todos los navegadores que tengamos abiertos y desde Postman le decimos que nos genere un nuevo token. Esto abrirá un web browser donde nos logueamos con el User y Password creado hacia el Realm name que hemos creado. Una vez autenticado nos devolverá a Postman diciendo que fue exitoso y tendremos el token. Usamos el token y enviamos la petición teniendo como respuesta un Code Response 403.
+Cerramos todos los navegadores que tengamos abiertos y desde Postman le decimos que nos genere un nuevo token. Esto abrirá un web browser donde nos logueamos con el User y Password creado hacia el Realm name que hemos creado:
+
+<img width="921" height="500" alt="imagen" src="https://github.com/user-attachments/assets/a48588e5-6a87-4cab-93fe-92ee8b444314" />
+
+<img width="921" height="435" alt="imagen" src="https://github.com/user-attachments/assets/dc26ccc3-a889-4140-87bd-bbd604770daf" />
+
+<img width="1382" height="500" alt="imagen" src="https://github.com/user-attachments/assets/b1a9f3c2-7aad-466a-854a-7fc3f8dd688a" />
+
+Una vez autenticado nos devolverá a Postman diciendo que fue exitoso y tendremos el token. Usamos el token y enviamos la petición teniendo como respuesta un Code Response 403:
+
+<img width="1517" height="500" alt="imagen" src="https://github.com/user-attachments/assets/ccef3fc7-8da8-4472-a672-f80229350935" />
+
+<img width="1380" height="500" alt="imagen" src="https://github.com/user-attachments/assets/8ae052ab-ce1e-4bdd-a18b-8a43a466a47d" />
 
 La razón por la que falla es porque nuestro usuario creado no tiene roles, entonces debemos proceder a crearlo. Pero antes, en la consola de Postman podemos ver las peticiones realizadas y con mas detalle la información obtenida (min 4.15).
 
