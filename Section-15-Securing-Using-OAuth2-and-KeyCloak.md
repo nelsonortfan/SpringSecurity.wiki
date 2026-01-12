@@ -511,13 +511,49 @@ Una vez todo este completado, ejecutar el comando ng serve para ver que todo fun
 
 # video 148
 
-Vamos a la url http://localhost:4200/home y si seleccionamos la opción de Notices debería funcionar sin problema. Luego le damos click en login y nos debe enviar a la pagina de Keycloak y nos autenticamos con el usuario happy@example.com y abrimos la consola de desarrollador del navegador. Veremos que existe un error de crossOrigin ya que intenta conectarse con un backend de Keycloak.
+Vamos a la url http://localhost:4200/home y si seleccionamos la opción de Notices debería funcionar sin problema (en nuestro caso no tenemos data asi que es normal que no traiga nada):
 
-Para resolver este problema, vamos al cliente en keycloak eazypublicclient y en los settings buscamos el campo web origins donde pondremos el valor * y guardamos. Volvemos al navegador, refrescamos la pagina y ahora si debemos ver la pagina cargada. Si vemos los servicios Cards, Loans y Balance deben cargar la data y si vemos la de Account veremos la información con Name y Email traídos de Keycloak (celular vacio ya que no lo agregamos en el User). 
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/29bb11cd-ad6e-49fa-9e48-546683937bb8" />
+
+Luego le damos click en login y nos debe enviar a la pagina de Keycloak y nos autenticamos con el usuario happy@example.com y abrimos la consola de desarrollador del navegador. Veremos que existe un error de crossOrigin ya que intenta conectarse con un backend de Keycloak:
+
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/404bc8bf-74a1-4378-a0cb-ac86afa22fda" />
+
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/f60a3c42-8438-45dc-b617-dd060bd8df45" />
+
+Para resolver este problema, vamos al cliente en keycloak eazypublicclient y en los settings buscamos el campo web origins donde pondremos el valor * y guardamos:
+
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/c5bab5d4-3a57-4ef2-97b3-a9fc6bf47045" />
+
+Volvemos al navegador, refrescamos la pagina y ahora si debemos ver la pagina cargada:
+
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/7deb9407-33db-404c-b464-33061ceac197" />
+
+Si vemos los servicios Cards, Loans y Balance deben cargar la data y si vemos la de Account veremos la información con Name y Email traídos de Keycloak (celular vacio ya que no lo agregamos en el User):
+
+<img width="1915" height="600" alt="imagen" src="https://github.com/user-attachments/assets/c8c48b31-351c-451e-b0df-296c17f0c6f7" />
+
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/d3d3e479-c762-4926-b371-86b4fb14d451" />
+
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/ed6ea016-ae6a-4078-85f9-599780134584" />
+
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/4aa8f7f2-5043-4833-8fce-5d7222da3899" />
 
 Luego damos click en logout y veremos que nos envia a la pagina home. Si le cambiamos la url para ir al dashboard nos pedirá credenciales.
 
-Antes de ingresar de nuevo, podemos ir a keycloak y al User quitarle los roles. Ingresamos de nuevo a la pagina de Angular con las credenciales y los servicios Balance y Card no se moverán al hacer click, el de Loans mostrara la pagina con datos vacíos ya que a nivel de UI pasa pero a nivel de Backend el usuario no tiene rol para ver la información. Devolvemos de nuevo los roles al usuario.
+Antes de ingresar de nuevo, podemos ir a keycloak y al User quitarle los roles:
 
-Vamos ahora a probar el refresh token pero antes en Keycloak le bajamos al spantime del token a 1 minuto. Nos logueamos en la App de Angular con el usuario, vemos los diferentes endpoints y esperamos por mas de 1 minuto. Abrimos la consola de desarrollador en la parte de Network y si volvemos a seleccionar un endpoint como Loans veremos que funciona, pero si miramos en Network en el Name token, al ver el payload vemos que automáticamente ha enviado el refresh token y en response veremos el nuevo token con la nueva fecha de expiración. Sin embargo, es importante señalar que para aplicaciones criticas el refresh token no es algo recomendado, en los otros casos no hay problema en usarlo.
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/38260e80-2f51-4453-910d-e71d45ada4d7" />
+
+Ingresamos de nuevo a la pagina de Angular con las credenciales y los servicios Balance y Card no se moverán al hacer click, el de Loans mostrara la pagina con datos vacíos ya que a nivel de UI pasa pero a nivel de Backend el usuario no tiene rol para ver la información: 
+
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/151cbdc9-252a-4601-aeab-bb356d5e9c9a" />
+
+Devolvemos de nuevo los roles al usuario.
+
+Vamos ahora a probar el refresh token pero antes en Keycloak le bajamos al spantime del token a 1 minuto:
+
+<img width="1917" height="600" alt="imagen" src="https://github.com/user-attachments/assets/6007218b-d074-41f2-995e-0164988839d5" />
+
+Nos logueamos en la App de Angular con el usuario, vemos los diferentes endpoints y esperamos por mas de 1 minuto. Abrimos la consola de desarrollador en la parte de Network y si volvemos a seleccionar un endpoint como Loans veremos que funciona, pero si miramos en Network en el Name token, al ver el payload vemos que automáticamente ha enviado el refresh token y en response veremos el nuevo token con la nueva fecha de expiración. Sin embargo, es importante señalar que para aplicaciones criticas el refresh token no es algo recomendado, en los otros casos no hay problema en usarlo.
  
