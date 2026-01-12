@@ -365,15 +365,50 @@ En este momento la duración de los tokens es de 5 minutos pero si queremos ampl
 
 <img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/a36e7dc3-9a1e-4e45-bb09-a5a9733afebb" />
 
-# Video 145 PKCE
+# Flujo PKCE
 
-Para este tipo de configuración, en Keycloak creamos un nuevo cliente llamado eazypublicclient con la descripción de Client to show the demo of PKCE grant type Flow. En el client authentication debe estar deshabilitado y el único flujo seleccionado es Standard Flow. En Valid redirect URl dejamos de nuevo el valor * y damos la opción de guardar. Ya que deshabilitamos la authentication, no veremos la pestaña credentials en nuestro cliente. Seleccionamos la pestaña advanced del cliente y buscamos el campo Proof Key for Code Exchange Code Challenge Method y seleccionamos el valor S256. Guardamos los cambios.
+Para este tipo de configuración, en Keycloak creamos un nuevo cliente llamado eazypublicclient con la descripción de Client to show the demo of PKCE grant type Flow:
 
-Vamos a Postman y sobre la petición, en la parte del token elegimos en Grant Type la opción Authorization Code (With PKCE). En la opción Code Challenge Method elegir SHA-256. En Client ID dejamos el valor eazypublicclient y en Client Secret removemos cualquier valor de ese campo. Le damos Generate Token y nos logueamos con el User creado anteriormente. Usamos el token generado y enviamos la petición y debe ser Code Response 200. Vamos a la consola de Postman y veremos detalle de la petición.
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/57827046-ffdb-4f7f-a8bd-8ba70d33b20f" />
+
+En el client authentication debe estar deshabilitado y el único flujo seleccionado es Standard Flow:
+
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/680411b9-ac02-4b26-a09c-8f94478d13b9" />
+
+En Valid redirect URl dejamos de nuevo el valor * y damos la opción de guardar:
+
+<img width="1913" height="600" alt="imagen" src="https://github.com/user-attachments/assets/7ea7809f-58bb-4069-91ea-f2bb41b36834" />
+
+Ya que deshabilitamos la authentication, no veremos la pestaña credentials en nuestro cliente:
+
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/af873517-4004-434d-be82-b21e56e8bd85" />
+
+Seleccionamos la pestaña advanced del cliente y buscamos el campo Proof Key for Code Exchange Code Challenge Method y seleccionamos el valor S256. Guardamos los cambios:
+
+<img width="1916" height="600" alt="imagen" src="https://github.com/user-attachments/assets/84c5d126-878e-4be6-8d23-6ea31b6474d2" />
+
+Vamos a Postman y sobre la petición, en la parte del token elegimos en Grant Type la opción Authorization Code (With PKCE). En la opción Code Challenge Method elegir SHA-256. En Client ID dejamos el valor eazypublicclient y en Client Secret removemos cualquier valor de ese campo:
+
+<img width="1382" height="500" alt="imagen" src="https://github.com/user-attachments/assets/e3efd8c3-2654-438b-80e7-e4b3ddf39917" />
+
+Le damos Generate Token y nos logueamos con el User creado anteriormente:
+
+<img width="1918" height="500" alt="imagen" src="https://github.com/user-attachments/assets/525ac90b-b84f-43e3-8e3f-692f633bc636" />
+
+Usamos el token generado y enviamos la petición y debe ser Code Response 200:
+
+<img width="1378" height="600" alt="imagen" src="https://github.com/user-attachments/assets/95b034e1-8d82-4c66-b5b4-a9ff92a797c9" />
+
+Vamos a la consola de Postman y veremos detalle de la petición:
+
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/2c1d1d77-71b0-4886-a994-623d63688c2a" />
 
 Si quisiéramos usar PKCE con Code Grant Type lo que hacemos es que en el flujo habilitamos la authentication y en Postman copiamos el Client Secret de las Credentials. 
 
-Siempre que obtenemos el token, veremos 3 tokesn: Access_token, refresh_token y id_token. Si no queremos tener este ultimo quitamos del Scope la opción openid. Si no queremos el refresh_token lo podemos configurar en Keycloak para que no lo genere pero en la practica este es necesario por las Apps de las organizaciones.
+Siempre que obtenemos el token, veremos 3 tokesn: Access_token, refresh_token y id_token. Si no queremos tener este ultimo quitamos del Scope la opción openid. Si no queremos el refresh_token lo podemos configurar en Keycloak para que no lo genere pero en la practica este es necesario por las Apps de las organizaciones:
+
+<img width="1911" height="600" alt="imagen" src="https://github.com/user-attachments/assets/01e28f6e-754c-47b2-90eb-e8fcb39afede" />
+
 
 # video 146
 
