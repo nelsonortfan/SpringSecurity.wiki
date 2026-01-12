@@ -409,7 +409,6 @@ Siempre que obtenemos el token, veremos 3 tokesn: Access_token, refresh_token y 
 
 <img width="1911" height="600" alt="imagen" src="https://github.com/user-attachments/assets/01e28f6e-754c-47b2-90eb-e8fcb39afede" />
 
-
 # video 146
 
 PKCE Authorization Grant Code con UI
@@ -422,33 +421,51 @@ Empezamos con una copia de nuestra UI de Angular y en el archivo package.json ag
 
 "keycloak-js": "^24.0.5"
 
-Luego abrimos el archivo angular.json y agregamos las líneas 17 y 18 en allowedCommonJsDependencies (min 4.15):
+<img width="1101" height="600" alt="imagen" src="https://github.com/user-attachments/assets/17bd0836-bbfa-42fd-b11d-59dc3cf9e59d" />
+
+Luego abrimos el archivo angular.json y agregamos las líneas 17 y 18 en allowedCommonJsDependencies:
 
 "base64-js",
 "js-sha256"
+
+<img width="1220" height="600" alt="imagen" src="https://github.com/user-attachments/assets/ed01743f-b7e1-479d-8900-5b336130bdd3" />
 
 Abrimos el archivo app.module.ts e importamos la libreria de keycloak:
 
 import { KeycloakAngularModule, KeycloakService } from 'keycloak-angular';
 
-y luego agregamos la funcion initializeKeycloak (lineas 19 a 32 min 4:59). Tener en cuenta que nuestro puerto no es 8180 si no 7080 para conectarnos a Keycloak.
+<img width="1512" height="500" alt="imagen" src="https://github.com/user-attachments/assets/734f38f3-6e7d-499b-a875-66dbf28d97cf" />
 
-En keycloak abrimos nuestro cliente eazypublicclient y en settings en la direccion de redireccion de URIs quitamos el * y ponemos http://localhost:4200/dashboard que es la url de nuestra App de Angular. 
+y luego agregamos la funcion initializeKeycloak. Tener en cuenta que nuestro puerto es 7080 para conectarnos a Keycloak:
 
-Volvemos al archivo app.module.ts y en la opcion de providers agregamos el APP_INITIALIZER junto a las demas lineas que referencian Keycloak (min 7:15).
+<img width="1292" height="500" alt="imagen" src="https://github.com/user-attachments/assets/3027f37c-f677-4b4a-9be3-ddc94be04a8d" />
 
-Abrimos ahora el archivo header.component.html y vemos que para login y logout tenemos unas funciones. Estas funciomnes estan definidas en el archivo header.component.ts. Abrimos ese archivo:
+En keycloak abrimos nuestro cliente eazypublicclient y en settings en la direccion de redireccion de URIs quitamos el * y ponemos http://localhost:4200/dashboard que es la url de nuestra App de Angular:
 
-En ese archivo importamos las siguientes librerias:
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/9f211363-284a-4453-93ab-d2c3caaa107a" />
+
+Volvemos al archivo app.module.ts y en la opcion de providers agregamos el APP_INITIALIZER junto a las demas lineas que referencian Keycloak. Tambien incluir el import de Keycloak:
+
+<img width="1055" height="600" alt="imagen" src="https://github.com/user-attachments/assets/a42e2e53-d44a-481a-8938-cb23c65b4eb7" />
+
+Abrimos ahora el archivo header.component.html y vemos que para login y logout tenemos unas funciones:
+
+<img width="1788" height="500" alt="imagen" src="https://github.com/user-attachments/assets/c28daf37-3df9-46eb-8e5e-05ae07c63c50" />
+
+Estas funciomnes estan definidas en el archivo header.component.ts. En ese archivo importamos las siguientes librerias:
 
 import { KeycloakService } from 'keycloak-angular';
 import { keycloakProfile } from 'keycloak-js';
 
-vamos y agregamos los metodos login() y logout() que nos ayudaran a redireccionar hacia keycloak y la pagina home (min 8:35).
+vamos y agregamos los metodos login() y logout() que nos ayudaran a redireccionar hacia keycloak y la pagina home.
 
-En ese mismo archivo debemos ver la variable de userProfile relacionada con Keycloak y también el constructor. Modificamos también el método ngOnInit() el cual valida si el usuario ya esta logueado y si es asi cargue el profile de Keycloak. 
+En ese mismo archivo debemos ver la variable de userProfile relacionada con Keycloak y también el constructor. Modificamos también el método ngOnInit() el cual valida si el usuario ya esta logueado y si es asi cargue el profile de Keycloak. Al final el archivo lucira asi:
 
-En keycloak volvemos de nuevo al settings de nuestro cliente y en la opción Valid post logout redirect URIs colocamos el valor de http://localhost:4200/home
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/dbf5c033-e90f-481c-8ee1-ab714eb15388" />
+
+En keycloak volvemos de nuevo al settings de nuestro cliente y en la opción Valid post logout redirect URIs colocamos el valor de http://localhost:4200/home:
+
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/cc2ce9b0-2356-424f-a6be-7b08df78a94e" />
 
 # Video 147
 
