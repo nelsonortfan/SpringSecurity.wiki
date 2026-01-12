@@ -503,7 +503,11 @@ Abrimos la terminal cmd y parados sobre el proyecto ejecutamos el comando:
 
 npm install
 
-Una vez todo este completado, ejecutar el comando ng serve para ver que todo funcione OK (tener ya el backend ejecutandose y keycloak).
+<img width="1482" height="500" alt="imagen" src="https://github.com/user-attachments/assets/8f15bd74-681c-449e-94c6-15bc46488b41" />
+
+Una vez todo este completado, ejecutar el comando ng serve para ver que todo funcione OK (tener ya el backend ejecutandose y keycloak):
+
+<img width="1480" height="500" alt="imagen" src="https://github.com/user-attachments/assets/5d9117d2-cd64-4ce5-bbb9-44088b0ca6cd" />
 
 # video 148
 
