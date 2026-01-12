@@ -471,15 +471,33 @@ En keycloak volvemos de nuevo al settings de nuestro cliente y en la opción Val
 
 En nuestra aplicación de Angular borramos el interceptor que veníamos trabajando ya que Keycloak tiene el propio suyo para hacer todas estas configuraciones. 
 
-Abrimos el archivo app-routing.module.ts y vemos que en todos los paths se agrega la opción de AuthKeyClockGuard el cual será una clase que esta en la clase auth.route.ts Aquí veremos una validación si la autenticación fue completa o no (this.authenticated linea 29), la cual a su vez usa viene de la clase keycloak-auth-guard.d.ts que viene de la librería de Keycloak. En caso de que este autenticado cargaremos el profile.
+Abrimos el archivo app-routing.module.ts y vemos que en todos los paths se agrega la opción de AuthKeyClockGuard el cual será una clase que esta en la clase auth.route.ts:
 
-Veremos tambien que en el archivo auth.route.ts se cargan los roles en la variable requiredRoles. En el archivo app-routing.module.ts vemos que en algunos casos, el AuthKeyClockGuard viene con data que posee roles como USER y/o ADMIN. Estos roles son los mismos que se definieron en los permisos del backend en Spring Boot para las urls.
+<img width="1528" height="600" alt="imagen" src="https://github.com/user-attachments/assets/1476f3d9-1f13-4f28-9c74-a4880cee5224" />
+
+Aquí veremos una validación si la autenticación fue completa o no (this.authenticated linea 29), la cual a su vez usa viene de la clase keycloak-auth-guard.d.ts que viene de la librería de Keycloak. En caso de que este autenticado cargaremos el profile:
+
+<img width="1523" height="600" alt="imagen" src="https://github.com/user-attachments/assets/7a612f51-5826-47ae-8823-9753128f532a" />
+
+Veremos tambien que en el archivo auth.route.ts se cargan los roles en la variable requiredRoles. En el archivo app-routing.module.ts vemos que en algunos casos, el AuthKeyClockGuard viene con data que posee roles como USER y/o ADMIN. Estos roles son los mismos que se definieron en los permisos del backend en Spring Boot para las urls:
+
+<img width="1481" height="532" alt="imagen" src="https://github.com/user-attachments/assets/504885cc-2ddc-4143-9550-d0acfb63fa0b" />
 
 En caso de que los roles se requieran o no, se agrega la logica correspondiente en el archivo auth.route.ts
 
-Abrimos el archivo dashboard.service.ts y en los paths cambiamos el parametro a enviar por el de ?email al igual que el campo a enviar que sera el string email. 
+Abrimos el archivo dashboard.service.ts y en los paths cambiamos el parametro a enviar por el de ?email al igual que el campo a enviar que sera el string email:
 
-Lo mismo abrimos el archivo account.component.ts y en el metodo ngOnInit() cambiamos para que busque por el email. Estos cambios tamnbien tienen que hacerse en loans, balance, cards,etc componentes. 
+<img width="1795" height="600" alt="imagen" src="https://github.com/user-attachments/assets/216baa1c-29dc-4774-8113-203769e1236c" />
+
+Lo mismo abrimos el archivo account.component.ts y en el metodo ngOnInit() cambiamos para que busque por el email. Estos cambios tamnbien tienen que hacerse en loans, balance, cards componentes:
+
+<img width="1225" height="600" alt="imagen" src="https://github.com/user-attachments/assets/9adbf820-3e70-49d6-ae08-3c29b57d9579" />
+
+<img width="1243" height="600" alt="imagen" src="https://github.com/user-attachments/assets/d0201c23-b311-466a-a06e-c718a8b38df5" />
+
+<img width="1275" height="600" alt="imagen" src="https://github.com/user-attachments/assets/ac5aee65-7d7a-4135-82d6-a96374d7fc3a" />
+
+<img width="1375" height="600" alt="imagen" src="https://github.com/user-attachments/assets/dab5813c-1955-4bff-bf00-8e7bef424b61" />
 
 Abrimos la terminal cmd y parados sobre el proyecto ejecutamos el comando:
 
