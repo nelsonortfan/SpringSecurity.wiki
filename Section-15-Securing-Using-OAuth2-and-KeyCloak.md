@@ -557,3 +557,6 @@ Vamos ahora a probar el refresh token pero antes en Keycloak le bajamos al spant
 
 Nos logueamos en la App de Angular con el usuario, vemos los diferentes endpoints y esperamos por mas de 1 minuto. Abrimos la consola de desarrollador en la parte de Network y si volvemos a seleccionar un endpoint como Loans veremos que funciona, pero si miramos en Network en el Name token, al ver el payload vemos que automáticamente ha enviado el refresh token y en response veremos el nuevo token con la nueva fecha de expiración. Sin embargo, es importante señalar que para aplicaciones criticas el refresh token no es algo recomendado, en los otros casos no hay problema en usarlo.
  
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/76c33b6c-ed11-45e1-a9c9-32921e4ce5ca" />
+
+
