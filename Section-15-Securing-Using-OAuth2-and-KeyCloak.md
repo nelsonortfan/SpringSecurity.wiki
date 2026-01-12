@@ -409,9 +409,7 @@ Siempre que obtenemos el token, veremos 3 tokesn: Access_token, refresh_token y 
 
 <img width="1911" height="600" alt="imagen" src="https://github.com/user-attachments/assets/01e28f6e-754c-47b2-90eb-e8fcb39afede" />
 
-# video 146
-
-PKCE Authorization Grant Code con UI
+# PKCE Authorization Grant Code con UI
 
 En la pagina de Angular no se podrá guardar un Secret Client por ende usaremos PKCE. Para hacerlo, no lo haremos desde ceros, usaremos una de los paquetes que ofrece Angular para integrarnos con Keycloak. 
 
@@ -467,8 +465,6 @@ En keycloak volvemos de nuevo al settings de nuestro cliente y en la opción Val
 
 <img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/cc2ce9b0-2356-424f-a6be-7b08df78a94e" />
 
-# Video 147
-
 En nuestra aplicación de Angular borramos el interceptor que veníamos trabajando ya que Keycloak tiene el propio suyo para hacer todas estas configuraciones. 
 
 Abrimos el archivo app-routing.module.ts y vemos que en todos los paths se agrega la opción de AuthKeyClockGuard el cual será una clase que esta en la clase auth.route.ts:
@@ -509,7 +505,7 @@ Una vez todo este completado, ejecutar el comando ng serve para ver que todo fun
 
 <img width="1480" height="500" alt="imagen" src="https://github.com/user-attachments/assets/5d9117d2-cd64-4ce5-bbb9-44088b0ca6cd" />
 
-# video 148
+# Test Angular con PKCE Authorization Grant Code
 
 Vamos a la url http://localhost:4200/home y si seleccionamos la opción de Notices debería funcionar sin problema (en nuestro caso no tenemos data asi que es normal que no traiga nada):
 
