@@ -44,5 +44,10 @@ Finalmente, modificamos el archivo application.properties borrando la propiedad 
 
 <img width="1918" height="550" alt="imagen" src="https://github.com/user-attachments/assets/48aaa0dd-af5e-46cd-aafd-bee475c38cf9" />
 
+# Client Credentials
+
+Vamos a hacer la configuración de un Cliente usando **Client Credentials**. Para ello, vamos al método registeredClientRepository y hacemos las modificaciones creando un clientId llamado **eazybankapi** el cual le damos un password aleatorio como **ClientSecret** (si se desea se puede colocar con BCrypt el password para que no sea fácil de identificar). En el método de autenticación, colocamos que sea usando una petición Http y en el tipo de autorización configuramos que sea **Client Credentials**. Definimos por medio de una expresión Lambda el tema de los **Scopes** que vienen siendo los roles que le vamos a asignar a nuestro Cliente. Por ultimo, se configura para que el Token generado tenga una duración de 10 minutos y al decirle que es **Self_Contained** le estamos diciendo que sea un token tipo **JWT** y no un tipo Opaque. Se guarda en memoria este cliente:
+
+<img width="1642" height="521" alt="imagen" src="https://github.com/user-attachments/assets/35aa5bb4-c068-4137-a332-dbc88cf72b0a" />
 
 
