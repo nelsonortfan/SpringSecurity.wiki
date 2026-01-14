@@ -50,4 +50,32 @@ Vamos a hacer la configuración de un Cliente usando **Client Credentials**. Par
 
 <img width="1642" height="521" alt="imagen" src="https://github.com/user-attachments/assets/35aa5bb4-c068-4137-a332-dbc88cf72b0a" />
 
+Por el momento, solo iniciamos la Base de Datos que tenemos en Docker y arrancamos la Aplicación del Authorization Server:
+
+<img width="1747" height="575" alt="imagen" src="https://github.com/user-attachments/assets/d578a2fb-1bda-489a-8a22-64194bdf3486" />
+
+Para ver la información de los Endpoints de nuestro Authorization Server, podemos usar la url: http://localhost:9000/.well-known/openid-configuration
+
+<img width="985" height="600" alt="imagen" src="https://github.com/user-attachments/assets/77f16138-3dd0-4747-ab90-f7780ffbd9be" />
+
+y podemos tomar el valor de token endpoint para configurar nuestro token en Postman. Le indicamos que se va a enviar el token por el Header dada la configuracion de CLIENT_SECRET_BASIC que hicimos:
+
+<img width="1377" height="600" alt="imagen" src="https://github.com/user-attachments/assets/2fb96a39-8944-4dfa-94a5-ffd1d4a80206" />
+
+En el Scope, el openid esta en minúscula ya que es el valor de la variable que configuramos:
+
+<img width="1287" height="497" alt="imagen" src="https://github.com/user-attachments/assets/1885d643-aa5d-4bcc-9feb-7934674503ce" />
+
+Le damos Generate Token en Postman y debe crear el token:
+
+<img width="1442" height="600" alt="imagen" src="https://github.com/user-attachments/assets/8cc2828f-e4fa-4c6e-bbee-cb654db0f294" />
+
+Tendremos un Access_token pero veremos que no hay Refresh Token ya que no lo configuramos. Tampoco hay un Id Token ya que ese es para Usuarios Finales:
+
+<img width="1057" height="560" alt="imagen" src="https://github.com/user-attachments/assets/8b004ea8-e8e0-47b9-8482-cfa080804408" />
+
+Podremos ver la información del token generado:
+
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/a2474ea4-7111-4214-8027-9832e3172d61" />
+
 
