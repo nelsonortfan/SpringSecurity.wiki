@@ -14,4 +14,4 @@
 1. [Section 12](https://github.com/nelsonortfan/SpringSecurity/wiki/Section-12-Method-Level-Security)
 1. [Section 14](https://github.com/nelsonortfan/SpringSecurity/wiki/Section-14-Login-Auth-with-Social-Media)
 1. [Section 15](https://github.com/nelsonortfan/SpringSecurity/wiki/Section-15-Securing-Using-OAuth2-and-KeyCloak#creacion-del-cliente)
-1. [Section 16](https://github.com/nelsonortfan/SpringSecurity/wiki/Spring-Authorization-Server)
+1. [Section 16](https://github.com/nelsonortfan/SpringSecurity/wiki/Section-16-Spring-Authorization-Server)
