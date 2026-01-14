@@ -40,6 +40,9 @@ https://docs.spring.io/spring-authorization-server/reference/getting-started.htm
 
 <img width="1915" height="600" alt="imagen" src="https://github.com/user-attachments/assets/9e7647fd-3c26-4e70-b440-4958291e519b" />
 
+Finalmente, modificamos el archivo application.properties borrando la propiedad que tiene y agregando las siguientes:
+
+<img width="1918" height="550" alt="imagen" src="https://github.com/user-attachments/assets/48aaa0dd-af5e-46cd-aafd-bee475c38cf9" />
 
 
 
