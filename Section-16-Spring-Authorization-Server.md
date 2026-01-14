@@ -26,7 +26,19 @@ Copiamos todo su contenido en la clase:
 
 Importamos las clases correspondientes y para la parte de **SecurityContext** lo hacemos de la libreria **com.nimbusds.jose.proc**.
 
+De acuerdo con el código, algunos Beans se generan en un orden dentro del método usando la anotación **@Order**. 
 
+Vemos también que se genera un Bean **UserDetailsService** el cual se usa para tener un usuario en memoria, por ahora lo borramos ya que manejaremos los usuarios por Base de Datos:
+
+<img width="1472" height="572" alt="imagen" src="https://github.com/user-attachments/assets/d4ff7ec4-cbb5-42d5-af05-e55c45b26cfe" />
+
+El método **registeredClientRepository** es para crear un cliente (como hacíamos en Keycloak) pero en memoria. También se podría dejar configurado para que guarde estos clientes en Base de Datos.
+
+El método jwkService se usa para generar los tokens del JWT. Si queremos saber mas información del resto de métodos, podemos ver el resumen al final de la documentación de Spring Authorization Server:
+
+https://docs.spring.io/spring-authorization-server/reference/getting-started.html
+
+<img width="1915" height="600" alt="imagen" src="https://github.com/user-attachments/assets/9e7647fd-3c26-4e70-b440-4958291e519b" />
 
 
 
