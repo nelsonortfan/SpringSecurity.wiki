@@ -78,4 +78,28 @@ Podremos ver la información del token generado:
 
 <img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/a2474ea4-7111-4214-8027-9832e3172d61" />
 
+# Test Using Postman and Resource Server
+
+Hacemos una copia del Resource Server (La App) de la section15 y la renombramos a Section16. Abrimos Intellij con los cambios realizados en Maven. 
+
+En la pagina de endpoints del Spring Authorization Server tomamos el valor del campo jwks_uri:
+
+<img width="992" height="550" alt="imagen" src="https://github.com/user-attachments/assets/56a49fe1-ff7a-49de-a4c1-b90e25b0e8c3" />
+
+Y en el archivo **application.properties** lo pegamos en la propiedad jwt.jwk-set-uri:
+
+<img width="1858" height="600" alt="imagen" src="https://github.com/user-attachments/assets/dadd25d2-18f8-466e-87ab-46941b3121cd" />
+
+Vamos a la clase KeycloakRoleConverter y vamos a modificar el método convert ya que el valor realm_access solo aplicaba para el token de Keycloak. Si se dejara como esta, en el token no se encontraría y daría un valor null lo que retornaría una respuesta con código de respuesta 403.  
+
+En el nuevo token los roles vienen en el valor llave denominado scope. Hacemos la modificacion al método para que tome este valor y lo devuelva en un ArrayList que pueda entender nuestra App:
+
+<img width="1918" height="642" alt="imagen" src="https://github.com/user-attachments/assets/7ea4ebfb-3505-4a8d-876c-d35322b606fd" />
+
+Ejecutamos el Resource Server (la App) y hacemos la prueba desde Postman. Obtenemos el token y validamos que podamos obtener la respuesta:
+
+<img width="1381" height="600" alt="imagen" src="https://github.com/user-attachments/assets/9e9c22b0-38bf-4c78-a343-56f051ebc4c6" />
+
+
+
 
