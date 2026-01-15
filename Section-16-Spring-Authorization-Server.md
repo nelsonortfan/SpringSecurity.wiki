@@ -82,7 +82,7 @@ Podremos ver la información del token generado:
 
 Hacemos una copia del Resource Server (La App) de la section15 y la renombramos a Section16. Abrimos Intellij con los cambios realizados en Maven. 
 
-En la pagina de endpoints del Spring Authorization Server tomamos el valor del campo jwks_uri:
+En la pagina de endpoints del Spring Authorization Server tomamos el valor del campo **jwks_uri**:
 
 <img width="992" height="550" alt="imagen" src="https://github.com/user-attachments/assets/56a49fe1-ff7a-49de-a4c1-b90e25b0e8c3" />
 
@@ -90,9 +90,9 @@ Y en el archivo **application.properties** lo pegamos en la propiedad jwt.jwk-se
 
 <img width="1858" height="600" alt="imagen" src="https://github.com/user-attachments/assets/dadd25d2-18f8-466e-87ab-46941b3121cd" />
 
-Vamos a la clase KeycloakRoleConverter y vamos a modificar el método convert ya que el valor realm_access solo aplicaba para el token de Keycloak. Si se dejara como esta, en el token no se encontraría y daría un valor null lo que retornaría una respuesta con código de respuesta 403.  
+Vamos a la clase KeycloakRoleConverter y vamos a modificar el método convert ya que el valor **realm_access** solo aplicaba para el token de Keycloak. Si se dejara como esta, en el token no se encontraría y daría un valor null lo que retornaría una respuesta con código de respuesta 403.  
 
-En el nuevo token los roles vienen en el valor llave denominado scope. Hacemos la modificacion al método para que tome este valor y lo devuelva en un ArrayList que pueda entender nuestra App:
+En el nuevo token los roles vienen en el valor llave denominado **scope**. Hacemos la modificacion al método para que tome este valor y lo devuelva en un ArrayList que pueda entender nuestra App:
 
 <img width="1918" height="642" alt="imagen" src="https://github.com/user-attachments/assets/7ea4ebfb-3505-4a8d-876c-d35322b606fd" />
 
@@ -100,6 +100,29 @@ Ejecutamos el Resource Server (la App) y hacemos la prueba desde Postman. Obtene
 
 <img width="1381" height="600" alt="imagen" src="https://github.com/user-attachments/assets/9e9c22b0-38bf-4c78-a343-56f051ebc4c6" />
 
+# OAuth2 Token Customization in Spring Authorization
 
+Si queremos que el token que genera Spring Auth Server tenga en su Payload la llave de los roles con los valores en vez de Scope vamos y creamos un Bean en la clase ProjectSecurityConfig del proyecto Spring Authorization Server. Este Bean sera del tipo OAuth2TokenCustomer que manejara como parámetro un Token JWT. Aquí se toma el contenido del token solo si es del tipo **ACCESS_TOKEN** y le decimos que traiga el Payload a través de Claims. Luego creamos la variable roles donde guardaremos el contenido de Scope y lo añadiremos al token a generar por medio de un Put usando la llave **roles**:
 
+<img width="1572" height="600" alt="imagen" src="https://github.com/user-attachments/assets/474fca27-45f5-4803-a8c0-9ad2b8017693" />
+
+Iniciamos de nuevo la App del Authorization Server y generamos un nuevo token desde Postman. Si copiamos este token en una pagina para ver la información del mismo, veremos que se tiene llave **roles** en su contenido:
+
+<img width="1762" height="600" alt="imagen" src="https://github.com/user-attachments/assets/d3157504-5e5e-4a02-8b0f-9cb97257b1e5" />
+
+Por su parte, en el Resource Server modificamos la clase KeycloakRoleConverter para que tome el valor de roles en vez de scope para confirmar que funcione:
+
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/909c1d7f-7318-4bf5-9354-6d214dc74a8c" />
+
+Generamos un nuevo token y enviamos de nuevo la peticion y vemos que funcione correctamente:
+
+<img width="1385" height="600" alt="imagen" src="https://github.com/user-attachments/assets/42a4f4f7-3a40-420f-9090-7b3eeb6d4204" />
+
+Se ven los detalles en la consola de Postman:
+
+<img width="1918" height="651" alt="imagen" src="https://github.com/user-attachments/assets/a41b3226-75d3-4772-be27-72b140d6fc4b" />
+
+Y el token con detalle:
+
+<img width="1795" height="600" alt="imagen" src="https://github.com/user-attachments/assets/1a88022e-6664-42cc-906a-804e4134a10a" />
 
