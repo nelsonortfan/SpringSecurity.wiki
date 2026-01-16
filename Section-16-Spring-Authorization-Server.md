@@ -138,4 +138,10 @@ Aquí vemos que se le da un nombre al ClientId junto con un ClientSecret aleator
 
 Finalmente, no tendremos roles ya que esto se basara en el usuario con el que se autentique por lo que el Scope estará mas orientado hacia OpenId y el Email. Se le da un tiempo de validez al token de 8 horas y el valor en false indica que el token se revoca y se genera uno nuevo, lo cual es mas seguro.
 
+Agregamos otro cliente usando PKCE:
 
+<img width="1395" height="600" alt="imagen" src="https://github.com/user-attachments/assets/383d0cce-fe70-4830-9a52-6799c9b7ad57" />
+
+El cliente tendrá configuraciones similares, solo que aquí al tratarse de un PKCE no se usa un ClientSecret. En el método de autenticación se coloca **NONE** ya que no se autentica con un secreto el cual es útil en aplicaciones con SPA o móviles donde no se puede proteger con un Client Secret. Con la configuración de ClientSettings y el **requireProofKey = true** obliga al cliente a enviar un Code_Challenge en la autorización y un Code_verifier al canjear el código. El resto se conserva.
+
+Al final se agregan los clientes creados en Memoria.
