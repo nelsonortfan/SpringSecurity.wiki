@@ -304,3 +304,4 @@ Si enviamos la peticion debe ser exitosa:
 
 <img width="1918" height="550" alt="imagen" src="https://github.com/user-attachments/assets/efb50338-9e13-46cd-8d16-76426bd832d2" />
 
+Sin embargo, tener en cuenta que este tipo de Token no es tan común y se usa para aplicaciones criticas. Se recomienda trabajar más con JWT que es lo más común.
