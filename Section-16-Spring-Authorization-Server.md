@@ -262,6 +262,34 @@ En la consola de Postman veremos las peticiones realizadas, se ve que se envia e
 
 <img width="1918" height="393" alt="imagen" src="https://github.com/user-attachments/assets/42f82ed8-9798-44c3-9546-b1beb8ed4aca" />
 
+# Opaque Token
 
+Vamos a la App (Resource Server) y en la clasae de ProjectSecurityConfig comentando y descomentando los 3 campos que usamos eb Keycloak para probar Opaque Token:
+
+<img width="1918" height="546" alt="imagen" src="https://github.com/user-attachments/assets/6a7c3a0a-558c-4379-aea8-4068431daa20" />
+
+Tambien agregamos la linea que hace uso de estos 3 campos y removemos la que veniamos trabajando:
+
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/b14c28f0-6d5c-43bf-b103-989981de054c" />
+
+En el Authorization Server agregamos creamos el cliente introspectClient basado en el ClientCredential pero sin los roles USER y ADMIN:
+
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/b227822c-23d5-4ba8-af57-39acb4fc395f" />
+
+Se agrega este cliente a la memoria:
+
+<img width="1917" height="600" alt="imagen" src="https://github.com/user-attachments/assets/2eca7e70-bdcb-4eb8-b623-a19f5cb42d3f" />
+
+Vamos a mirar en los endpoints de Authorization Server y miramos el introspection_endpoint:
+
+<img width="1918" height="512" alt="imagen" src="https://github.com/user-attachments/assets/33ade9fa-99f7-48f2-b9b1-9ebeb2281c9b" />
+
+Copiamos este valor y el del client Id y Secret Client en el archivo application.properties comentando la linea que veniamos manejando del jwk-uri en el Resource Server:
+
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/18a8c0e3-f18e-4ca2-a7dd-def320db16c9" />
+
+Vamos a la clase **KeycloakOpaqueRoleConverter** y hacemos los cambios necesarios para que funcione la App:
+
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/e65c6707-3f0e-427d-8152-40b95b3cebdc" />
 
 
