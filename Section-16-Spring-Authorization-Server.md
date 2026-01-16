@@ -238,5 +238,30 @@ Si miramos la consola de Postman este sera el error:
 
 Es importante tenerlo en cuenta.
 
+# Refresh Token Authorization Code
+
+Si desde Postman intentamos refrescar el token en la peticion de Authorization Code tendremos un error:
+
+<img width="1377" height="600" alt="imagen" src="https://github.com/user-attachments/assets/bfba7ede-4b2d-4512-81f5-14782dca13ee" />
+
+Si vamos a la consola de Intellij del Authorization Server, veremos una excepcion que dice Client Authentication failed: authentication method:
+
+<img width="1910" height="521" alt="imagen" src="https://github.com/user-attachments/assets/e01f1db2-9533-4f91-90e2-a5b5f08b477b" />
+
+La razon por la cual falla es que cuando Postman envia el refresh token es porque se envia una peticion en formato standard. Para arreglar eso, en el cliente del Authorization Code y el de PKCE la opcion de CLIENT_SECRET_BASIC:
+
+<img width="1911" height="600" alt="imagen" src="https://github.com/user-attachments/assets/32de151c-6f62-483c-8de4-86b53d9f651f" />
+
+Adicional debemos agregar la siguiente condicion para que los roles puedan ser agregados en el token nuevo a generar cuando se haga el refresh:
+
+<img width="1546" height="600" alt="imagen" src="https://github.com/user-attachments/assets/7e8d5de5-1da1-4d21-9113-3b049b49734c" />
+
+Guardamos cambios, volvemos a recargar la App y obtenemos de nuevo el token. Enviamos la peticion y volvemos a refrescar el token. Enviamos la peticion y debe funcionar correctamente.
+
+En la consola de Postman veremos las peticiones realizadas, se ve que se envia el refresh token y se obtiene respuesta con código 200 y al enviar de nuevo la peticion también es respuesta exitosa:
+
+<img width="1918" height="393" alt="imagen" src="https://github.com/user-attachments/assets/42f82ed8-9798-44c3-9546-b1beb8ed4aca" />
+
+
 
 
