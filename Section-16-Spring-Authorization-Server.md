@@ -198,8 +198,19 @@ Si analizamos el Token obtenido veremos que no estan los roles de ADMIN y USER:
 
 Para solucionarlo, debemos modificar el código que genera el token preguntando por el Grant Type Flow:
 
+<img width="1827" height="600" alt="imagen" src="https://github.com/user-attachments/assets/95157a27-0284-4dd1-94f0-a2c8d45450ea" />
 
+En el lo que se trae es el rol de la base de datos pero le quita la palabra ROLE_ ya que así es como se guarda en la base de datos y si lo dejamos así  quedaría doble y Spring Security no lo entenderia:
 
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/a59b5dd6-857b-483b-ad03-f35554cc24af" />
+
+Subimos de nuevo la App y generamos un nuevo token, lo revisamos de nuevo y se deben ver los roles:
+
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/9a3db7a2-3a55-461f-bb8c-a05c8710019a" />
+
+Si enviamos la petición esta vez debe funcionar sin problema:
+
+<img width="1388" height="600" alt="imagen" src="https://github.com/user-attachments/assets/d8edb81a-cadb-4ec9-b38e-0a4bad6c866d" />
 
 
 
