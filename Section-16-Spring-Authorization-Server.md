@@ -272,9 +272,9 @@ Tambien agregamos la linea que hace uso de estos 3 campos y removemos la que ven
 
 <img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/b14c28f0-6d5c-43bf-b103-989981de054c" />
 
-En el Authorization Server agregamos creamos el cliente introspectClient basado en el ClientCredential pero sin los roles USER y ADMIN:
+En el Authorization Server agregamos creamos el cliente introspectClient basado en el ClientCredential, usando el REFERENCE en el formato de Token para indicar que es Opaque Token:
 
-<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/b227822c-23d5-4ba8-af57-39acb4fc395f" />
+<img width="1918" height="492" alt="imagen" src="https://github.com/user-attachments/assets/bc557a94-5639-4484-b4ea-21a00a00ac5d" />
 
 Se agrega este cliente a la memoria:
 
@@ -292,4 +292,15 @@ Vamos a la clase **KeycloakOpaqueRoleConverter** y hacemos los cambios necesario
 
 <img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/e65c6707-3f0e-427d-8152-40b95b3cebdc" />
 
+Configuramos la peticion de Postman basado con los datos del cliente introspection y con los scope ADMIN y USER:
+
+<img width="1391" height="600" alt="imagen" src="https://github.com/user-attachments/assets/024c07da-f26d-4d27-9b11-2e3d944df480" />
+
+Solicitamos el token y vemos que efectivamente el token generado es diferente al formato JWT:
+
+<img width="1482" height="600" alt="imagen" src="https://github.com/user-attachments/assets/3738d039-31c7-4a38-8c26-4d712dbb2da6" />
+
+Si enviamos la peticion debe ser exitosa:
+
+<img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/efb50338-9e13-46cd-8d16-76426bd832d2" />
 
