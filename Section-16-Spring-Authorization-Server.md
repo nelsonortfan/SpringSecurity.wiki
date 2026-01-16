@@ -145,3 +145,33 @@ Agregamos otro cliente usando PKCE:
 El cliente tendrá configuraciones similares, solo que aquí al tratarse de un PKCE no se usa un ClientSecret. En el método de autenticación se coloca **NONE** ya que no se autentica con un secreto el cual es útil en aplicaciones con SPA o móviles donde no se puede proteger con un Client Secret. Con la configuración de ClientSettings y el **requireProofKey = true** obliga al cliente a enviar un Code_Challenge en la autorización y un Code_verifier al canjear el código. El resto se conserva.
 
 Al final se agregan los clientes creados en Memoria.
+
+Sin embargo, los roles aquí no se manejan ya que se tendrán en los usuarios almacenados en la base de datos. Por esa razón debemos agregar las siguientes clases para que podamos comunicarnos con la base de datos desde el Authorization Server:
+
+<img width="1431" height="600" alt="imagen" src="https://github.com/user-attachments/assets/7f6e6ea6-bf00-4698-9e93-429c9fbad7e5" />
+
+<img width="1517" height="600" alt="imagen" src="https://github.com/user-attachments/assets/48b41071-e690-4628-ac68-b09524f98f97" />
+
+Lo mismo hacemos con la capa de Repository:
+
+<img width="1508" height="600" alt="imagen" src="https://github.com/user-attachments/assets/de49c0ee-bb44-4928-93f0-1257d3462125" />
+
+Y en el paquete config las siguientes clases:
+
+<img width="1842" height="600" alt="imagen" src="https://github.com/user-attachments/assets/04d14bd5-40b1-494b-9afb-c9a13ac736ca" />
+
+y para la autenticación la siguiente clase:
+
+<img width="1697" height="600" alt="imagen" src="https://github.com/user-attachments/assets/c55482b1-e3d2-4441-b269-d61b52eca68d" />
+
+En la clase de configuración agregamos los siguientes Beans para darle mas seguridad a los passwords:
+
+<img width="1587" height="600" alt="imagen" src="https://github.com/user-attachments/assets/4f194dde-a15d-4c7f-93ae-dc555e1ac9b2" />
+
+
+
+
+
+
+
+
