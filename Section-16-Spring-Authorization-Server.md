@@ -168,7 +168,35 @@ En la clase de configuración agregamos los siguientes Beans para darle mas segu
 
 <img width="1587" height="600" alt="imagen" src="https://github.com/user-attachments/assets/4f194dde-a15d-4c7f-93ae-dc555e1ac9b2" />
 
+Subimos la base de datos de Docker, en el proyecto de Authorization Server lo iniciamos (si falla por el Lombok al no reconocer métodos, agregar la versión de lombok usando **<version>${lombok.version}</version>**  en la parte de <annotationProcessorPaths>) y de igual manera subimos el Resource Server (nuestra App).
 
+Abrimos Postman y vamos a configurar el request para **Authorization Code** con los endpoints que nos da el Authorization Server:
+
+<img width="1386" height="600" alt="imagen" src="https://github.com/user-attachments/assets/86813e12-9e27-4752-8074-d1c97f395d87" />
+
+Si le decimos que genere el token nos enviara a esta pagina de Login para ingresar con las credenciales del usuario que tenemos configurado en la BD:
+
+<img width="1586" height="462" alt="imagen" src="https://github.com/user-attachments/assets/3e6eec5f-a694-4e29-a28f-d331b45e2f74" />
+
+**Nota:** Usuario happy@example.com y password EazyBytes@54321
+
+Vemos que el token se genera:
+
+<img width="1482" height="600" alt="imagen" src="https://github.com/user-attachments/assets/c512ac2b-0af2-4c1e-8627-6930d2a86a36" />
+
+Se ve que cuenta con Refresh Token y ID Token:
+
+<img width="1063" height="571" alt="imagen" src="https://github.com/user-attachments/assets/9896d189-0e87-4f94-ae8b-5b9c459f6706" />
+
+Si enviamos el request tendremos un Código de respuesta 403:
+
+<img width="1385" height="600" alt="imagen" src="https://github.com/user-attachments/assets/d71782f2-5f04-4420-b503-14940e2e244d" />
+
+Si analizamos el Token obtenido veremos que no estan los roles de ADMIN y USER:
+
+<img width="1912" height="600" alt="imagen" src="https://github.com/user-attachments/assets/90baa98e-78ee-4507-a306-5832e9f430ea" />
+
+Para solucionarlo, debemos modificar el código que genera el token preguntando por el Grant Type Flow:
 
 
 
