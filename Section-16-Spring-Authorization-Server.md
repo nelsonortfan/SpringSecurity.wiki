@@ -126,3 +126,16 @@ Y el token con detalle:
 
 <img width="1795" height="600" alt="imagen" src="https://github.com/user-attachments/assets/1a88022e-6664-42cc-906a-804e4134a10a" />
 
+# Clients using Auth Code & PKCE Grant Type Flows
+
+Vamos a agregar 2 clientes mas a nuestro Authorization Server cada uno con un tipo diferente de Grant Type Flow. El primero sera usando Auth Code, añadimos el cliente en nuestro método registeredClientRepository:
+
+<img width="1393" height="600" alt="imagen" src="https://github.com/user-attachments/assets/893863e3-0abf-4813-b248-4cb70c47dfd3" />
+
+Aquí vemos que se le da un nombre al ClientId junto con un ClientSecret aleatorio. Esta vez el método de autenticación sera POST indicando que la respuesta vendrá en el Body del request. El tipo de Grant Type sera Authorization Code y esta vez le daremos la opción  de que envíe un Token de Refresh. Dado que no tenemos una GUI con una URL para redireccionar, usaremos la que brinda Postman:
+
+<img width="1328" height="377" alt="imagen" src="https://github.com/user-attachments/assets/ef9bc6d1-2dbd-43fc-af49-c5ede6cf94c4" />
+
+Finalmente, no tendremos roles ya que esto se basara en el usuario con el que se autentique por lo que el Scope estará mas orientado hacia OpenId y el Email. Se le da un tiempo de validez al token de 8 horas y el valor en false indica que el token se revoca y se genera uno nuevo, lo cual es mas seguro.
+
+
