@@ -212,18 +212,31 @@ Si enviamos la petición esta vez debe funcionar sin problema:
 
 <img width="1388" height="600" alt="imagen" src="https://github.com/user-attachments/assets/d8edb81a-cadb-4ec9-b38e-0a4bad6c866d" />
 
-Para la prueba con el cliente PKCE, configuramos Postman de la siguiente manera sin Client Secret y dejando en blanco el Code Verifier para que lo genere automaticamente. Se añaden los otros datos como hicimos anteriormente:
+Para la prueba con el cliente PKCE, configuramos Postman de la siguiente manera sin Client Secret y dejando en blanco el Code Verifier para que lo genere automáticamente. Se añaden los otros datos como hicimos anteriormente:
 
 <img width="1390" height="600" alt="imagen" src="https://github.com/user-attachments/assets/8b3c3ce8-6d34-4d44-880e-83b55516c72e" />
 
 <img width="1382" height="600" alt="imagen" src="https://github.com/user-attachments/assets/f5ff1ad4-477f-4561-9b3d-d48bd6eadfe2" />
 
-Generamos el token y enviamos la peticion para ver que es exitosa:
+Generamos el token y enviamos la petición para ver que es exitosa:
 
 <img width="1378" height="600" alt="imagen" src="https://github.com/user-attachments/assets/1b75376a-0851-443c-844e-2375f06bdb46" />
 
 Cuando generamos un nuevo token la ventana de Login aparece pero como ya nos logueamos en el navegador no vuelve a pedir credenciales.
 
+Es importante siempre enviar los Scopes que pertenezcan al Client, en caso contrario tendremos un error de Scope como se puede ver a continuación si por ejemplo agregamos el Scope Manager en cualquier Grant Type Flow:
+
+<img width="1376" height="600" alt="imagen" src="https://github.com/user-attachments/assets/461c4101-2821-4ff0-882f-4bf8f07502fb" />
+
+Si generamos el token tendremos este error:
+
+<img width="1386" height="600" alt="imagen" src="https://github.com/user-attachments/assets/db12a094-5915-4c91-9dc0-5947e8695b5a" />
+
+Si miramos la consola de Postman este sera el error:
+
+<img width="1913" height="235" alt="imagen" src="https://github.com/user-attachments/assets/2e43e858-4c77-4665-955f-1e9c7bfcad71" />
+
+Es importante tenerlo en cuenta.
 
 
 
