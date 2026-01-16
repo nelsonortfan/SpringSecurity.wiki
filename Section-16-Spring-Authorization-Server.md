@@ -212,5 +212,18 @@ Si enviamos la petición esta vez debe funcionar sin problema:
 
 <img width="1388" height="600" alt="imagen" src="https://github.com/user-attachments/assets/d8edb81a-cadb-4ec9-b38e-0a4bad6c866d" />
 
+Para la prueba con el cliente PKCE, configuramos Postman de la siguiente manera sin Client Secret y dejando en blanco el Code Verifier para que lo genere automaticamente. Se añaden los otros datos como hicimos anteriormente:
+
+<img width="1390" height="600" alt="imagen" src="https://github.com/user-attachments/assets/8b3c3ce8-6d34-4d44-880e-83b55516c72e" />
+
+<img width="1382" height="600" alt="imagen" src="https://github.com/user-attachments/assets/f5ff1ad4-477f-4561-9b3d-d48bd6eadfe2" />
+
+Generamos el token y enviamos la peticion para ver que es exitosa:
+
+<img width="1378" height="600" alt="imagen" src="https://github.com/user-attachments/assets/1b75376a-0851-443c-844e-2375f06bdb46" />
+
+Cuando generamos un nuevo token la ventana de Login aparece pero como ya nos logueamos en el navegador no vuelve a pedir credenciales.
+
+
 
 
