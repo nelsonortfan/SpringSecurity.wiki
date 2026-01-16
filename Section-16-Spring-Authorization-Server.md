@@ -200,7 +200,7 @@ Para solucionarlo, debemos modificar el código que genera el token preguntando 
 
 <img width="1827" height="600" alt="imagen" src="https://github.com/user-attachments/assets/95157a27-0284-4dd1-94f0-a2c8d45450ea" />
 
-En el lo que se trae es el rol de la base de datos pero le quita la palabra ROLE_ ya que así es como se guarda en la base de datos y si lo dejamos así  quedaría doble y Spring Security no lo entenderia:
+En el lo que se trae es el rol de la base de datos pero le quita la palabra ROLE_ ya que así es como se guarda en la base de datos y si lo dejamos así  quedaría doble y Spring Security no lo entenderia. El context trae los roles del usuario por medio del metodo getAuthorities del Principal que seria el usario:
 
 <img width="1918" height="600" alt="imagen" src="https://github.com/user-attachments/assets/a59b5dd6-857b-483b-ad03-f35554cc24af" />
 
